@@ -743,6 +743,9 @@ html:not([data-theme="dark"]) .surprise-label{text-shadow:0 1px 3px rgba(0,0,0,.
 html[data-theme="dark"] .fb-send { color: #16211f; }
 .fb-status { font-size: .875rem; color: var(--ink-soft); text-align: left; }
 .fb-status a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.fb-contact { margin-top: 4px; padding-top: 14px; border-top: 1px solid var(--line); }
+.fb-contact .about-subtitle { margin-top: 0; }
+.fb-contact .about-links { margin-top: 8px; }
 .fb-note { margin: 0; font-size: 12px; line-height: 1.5; color: var(--ink-soft); text-align: left; }
 </style>
 
@@ -903,7 +906,7 @@ Bird enthusiast and photographer, medical doctor, and life science researcher fr
 </div>
 <div class="about-subtitle">Get in touch</div>
 <div class="about-links">
-<a class="about-link" id="emailLink" href="#" data-goatcounter-click="link-email">Email</a>
+<a class="about-link js-email" id="emailLink" href="#" data-goatcounter-click="link-email">Email</a>
 <a class="about-link" href="https://www.instagram.com/birdblog.majsujan/" target="_blank" rel="noopener" data-goatcounter-click="link-instagram">Instagram</a>
 <a class="about-link" href="https://www.flickr.com/photos/birdblog-suzonabuzafor/" target="_blank" rel="noopener" data-goatcounter-click="link-flickr">Flickr</a>
 <a class="about-link" href="https://ebird.org/profile/MTk3MTk3MQ" target="_blank" rel="noopener" data-goatcounter-click="link-ebird">eBird</a>
@@ -923,6 +926,15 @@ Bird enthusiast and photographer, medical doctor, and life science researcher fr
 <div class="fb-actions"><button id="fbSend" class="fb-send" type="submit">Send</button><span id="fbStatus" class="fb-status" role="status" aria-live="polite"></span></div>
 <p class="fb-note">No cookies are used. Your message goes to my inbox through Web3Forms. Details under Privacy in About.</p>
 </form>
+<div class="fb-contact">
+<div class="about-subtitle">Get in touch</div>
+<div class="about-links">
+<a class="about-link js-email" href="#" data-goatcounter-click="feedback-link-email">Email</a>
+<a class="about-link" href="https://www.instagram.com/birdblog.majsujan/" target="_blank" rel="noopener" data-goatcounter-click="feedback-link-instagram">Instagram</a>
+<a class="about-link" href="https://www.flickr.com/photos/birdblog-suzonabuzafor/" target="_blank" rel="noopener" data-goatcounter-click="feedback-link-flickr">Flickr</a>
+<a class="about-link" href="https://ebird.org/profile/MTk3MTk3MQ" target="_blank" rel="noopener" data-goatcounter-click="feedback-link-ebird">eBird</a>
+</div>
+</div>
 </div>
 
 
@@ -1880,8 +1892,8 @@ panels.forEach(p => { if (!p.el.hidden) positionPanel(p.el); });
 
 /* Email link: the address is assembled here so it isn't sitting in the page source for scrapers */
 (function () {
-const a = document.getElementById('emailLink');
-if (a) a.href = 'mailto:' + ['mdajs4991', 'gmail.com'].join('@');
+const mailto = 'mailto:' + ['mdajs4991', 'gmail.com'].join('@');
+document.querySelectorAll('.js-email').forEach(a => { a.href = mailto; });
 })();
 
 /* ================= DARK MODE TOGGLE ================= */
@@ -2018,7 +2030,7 @@ if (current && typeof birds !== 'undefined' && birds[current]) window.updateLike
    falls back to opening the visitor's mail app. */
 (function () {
 const ENDPOINT = 'https://api.web3forms.com/submit';
-const ACCESS_KEY = '54ed86e3-53ac-468b-a583-70457a39b4d0';
+const ACCESS_KEY = 'PASTE-YOUR-WEB3FORMS-ACCESS-KEY-HERE';
 const MIN_GAP_MS = 20000;
 
 const panel = document.getElementById('feedbackPanel');
