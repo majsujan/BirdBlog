@@ -708,6 +708,42 @@ html:not([data-theme="dark"]) .surprise-label{text-shadow:0 1px 3px rgba(0,0,0,.
 .footer-visits::before{content:"·";margin-right:10px;opacity:.6}
 .footer-visits[hidden]{display:none}
 .about-privacy p{font-size:12px;line-height:1.65;color:var(--ink-soft)}
+
+/* ================= Likes ================= */
+.like-btn { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding: 4px 8px; background: none; border: 1px solid transparent; border-radius: 999px; color: var(--ink-soft); font: inherit; font-size: 14px; font-weight: 500; letter-spacing: .02em; line-height: 1; cursor: pointer; transition: color .2s ease, border-color .2s ease; -webkit-tap-highlight-color: transparent; }
+.like-btn svg { display: block; fill: none; stroke: currentColor; transition: fill .2s ease; }
+.like-btn:hover:not(:disabled) { color: var(--accent); border-color: var(--line); }
+.like-btn[aria-pressed="true"] { color: var(--accent); }
+.like-btn[aria-pressed="true"] svg { fill: currentColor; }
+.like-btn:disabled { opacity: .45; cursor: default; }
+.like-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.like-btn.pop svg { animation: likePop .35s ease; }
+@keyframes likePop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.like-count { font-variant-numeric: tabular-nums; }
+.like-count:empty { display: none; }
+.like-btn + .bird-copyright { margin-left: 12px; }
+.lightbox-like { margin-top: 10px; text-align: center; }
+.lightbox .like-btn { margin-left: 0; color: #dcdcdc; }
+.lightbox .like-btn:hover:not(:disabled) { color: #ffffff; border-color: rgba(255,255,255,.35); }
+.lightbox .like-btn[aria-pressed="true"] { color: #ff8a65; }
+@media (prefers-reduced-motion: reduce) { .like-btn.pop svg { animation: none; } }
+
+/* ================= Feedback panel ================= */
+.fb-form { display: flex; flex-direction: column; gap: 12px; margin: 0; }
+.fb-label { display: block; margin-bottom: 4px; font-size: .8125rem; letter-spacing: .04em; color: var(--ink-soft); text-align: left; }
+.fb-input, .fb-text { width: 100%; padding: 10px 14px; background: var(--field); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; font-family: inherit; letter-spacing: .02em; }
+.fb-text { min-height: 120px; resize: vertical; line-height: 1.5; }
+.fb-input:focus, .fb-text:focus { outline: 2px solid rgba(95,143,94,.35); outline-offset: 1px; border-color: #5f8f5e; }
+.fb-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.fb-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.fb-send { padding: 9px 22px; border: 1px solid var(--accent); border-radius: 999px; background: var(--accent); color: #fff; font-family: inherit; font-size: 14px; letter-spacing: .06em; cursor: pointer; transition: opacity .2s ease; }
+.fb-send:hover:not(:disabled) { opacity: .88; }
+.fb-send:disabled { opacity: .55; cursor: default; }
+.fb-send:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+html[data-theme="dark"] .fb-send { color: #16211f; }
+.fb-status { font-size: .875rem; color: var(--ink-soft); text-align: left; }
+.fb-status a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.fb-note { margin: 0; font-size: 12px; line-height: 1.5; color: var(--ink-soft); text-align: left; }
 </style>
 
 <script data-goatcounter="https://birdblog-majsujan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -725,6 +761,7 @@ html:not([data-theme="dark"]) .surprise-label{text-shadow:0 1px 3px rgba(0,0,0,.
 </h1>
 <nav class="header-nav">
 <button id="exploreTab" class="nav-tab" aria-label="Explore the map">Explore</button>
+<button id="feedbackTab" class="nav-tab" aria-controls="feedbackPanel" aria-expanded="false">Feedback</button>
 <button id="aboutTab" class="nav-tab" aria-controls="hamburgerPanel" aria-expanded="false">About</button>
 <button id="themeToggle" class="nav-tab" aria-label="Toggle dark mode">☾</button>
 </nav>
@@ -770,6 +807,7 @@ html:not([data-theme="dark"]) .surprise-label{text-shadow:0 1px 3px rgba(0,0,0,.
 <button id="birdInfoToggle" class="bird-info-toggle" aria-label="Show bird info">△</button>
 </div>
 
+<button type="button" id="likeBtn" class="like-btn" aria-pressed="false" aria-label="Like this bird" title="Like this bird" disabled><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 2.7 5 6.1 5c2 0 3.4 1.1 4.2 2.4h3.4C14.5 6.1 15.9 5 17.9 5c3.4 0 5.1 3.4 3.7 6.7C19.5 16.4 12 21 12 21z"/></svg><span id="likeCount" class="like-count" aria-live="polite"></span></button>
 <div class="bird-copyright">© Sujan Abu Jafar</div>
 </div>
 
@@ -852,6 +890,7 @@ html:not([data-theme="dark"]) .surprise-label{text-shadow:0 1px 3px rgba(0,0,0,.
 <div id="lightboxScientific" class="lightbox-scientific"></div>
 <div id="lightboxCountries" class="lightbox-countries"></div>
 <div id="lightboxMeta" class="lightbox-meta"></div>
+<div class="lightbox-like"><button type="button" id="lightboxLikeBtn" class="like-btn" aria-pressed="false" aria-label="Like this bird" title="Like this bird" disabled><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 2.7 5 6.1 5c2 0 3.4 1.1 4.2 2.4h3.4C14.5 6.1 15.9 5 17.9 5c3.4 0 5.1 3.4 3.7 6.7C19.5 16.4 12 21 12 21z"/></svg><span id="lightboxLikeCount" class="like-count"></span></button></div>
 <div id="lightboxStrip" class="lightbox-strip" hidden></div>
 </div>
 </div>
@@ -870,7 +909,20 @@ Bird enthusiast and photographer, medical doctor, and life science researcher fr
 <a class="about-link" href="https://ebird.org/profile/MTk3MTk3MQ" target="_blank" rel="noopener" data-goatcounter-click="link-ebird">eBird</a>
 </div>
 <section class="about-credits" aria-labelledby="creditsHeading"><div id="creditsHeading" class="about-subtitle">Credits</div><p>Bird records · eBird</p><p>Map boundaries · Natural Earth &amp; geoBoundaries</p></section>
-<section class="about-credits about-privacy" aria-labelledby="privacyHeading"><div id="privacyHeading" class="about-subtitle">Privacy</div><p>BirdBlog uses <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GoatCounter</a> for basic visit and link-click statistics, without analytics cookies. It temporarily uses IP addresses and browser information to recognise repeat visits, but does not save IP addresses in its analytics database.</p></section>
+<section class="about-credits about-privacy" aria-labelledby="privacyHeading"><div id="privacyHeading" class="about-subtitle">Privacy</div><p>BirdBlog sets no cookies. <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GoatCounter</a> provides basic visit and link-click statistics without saving IP addresses. Likes are counted by a small public counter service, and your browser remembers on your device which birds you liked. Feedback, and the email address if you add one, goes to my inbox through <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Web3Forms</a>. These services see your IP address, as any server you contact does.</p></section>
+</div>
+
+<!-- Feedback panel -->
+<div id="feedbackPanel" class="hamburger-panel" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle" hidden>
+<div id="feedbackTitle" class="about-title">Feedback</div>
+<div class="about-text">Found a wrong ID, a bug, or just want to say hello? Write it below. Tapping the heart under a photo is the quickest way to tell me what you enjoy.</div>
+<form id="feedbackForm" class="fb-form" novalidate>
+<div><label class="fb-label" for="fbMessage">Message</label><textarea id="fbMessage" class="fb-text" name="message" maxlength="2000" required></textarea></div>
+<div><label class="fb-label" for="fbEmail">Email (optional, if you’d like a reply)</label><input id="fbEmail" class="fb-input" type="email" name="email" autocomplete="email" maxlength="200"></div>
+<div class="fb-hp" aria-hidden="true"><label>Leave this empty<input id="fbBotcheck" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+<div class="fb-actions"><button id="fbSend" class="fb-send" type="submit">Send</button><span id="fbStatus" class="fb-status" role="status" aria-live="polite"></span></div>
+<p class="fb-note">No cookies are used. Your message goes to my inbox through Web3Forms. Details under Privacy in About.</p>
+</form>
 </div>
 
 
@@ -898,7 +950,6 @@ return !!birds[name]?.photo && birds[name].photo.includes(PLACEHOLDER_MARK);
 }
 function preloadNext() {
 const next = birdKeys[(currentBirdIndex + 1) % birdKeys.length];
-  if (birds[next]?.photo) preloader.src = birds[next].photo;
   if (birds[next]?.photo) preloader.src = smallUrl(birds[next].photo, 1600);
 }
 /* Cookieless click statistics via GoatCounter (does nothing if GoatCounter is blocked) */
@@ -994,7 +1045,6 @@ const img = document.getElementById("dailyBirdImage");
 img.style.opacity = "0";
 
 setTimeout(() => {
-img.src = url;
 img.src = smallUrl(url, 1600);
 img.alt = name;
 document.getElementById("dailyBirdCaption").textContent = name;
@@ -1044,6 +1094,7 @@ countries.forEach((country, i) => {
 });
 
 updatePhotosButton(name);
+if (typeof window.updateLikeButton === 'function') window.updateLikeButton(name);
 img.style.opacity = "1";
 preloadNext();
 
@@ -1152,6 +1203,7 @@ else if (endX > startX + SWIPE_THRESHOLD) navigateBird(-1);
 document.addEventListener("keydown", e => {
 const tag = e.target.tagName;
 if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+if (e.target.closest && e.target.closest("#mapTools")) return; /* globe arrows rotate the globe */
 if (lightbox.style.display === "flex") return;
 if (e.key === "ArrowLeft") navigateBird(-1);
 if (e.key === "ArrowRight") navigateBird(1);
@@ -1159,7 +1211,9 @@ if (e.key === "ArrowRight") navigateBird(1);
 
 /* ================= THUMBNAILS ================= */
 function shuffleArray(arr) {
-return [...arr].sort(() => Math.random() - 0.5);
+const a = [...arr];
+for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+return a;
 }
 
 function loadThumbnails(list = Object.entries(birds)) {
@@ -1174,7 +1228,6 @@ if (name === birdKeys[currentBirdIndex]) wrapper.classList.add("thumbnail-active
 const thumb = document.createElement("img");
 thumb.loading = "lazy";
 thumb.decoding = "async";
-thumb.src = data.photo;
 thumb.src = smallUrl(data.photo, 400);
 thumb.alt = name;
 thumb.title = name;
@@ -1344,6 +1397,7 @@ const img = document.getElementById('lightboxImage');
 img.src = current.url;
 img.alt = photos.length > 1 ? `${name} (photo ${lightboxPhoto + 1} of ${photos.length})` : name;
 document.getElementById('lightboxCaption').textContent = name;
+if (typeof window.updateLightboxLike === 'function') window.updateLightboxLike(name);
 document.getElementById('lightboxScientific').textContent = scientificNames[name] || '';
 document.getElementById('lightboxCountries').textContent = (bird.countries || []).join(', ');
 document.getElementById('lightboxMeta').textContent = [current.place, current.date].filter(Boolean).join(' · ');
@@ -1502,7 +1556,7 @@ $map('mapSearchClear').onclick=()=>{window.clearMapSearch();$map('mapSearch').fo
 
 
 
-fetch('https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json').then(r=>{if(!r.ok)throw Error('Country data unavailable');return r.json();}).then(data=>{worldGeometry=data;if(globeProjection){drawCountryGlobe();fitGlobeSelection();}}).catch(()=>{$map('mapMessage').textContent='Country outlines could not load. You can still search countries and browse your species.';});
+fetch('https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json').then(r=>{if(!r.ok)throw Error('Country data unavailable');return r.json();}).then(data=>{worldGeometry=data;if(globeProjection){drawCountryGlobe();fitGlobeSelection(!selectedCountry);}}).catch(()=>{$map('mapMessage').textContent='Country outlines could not load. You can still search countries and browse your species.';});
 function loadGlobe(){
  if(window.d3)return Promise.resolve();
  if(!globeLoading)globeLoading=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js';s.onload=resolve;s.onerror=()=>{globeLoading=null;s.remove();reject(Error('Globe unavailable'));};document.head.append(s);});return globeLoading;
@@ -1530,8 +1584,8 @@ function drawCountryGlobe(){
  const center=globeProjection.invert([w/2,visibleH/2]);
  globeSVG.selectAll('.island').data([['Aruba',12.52,-69.97],['Curaçao',12.17,-68.99]].filter(s=>d3.geoDistance([s[2],s[1]],center)<Math.PI/2)).join('circle').attr('class','island').attr('cx',s=>globeProjection([s[2],s[1]])[0]).attr('cy',s=>globeProjection([s[2],s[1]])[1]).attr('r',5).attr('fill',s=>getColor(birdData[s[0]])).attr('stroke','#333').style('cursor','pointer').on('click',(e,s)=>selectBirdCountry(s[0]));
 }
-let cameraFrame=null;
-function stopCameraAnimation(){if(cameraFrame!==null)cancelAnimationFrame(cameraFrame);cameraFrame=null;}
+let cameraFrame=null,flightId=0;
+function stopCameraAnimation(){flightId++;if(cameraFrame!==null)cancelAnimationFrame(cameraFrame);cameraFrame=null;}
 let globeDrawPending=false,coastFrame=null;
 function queueGlobeDraw(){
  if(globeDrawPending)return;globeDrawPending=true;
@@ -1573,7 +1627,7 @@ async function startGlobe(){
 
   globeSVG.on('keydown',e=>{stopCameraAnimation();stopGlobeCoast();if(e.key==='+'||e.key==='='){e.preventDefault();stepGlobeZoom(1.6);}else if(e.key==='-'){e.preventDefault();stepGlobeZoom(1/1.6);}else{const delta={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,10],ArrowDown:[0,-10]}[e.key];if(!delta)return;e.preventDefault();globeSVG.interrupt();const r=globeProjection.rotate();globeProjection.rotate([r[0]+delta[0],Math.max(-89,Math.min(89,r[1]+delta[1])),0]);drawCountryGlobe();}});
  }
- drawCountryGlobe();fitGlobeSelection();$map('mapMessage').textContent='';$map('retryGlobe').hidden=true;
+ drawCountryGlobe();fitGlobeSelection(true);$map('mapMessage').textContent='';$map('retryGlobe').hidden=true;
  }catch(e){$map('mapMessage').textContent='Globe could not load. Your species lists are available below.';$map('retryGlobe').hidden=false;}
 }
 $map('retryGlobe').onclick=startGlobe;
@@ -1658,20 +1712,51 @@ function selectionCamera(){
  const island=selectedCountry==='Aruba'?[-69.97,12.52]:selectedCountry==='Curaçao'?[-68.99,12.17]:null;
  return island?{rotation:[-island[0],-island[1],0],zoom:65}:null;
 }
-function fitGlobeSelection(){
+/* Wait until the globe is on screen (e.g. after the page's smooth scroll) so the flight isn't played off-screen */
+function whenGlobeVisible(run){
+ const el=$map('birdGlobe');
+ const visible=()=>{const r=el.getBoundingClientRect(),vh=window.innerHeight;return Math.min(r.bottom,vh)-Math.max(r.top,0)>Math.min(r.height,vh)*.7;};
+ if(visible())return run();
+ let done=false,timer;
+ const go=()=>{if(done)return;done=true;clearTimeout(timer);window.removeEventListener('scrollend',go);run();};
+ timer=setTimeout(go,1100);window.addEventListener('scrollend',go,{once:true});
+}
+/* Fly-through camera: pull back, swing along the great circle, then ease in slowly */
+function fitGlobeSelection(instant=false){
  stopCameraAnimation();stopGlobeCoast();
  if(!globeSVG||!globeActive||$map('mapTools').hidden)return;
  const target=selectionCamera();if(!target)return;
+ const id=flightId;
  globeSVG.interrupt();
+ const clamp01=v=>Math.max(0,Math.min(1,v)),mix=(a,b,t)=>a+(b-a)*t;
+ const seg=(u,a,b)=>b<=a?(u>=b?1:0):clamp01((u-a)/(b-a));
  const start=globeProjection.rotate(),startK=d3.zoomTransform(globeSVG.node()).k;
- const delta=((target.rotation[0]-start[0]+540)%360)-180;
- const apply=t=>{globeProjection.rotate([start[0]+delta*t,start[1]+(target.rotation[1]-start[1])*t,0]);globeSVG.call(globeZoomBehavior.transform,d3.zoomIdentity.scale(Math.exp(Math.log(startK)+(Math.log(target.zoom)-Math.log(startK))*t)));};
- if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)apply(1);
- else {
-  const begun=performance.now(),duration=1400;
-  function frame(now){const progress=Math.min(1,(now-begun)/duration);apply(d3.easeCubicInOut(progress));cameraFrame=progress<1?requestAnimationFrame(frame):null;}
+ const c0=[-start[0],-start[1]],c1=[-target.rotation[0],-target.rotation[1]];
+ const lnS=Math.log(startK),lnT=Math.log(target.zoom);
+ const dist=d3.geoDistance(c0,c1);                       /* radians along the great circle */
+ const pull=d3.easeSinInOut(clamp01(dist*Math.sqrt(Math.max(1,startK))/1.1)); /* how far to pull back */
+ const lnCruise=mix(lnS,Math.max(Math.log(.85),Math.min(lnS,lnT,0)),pull);
+ const along=d3.geoInterpolate(c0,c1);
+ const a=.25*pull,b=.6*pull;                             /* out phase [0,a], travel, in phase [b,1] */
+ const apply=u=>{
+  const r=u>=1?1:d3.easeCubicInOut(seg(u,a*.5,b+(1-b)*.35));
+  const c=along(r);
+  globeProjection.rotate(u>=1?target.rotation:[-c[0],-c[1],0]);
+  const ln=mix(lnS,lnCruise,d3.easeCubicInOut(seg(u,0,a)))+(lnT-lnCruise)*d3.easeCubicInOut(seg(u,b,1));
+  globeSVG.call(globeZoomBehavior.transform,d3.zoomIdentity.scale(u>=1?target.zoom:Math.exp(ln)));
+ };
+ if(instant||window.matchMedia('(prefers-reduced-motion:reduce)').matches){apply(1);return;}
+ const duration=Math.max(1700,Math.min(4800,1500+dist*1100+Math.abs(lnT-lnS)*260));
+ whenGlobeVisible(()=>{
+  if(id!==flightId)return;                               /* a newer selection or the user took over */
+  const begun=performance.now();
+  function frame(now){
+   if(id!==flightId)return;
+   const u=Math.min(1,(now-begun)/duration);apply(u);
+   cameraFrame=u<1?requestAnimationFrame(frame):null;
+  }
   cameraFrame=requestAnimationFrame(frame);
- }
+ });
 }
 function stepGlobeZoom(factor){
  stopCameraAnimation();stopGlobeCoast();
@@ -1729,11 +1814,13 @@ startGlobe();
 
 /* ================= ABOUT PANEL ================= */
 (function () {
-const aboutBtn = document.getElementById('aboutTab');
-const aboutPanel = document.getElementById('hamburgerPanel');
+const panels = [
+  { btn: document.getElementById('aboutTab'), el: document.getElementById('hamburgerPanel') },
+  { btn: document.getElementById('feedbackTab'), el: document.getElementById('feedbackPanel') }
+].filter(p => p.btn && p.el);
 
-/* Place the panel over the thumbnail column */
-function positionPanels() {
+/* Place a panel over the thumbnail column */
+function positionPanel(panel) {
 const controls = document.getElementById('thumbnailControls');
 const container = controls ? controls.parentElement : null;
 let left, top, w, h;
@@ -1743,7 +1830,7 @@ const r = container.getBoundingClientRect();
 left = r.left + window.scrollX;
 top = r.top + window.scrollY;
 w = r.width;
-h = r.height;
+h = Math.max(r.height, 400); /* stays usable when the gallery is collapsed on small screens */
 } else {
 const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom || 0;
 top = headerBottom + window.scrollY + 8;
@@ -1752,41 +1839,42 @@ h = 560;
 left = window.scrollX + window.innerWidth - w - 12;
 }
 
-aboutPanel.style.left = `${left}px`;
-aboutPanel.style.top = `${top}px`;
-aboutPanel.style.width = `${w}px`;
-aboutPanel.style.height = `${h}px`;
+panel.style.left = `${left}px`;
+panel.style.top = `${top}px`;
+panel.style.width = `${w}px`;
+panel.style.height = `${h}px`;
 }
 
 function hideAll() {
-aboutPanel.hidden = true;
-aboutBtn.classList.remove('open');
-aboutBtn.setAttribute('aria-expanded', 'false');
+panels.forEach(p => {
+p.el.hidden = true;
+p.btn.classList.remove('open');
+p.btn.setAttribute('aria-expanded', 'false');
+});
 }
 
-function toggle(target) {
-const wasHidden = target.hidden;
+function toggle(p) {
+const wasHidden = p.el.hidden;
 hideAll();
 if (!wasHidden) return;
-positionPanels();
-target.hidden = false;
-if (target === aboutPanel) {
-aboutBtn.classList.add('open');
-aboutBtn.setAttribute('aria-expanded', 'true');
-}
+positionPanel(p.el);
+p.el.hidden = false;
+p.btn.classList.add('open');
+p.btn.setAttribute('aria-expanded', 'true');
+p.el.dispatchEvent(new CustomEvent('panelopen'));
 }
 
-aboutBtn.addEventListener('click', () => toggle(aboutPanel));
+panels.forEach(p => p.btn.addEventListener('click', () => toggle(p)));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') hideAll(); });
 
 /* Click anywhere else closes the panels */
 document.addEventListener('click', e => {
-if (aboutPanel.contains(e.target) || aboutBtn.contains(e.target)) return;
+if (panels.some(p => p.el.contains(e.target) || p.btn.contains(e.target))) return;
 hideAll();
 }, true);
 
 window.addEventListener('resize', () => {
-if (!aboutPanel.hidden) positionPanels();
+panels.forEach(p => { if (!p.el.hidden) positionPanel(p.el); });
 });
 })();
 
@@ -1828,6 +1916,170 @@ sync();
     counter.hidden=false;
   }catch(error){/* Keep the footer quiet when blocked, disabled, or offline. */}
   finally{clearTimeout(timeout);}
+})();
+</script>
+
+<script>
+/* ================= LIKES =================
+   Each bird has a public counter on a free counting service (no account, no key). Only the bird's name
+   goes to it. To switch service, change COUNTER and the two request paths below. */
+(function () {
+const COUNTER = 'https://countapi.mileshilliard.com/api/v1/';
+const KEY_PREFIX = 'birdblog-majsujan-like-'; /* keys are public and shared between all users of the service: keep this unique */
+const REMEMBER_LIKES = true; /* remember "I liked this" on this device only (localStorage). Set false to forget on reload. */
+
+const counts = new Map();   /* species -> total, only when actually read from the service */
+let liked = new Set();
+try { if (REMEMBER_LIKES) liked = new Set(JSON.parse(localStorage.getItem('likedBirds') || '[]')); } catch (e) {}
+function saveLiked() { if (!REMEMBER_LIKES) return; try { localStorage.setItem('likedBirds', JSON.stringify([...liked])); } catch (e) {} }
+
+const key = name => KEY_PREFIX + name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+async function request(action, name) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 6000);
+  try { return await fetch(COUNTER + action + '/' + encodeURIComponent(key(name)), { credentials: 'omit', referrerPolicy: 'no-referrer', signal: controller.signal }); }
+  finally { clearTimeout(timeout); }
+}
+const readValue = async r => { const n = parseInt(String((await r.json()).value), 10); return Number.isFinite(n) ? n : null; };
+
+async function readCount(name) {
+  if (counts.has(name)) return;
+  try {
+    const r = await request('get', name);
+    if (r.status === 404) { counts.set(name, 0); return; }   /* never liked yet */
+    if (!r.ok) return;
+    const n = await readValue(r);
+    if (n !== null) counts.set(name, n);
+  } catch (e) { /* blocked or offline: show the heart without a number */ }
+}
+
+/* One heart button in the caption bar, one in the full screen view; both share the same state */
+const views = [];
+function bind(btnId, countId) {
+  const btn = document.getElementById(btnId), countEl = document.getElementById(countId);
+  if (!btn || !countEl) return null;
+  const view = { btn, countEl, timer: null };
+  views.push(view);
+  btn.addEventListener('click', () => like(view));
+  return view;
+}
+
+function render(view) {
+  const name = view.btn.dataset.species || '';
+  const isLiked = liked.has(name);
+  let n = counts.get(name);
+  if (n != null && isLiked && n < 1) n = 1;
+  view.btn.setAttribute('aria-pressed', isLiked ? 'true' : 'false');
+  view.btn.setAttribute('aria-label', name ? (isLiked ? 'You liked ' + name : 'Like ' + name) : 'Like this bird');
+  view.btn.title = isLiked ? 'Thanks for the like' : 'Like this bird';
+  view.countEl.textContent = n ? n.toLocaleString() : '';
+}
+const renderAll = name => views.forEach(v => { if (v.btn.dataset.species === name) render(v); });
+
+function show(view, name) {
+  if (!view) return;
+  view.btn.dataset.species = name || '';
+  view.btn.disabled = !name;
+  render(view);
+  clearTimeout(view.timer);
+  view.timer = setTimeout(async () => {
+    await readCount(name);
+    if (view.btn.dataset.species === name) render(view);
+  }, 300); /* skip lookups while flicking quickly through birds */
+}
+
+async function like(view) {
+  const name = view.btn.dataset.species;
+  if (!name || liked.has(name)) return;
+  liked.add(name);
+  saveLiked();
+  if (counts.has(name)) counts.set(name, counts.get(name) + 1);
+  renderAll(name);
+  view.btn.classList.remove('pop'); void view.btn.offsetWidth; view.btn.classList.add('pop');
+  try {
+    const r = await request('hit', name);
+    if (r.ok) { const n = await readValue(r); if (n !== null) { counts.set(name, n); renderAll(name); } }
+  } catch (e) { /* the heart stays filled on this device even if the counter could not be reached */ }
+}
+
+const main = bind('likeBtn', 'likeCount');
+const full = bind('lightboxLikeBtn', 'lightboxLikeCount');
+window.updateLikeButton = name => show(main, name);
+window.updateLightboxLike = name => show(full, name);
+
+/* In case a bird was already shown before this script ran */
+const current = document.getElementById('dailyBirdCaption')?.textContent;
+if (current && typeof birds !== 'undefined' && birds[current]) window.updateLikeButton(current);
+})();
+
+/* ================= FEEDBACK =================
+   Sent through Web3Forms (free, no cookies). Paste your access key below; until then the form
+   falls back to opening the visitor's mail app. */
+(function () {
+const ENDPOINT = 'https://api.web3forms.com/submit';
+const ACCESS_KEY = 'PASTE-YOUR-WEB3FORMS-ACCESS-KEY-HERE';
+const MIN_GAP_MS = 20000;
+
+const panel = document.getElementById('feedbackPanel');
+const form = document.getElementById('feedbackForm');
+if (!panel || !form) return;
+const msg = document.getElementById('fbMessage'), mail = document.getElementById('fbEmail');
+const trap = document.getElementById('fbBotcheck'), send = document.getElementById('fbSend'), status = document.getElementById('fbStatus');
+const configured = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(ACCESS_KEY);
+let openedAt = Date.now(), lastSent = 0, sending = false;
+
+const setStatus = text => { status.textContent = text; };
+
+panel.addEventListener('panelopen', () => {
+  openedAt = Date.now();
+  if (window.matchMedia('(hover: hover)').matches) msg.focus(); /* don't pop the keyboard on phones */
+});
+
+function mailtoFallback(text, reason) {
+  const to = ['mdajs4991', 'gmail.com'].join('@');
+  const href = 'mailto:' + to + '?subject=' + encodeURIComponent('BirdBlog feedback') + '&body=' + encodeURIComponent(text.slice(0, 1500));
+  status.textContent = reason + ' ';
+  const a = document.createElement('a');
+  a.href = href; a.textContent = 'Send it by email instead';
+  status.appendChild(a);
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (sending) return;
+  const message = msg.value.trim(), email = mail.value.trim();
+  if (message.length < 3) { setStatus('Please write a short message first.'); msg.focus(); return; }
+  if (email && !mail.checkValidity()) { setStatus('That email address does not look right. You can also leave it empty.'); mail.focus(); return; }
+  if (trap.checked || Date.now() - openedAt < 1500) { setStatus('Thank you! Your message has been sent.'); return; } /* quietly drop bots */
+  if (Date.now() - lastSent < MIN_GAP_MS) { setStatus('Please wait a moment before sending another message.'); return; }
+
+  const text = message;
+  if (!configured) { mailtoFallback(text, 'Direct sending is not set up yet.'); return; }
+
+  sending = true; send.disabled = true; setStatus('Sending…');
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+  try {
+    const r = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(Object.assign({ access_key: ACCESS_KEY, subject: 'BirdBlog feedback', from_name: 'BirdBlog visitor', message: text, botcheck: false }, email ? { email } : {})),
+      credentials: 'omit',
+      signal: controller.signal
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.success) throw new Error('send failed');
+    lastSent = Date.now();
+    msg.value = ''; mail.value = '';
+    setStatus('Thank you! Your message has been sent.');
+    try { if (typeof track === 'function') track('feedback-sent'); } catch (err) {}
+  } catch (err) {
+    mailtoFallback(text, 'Sorry, that did not go through.');
+  } finally {
+    clearTimeout(timeout); sending = false; send.disabled = false;
+  }
+});
 })();
 </script>
 </body>
