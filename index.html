@@ -1540,7 +1540,7 @@ $map('globeMinus').onclick=()=>stepGlobeZoom(1/1.6);
 new ResizeObserver(()=>{if(globeProjection)drawCountryGlobe();}).observe($map('mapStage'));
 new MutationObserver(()=>{if(globeProjection)drawCountryGlobe();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
-function regionStyle(feature){const p=feature.properties,dark=document.documentElement.dataset.theme==='dark';return {fillColor:regionFill(feature),fillOpacity:.68,color:selectedRegion===p.id?(dark?'#b5d9c3':'#173d2b'):(dark?'#77918a':'#87968a'),weight:selectedRegion===p.id?2:.8};}
+function regionStyle(feature){const dark=document.documentElement.dataset.theme==='dark';return {fillColor:regionFill(feature),fillOpacity:.68,color:dark?'#77918a':'#87968a',weight:.8};}
 function updateRegionLayer(){if(globeProjection)drawCountryGlobe();}
 function selectBirdRegion(id){
  hideRegionTooltip();
