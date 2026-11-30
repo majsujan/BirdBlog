@@ -1604,7 +1604,7 @@ function selectionCamera(){
   const mobile=window.matchMedia('(max-width:760px)').matches;
   // Overseas islands must not force a phone's country view out to continental scale.
   let focus=country;
-  if(mobile&&country.geometry.type==='MultiPolygon'){
+ if(country.geometry.type==='MultiPolygon'){
    const parts=country.geometry.coordinates.map(coordinates=>({type:'Feature',properties:country.properties,geometry:{type:'Polygon',coordinates}}));
    const main=parts.sort((a,b)=>d3.geoArea(orientGlobeFeature(b))-d3.geoArea(orientGlobeFeature(a)))[0],center=d3.geoCentroid(orientGlobeFeature(main));
    focus={type:'FeatureCollection',features:parts.filter(p=>p===main||d3.geoDistance(center,d3.geoCentroid(orientGlobeFeature(p)))<.22)};
