@@ -258,11 +258,10 @@ footer p { margin: 0; }
 .bird-info-toggle.open { transform: none; }
 .bird-info-toggle:active { transform: scale(.95); }
 
-.bird-info-drawer { position: absolute; left: 0; right: 0; bottom: 100%; min-height: 105px; background: rgba(45,45,45,.72); backdrop-filter: blur(4px); box-shadow: 0 -4px 16px rgba(0,0,0,.15); padding: 10px 20px; border-top: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; justify-content: center; opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .32s ease, transform .32s cubic-bezier(.22,.8,.28,1); z-index: 1; }
+.bird-info-drawer { position: absolute; left: 0; right: 0; bottom: 100%; min-height: 78px; background: rgba(45,45,45,.72); backdrop-filter: blur(4px); box-shadow: 0 -4px 16px rgba(0,0,0,.15); padding: 10px 20px; border-top: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; justify-content: center; opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .32s ease, transform .32s cubic-bezier(.22,.8,.28,1); z-index: 1; }
 .bird-info-drawer.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
 .drawer-scientific { font-style: italic; font-weight: 400; font-size: 18px; color: #ffffff; line-height: 1.5; margin-bottom: 6px; }
-.drawer-observed { font-size: 16px; color: #ececec; line-height: 1.5; margin-bottom: 4px; }
-.drawer-trivia { font-size: 16px; color: #ececec; line-height: 1.5; }
+.drawer-observed { font-size: 16px; color: #ececec; line-height: 1.5; }
 .drawer-map-btn {
     padding: 0;
     border: none;
@@ -802,7 +801,6 @@ html[data-theme="dark"] .fb-send { color: #16211f; }
 <div id="birdInfoDrawer" class="bird-info-drawer">
 <div class="drawer-scientific">Scientific name</div>
 <div class="drawer-observed"></div>
-<div class="drawer-trivia">ℹ️ Bird facts coming soon</div>
 </div>
 
 <div class="bird-title-group">
