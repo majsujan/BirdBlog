@@ -592,7 +592,7 @@ html:not([data-theme="dark"]) .surprise-label{text-shadow:0 1px 3px rgba(0,0,0,.
 #regionTooltipCountry{display:block;font-size:10px;letter-spacing:.05em;color:var(--ink-soft);margin-bottom:3px}
 #regionTooltipName{display:block;font-size:14px;font-weight:500;max-width:210px;white-space:normal}
 #regionTooltipCount{display:block;font-size:11px;color:var(--ink-soft);margin-top:5px}
-#birdGlobe .region:focus-visible{stroke:var(--active);stroke-width:2;outline:none}
+#birdGlobe .region:hover,#birdGlobe .region:focus-visible{stroke:var(--active);stroke-width:2;outline:none}
 .bird-list-row~p,#birdListRows>p{padding:15px 0;color:var(--ink-soft);font-size:13px;line-height:1.6}
 
 /* Desktop explorer fills more of the viewport while allowing for its heading and footer. */
@@ -1540,7 +1540,7 @@ $map('globeMinus').onclick=()=>stepGlobeZoom(1/1.6);
 new ResizeObserver(()=>{if(globeProjection)drawCountryGlobe();}).observe($map('mapStage'));
 new MutationObserver(()=>{if(globeProjection)drawCountryGlobe();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
-function regionStyle(feature){const dark=document.documentElement.dataset.theme==='dark';return {fillColor:regionFill(feature),fillOpacity:.68,color:dark?'#77918a':'#87968a',weight:.8};}
+function regionStyle(feature){const p=feature.properties,dark=document.documentElement.dataset.theme==='dark';return {fillColor:regionFill(feature),fillOpacity:.68,color:selectedRegion===p.id?(dark?'#b5d9c3':'#173d2b'):(dark?'#77918a':'#87968a'),weight:selectedRegion===p.id?2:.8};}
 function updateRegionLayer(){if(globeProjection)drawCountryGlobe();}
 function selectBirdRegion(id){
  hideRegionTooltip();
@@ -1597,103 +1597,24 @@ function cameraForFeature(raw,detail=false){
 }
 
 function selectionCamera(){
-  if(!selectedCountry){
-    const v=globeViewport();
-    return {
-      rotation:[0,-20,0],
-      zoom:window.matchMedia('(max-width:760px)').matches
-        ?Math.max(.85,Math.min(v.width-28,v.height-28)/(2*v.base))
-        :1
-    };
+ if(!selectedCountry){const v=globeViewport();return {rotation:[0,-20,0],zoom:window.matchMedia('(max-width:760px)').matches?Math.max(.85,Math.min(v.width-28,v.height-28)/(2*v.base)):1};}
+ const country=worldGeometry?.features.find(f=>normalizeName(f.properties.name)===selectedCountry);
+ const region=selectedRegion?regionsData.boundaries.features.find(f=>f.properties.id===selectedRegion):null;
+ if(country){
+  const mobile=window.matchMedia('(max-width:760px)').matches;
+  // Overseas islands must not force a phone's country view out to continental scale.
+  let focus=country;
+  if(mobile&&country.geometry.type==='MultiPolygon'){
+   const parts=country.geometry.coordinates.map(coordinates=>({type:'Feature',properties:country.properties,geometry:{type:'Polygon',coordinates}}));
+   const main=parts.sort((a,b)=>d3.geoArea(orientGlobeFeature(b))-d3.geoArea(orientGlobeFeature(a)))[0],center=d3.geoCentroid(orientGlobeFeature(main));
+   focus={type:'FeatureCollection',features:parts.filter(p=>p===main||d3.geoDistance(center,d3.geoCentroid(orientGlobeFeature(p)))<.22)};
   }
-
-  const country=worldGeometry?.features.find(
-    f=>normalizeName(f.properties.name)===selectedCountry
-  );
-
-  const region=selectedRegion
-    ?regionsData.boundaries.features.find(
-      f=>f.properties.id===selectedRegion
-    )
-    :null;
-
-  if(country){
-    const mobile=window.matchMedia('(max-width:760px)').matches;
-
-    // Prefer the combined regional boundaries when available.
-    const regionalFeatures=regionsData.boundaries.features.filter(
-      f=>f.properties.country===selectedCountry
-    );
-
-    if(regionalFeatures.length){
-      const regionalCollection={
-        type:'FeatureCollection',
-        features:regionalFeatures
-      };
-
-      // Fit all regions into the available display area.
-      const target=cameraForFeature(regionalCollection);
-
-      if(region){
-        const center=d3.geoCentroid(orientGlobeFeature(region));
-        target.rotation=[-center[0],-center[1],0];
-      }
-
-      return target;
-    }
-
-    // Countries without regional boundaries retain the existing behaviour.
-    let focus=country;
-
-    if(mobile&&country.geometry.type==='MultiPolygon'){
-      const parts=country.geometry.coordinates.map(coordinates=>({
-        type:'Feature',
-        properties:country.properties,
-        geometry:{type:'Polygon',coordinates}
-      }));
-
-      const main=parts.sort(
-        (a,b)=>d3.geoArea(orientGlobeFeature(b))-
-               d3.geoArea(orientGlobeFeature(a))
-      )[0];
-
-      const center=d3.geoCentroid(orientGlobeFeature(main));
-
-      focus={
-        type:'FeatureCollection',
-        features:parts.filter(
-          p=>p===main||
-             d3.geoDistance(
-               center,
-               d3.geoCentroid(orientGlobeFeature(p))
-             )<.22
-        )
-      };
-    }
-
-    const target=cameraForFeature(focus,mobile);
-
-    if(mobile){
-      target.zoom=Math.min(80,Math.max(3.5,target.zoom));
-    }
-
-    if(region){
-      const center=d3.geoCentroid(orientGlobeFeature(region));
-      target.rotation=[-center[0],-center[1],0];
-    }
-
-    return target;
-  }
-
-  const island=selectedCountry==='Aruba'
-    ?[-69.97,12.52]
-    :selectedCountry==='Curaçao'
-      ?[-68.99,12.17]
-      :null;
-
-  return island
-    ?{rotation:[-island[0],-island[1],0],zoom:65}
-    :null;
+  const target=cameraForFeature(focus,mobile);if(mobile)target.zoom=Math.min(80,Math.max(3.5,target.zoom));
+  if(region){const center=d3.geoCentroid(orientGlobeFeature(region));target.rotation=[-center[0],-center[1],0];}
+  return target;
+ }
+ const island=selectedCountry==='Aruba'?[-69.97,12.52]:selectedCountry==='Curaçao'?[-68.99,12.17]:null;
+ return island?{rotation:[-island[0],-island[1],0],zoom:65}:null;
 }
 
 /* Wait until the globe is on screen (e.g. after the page's smooth scroll) so the flight isn't played off-screen */
