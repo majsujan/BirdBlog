@@ -479,7 +479,10 @@
     ]
   },
   "Black-throated Thrush": {
-    "photo": "https://ik.imagekit.io/majsujan/birdblog/black-throated-thrush.jpg",
+    "photos": [
+      "https://ik.imagekit.io/majsujan/birdblog/black-throated-thrush.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/black-throated-thrush-2.jpg"
+      ],
     "countries": [
       "Norway"
     ]
@@ -1947,7 +1950,10 @@
     ]
   },
   "Gray-headed Woodpecker": {
-    "photo": "https://ik.imagekit.io/majsujan/birdblog/gray-headed-woodpecker.jpg",
+    "photos": [
+      "https://ik.imagekit.io/majsujan/birdblog/gray-headed-woodpecker.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/gray-headed-woodpecker-2.jpg"
+       ],
     "countries": [
       "Norway"
     ]
