@@ -1624,7 +1624,10 @@
     ]
   },
   "Eurasian Treecreeper": {
-    "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-treecreeper.jpg",
+    "photos": [
+  "https://ik.imagekit.io/majsujan/birdblog/eurasian-treecreeper.jpg",
+  "https://ik.imagekit.io/majsujan/birdblog/eurasian-treecreeper-2.jpg",
+   ],   
     "countries": [
       "Norway"
     ]
