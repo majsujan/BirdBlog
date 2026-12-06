@@ -480,7 +480,7 @@
   },
   "Black-throated Thrush": {
     "photos": [
-      "https://ik.imagekit.io/majsujan/birdblog/black-throated-thrush.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/black-throated-thrush-3.jpg",
       "https://ik.imagekit.io/majsujan/birdblog/black-throated-thrush-2.jpg"
       ],
     "countries": [
@@ -802,7 +802,10 @@
     ]
   },
   "Coal Tit": {
-    "photo": "https://ik.imagekit.io/majsujan/birdblog/coal-tit.jpg",
+    "photos": [
+    "https://ik.imagekit.io/majsujan/birdblog/coal-tit.jpg",
+    "https://ik.imagekit.io/majsujan/birdblog/coal-tit-2.jpg"
+   ],
     "countries": [
       "Norway"
     ]
@@ -1774,7 +1777,11 @@
     ]
   },
   "Fieldfare": {
-    "photo": "https://ik.imagekit.io/majsujan/birdblog/fieldfare.jpg",
+    "photos": [
+    "https://ik.imagekit.io/majsujan/birdblog/fieldfare.jpg",
+    "https://ik.imagekit.io/majsujan/birdblog/fieldfare-2.jpg",
+    "https://ik.imagekit.io/majsujan/birdblog/fieldfare-3.jpg"
+    ],
     "countries": [
       "Denmark",
       "Estonia",
@@ -1950,10 +1957,8 @@
     ]
   },
   "Gray-headed Woodpecker": {
-    "photos": [
-      "https://ik.imagekit.io/majsujan/birdblog/gray-headed-woodpecker.jpg",
-      "https://ik.imagekit.io/majsujan/birdblog/gray-headed-woodpecker-2.jpg"
-       ],
+    "photo": 
+      "https://ik.imagekit.io/majsujan/birdblog/gray-headed-woodpecker-2.jpg",
     "countries": [
       "Norway"
     ]
@@ -3989,7 +3994,11 @@
     ]
   },
   "Willow Tit": {
-    "photo": "https://ik.imagekit.io/majsujan/birdblog/willow-tit.jpg",
+    "photos": [
+    "https://ik.imagekit.io/majsujan/birdblog/willow-tit.jpg",
+    "https://ik.imagekit.io/majsujan/birdblog/willow-tit-2.jpg",
+    "https://ik.imagekit.io/majsujan/birdblog/willow-tit-3.jpg",
+    ],
     "countries": [
       "Norway",
       "Sweden"
