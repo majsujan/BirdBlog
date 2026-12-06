@@ -1241,8 +1241,11 @@
     ]
   },
   "Crested Tit": {
-    "photo": "https://ik.imagekit.io/majsujan/birdblog/crested-tit.jpg",
-    "countries": [
+    "photos": [
+    "https://ik.imagekit.io/majsujan/birdblog/crested-tit.jpg",
+    "https://ik.imagekit.io/majsujan/birdblog/crested-tit-2.jpg"
+    ],
+      "countries": [
       "Norway",
       "Sweden"
     ]
@@ -2983,7 +2986,10 @@
     ]
   },
   "Pin-striped Tit-Babbler": {
-    "photo": "https://ik.imagekit.io/majsujan/birdblog/pin-striped-tit-babbler.jpg",
+    "photos": [
+    "https://ik.imagekit.io/majsujan/birdblog/pin-striped-tit-babbler-2.jpg",
+    "https://ik.imagekit.io/majsujan/birdblog/pin-striped-tit-babbler-.jpg"  
+      ],
     "countries": [
       "Bangladesh",
       "Thailand"
