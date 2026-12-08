@@ -808,7 +808,7 @@ Bird enthusiast and photographer, medical doctor, and life science researcher fr
 <a class="about-link" href="https://www.instagram.com/birdblog.majsujan/" target="_blank" rel="noopener" data-goatcounter-click="link-instagram">Instagram</a>
 <a class="about-link" href="https://www.flickr.com/photos/birdblog-suzonabuzafor/" target="_blank" rel="noopener" data-goatcounter-click="link-flickr">Flickr</a>
 <a class="about-link" href="https://ebird.org/profile/MTk3MTk3MQ" target="_blank" rel="noopener" data-goatcounter-click="link-ebird">eBird</a>
-<a class="about-link" href="feed.xml" target="_blank" rel="noopener" data-goatcounter-click="link-rss">RSS</a>
+<a class="about-link" id="rssLink" href="feed.xml" target="_blank" rel="noopener" title="Copy the feed address for your RSS reader" data-goatcounter-click="link-rss">RSS</a>
 </div>
 <section class="about-credits" aria-labelledby="creditsHeading"><div id="creditsHeading" class="about-subtitle">Credits</div><p>Bird records · eBird</p><p>Map boundaries · Natural Earth &amp; geoBoundaries</p></section>
 <section class="about-credits about-privacy" aria-labelledby="privacyHeading"><div id="privacyHeading" class="about-subtitle">Privacy</div><p>BirdBlog sets no cookies. <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GoatCounter</a> provides basic visit and link-click statistics without saving IP addresses. Likes are counted by a small public counter service, and your browser remembers on your device which birds you liked. Feedback, and the email address if you add one, goes to my inbox through <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Web3Forms</a>. These services see your IP address, as any server you contact does.</p></section>
@@ -1938,6 +1938,25 @@ window.updateLightboxLike = name => show(full, name);
 /* In case a bird was already shown before this script ran */
 const current = document.getElementById('dailyBirdCaption')?.textContent;
 if (current && typeof birds !== 'undefined' && birds[current]) window.updateLikeButton(current);
+})();
+
+/* ================= RSS BUTTON =================
+   A browser only shows the raw feed text, so the button copies the feed address for an RSS reader instead.
+   Without clipboard access it simply opens the feed. */
+(function () {
+const link = document.getElementById('rssLink');
+if (!link) return;
+const FEED = 'https://birdblog-majsujan.eu/feed.xml';
+let timer;
+link.addEventListener('click', async e => {
+  if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+  e.preventDefault();
+  try { await navigator.clipboard.writeText(FEED); }
+  catch (err) { window.open(FEED, '_blank', 'noopener'); return; }
+  link.textContent = 'Address copied · paste it in your RSS reader';
+  clearTimeout(timer);
+  timer = setTimeout(() => { link.textContent = 'RSS'; }, 4000);
+});
 })();
 
 /* ================= FEEDBACK =================
