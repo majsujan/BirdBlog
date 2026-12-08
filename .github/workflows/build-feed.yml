@@ -1,0 +1,48 @@
+name: Build feed
+
+# Runs whenever birds.json (or the script) is changed on main, and from the "Run workflow" button.
+on:
+  push:
+    branches: [main]
+    paths:
+      - birds.json
+      - build_feed.py
+  workflow_dispatch:
+
+permissions:
+  contents: write   # lets the workflow save the updated feed.xml
+  pages: write      # lets it ask GitHub Pages to publish it
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Build feed.xml
+        run: python build_feed.py
+
+      - name: Save feed.xml if it changed
+        id: save
+        run: |
+          if [ -z "$(git status --porcelain -- feed.xml)" ]; then
+            echo "feed.xml is already up to date"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add feed.xml
+            git commit -m "Update feed.xml"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Ask GitHub Pages to publish it
+        if: steps.save.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds"
