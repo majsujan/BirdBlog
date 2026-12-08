@@ -46,7 +46,7 @@ document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
 --footer-bg: #efeadc;
 --track-caps: .14em;
 --ctl-h: 40px;
---fab: 44px;
+--fab: 34px;
 --fab-bottom: 16px;
 --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -179,12 +179,9 @@ footer p { margin: 0; }
 .bird-day-main { width: 100%; min-width: 0; margin: 0; padding: 0; position: relative; background: #444; }
 .bird-day-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; touch-action: pan-y; }
 
-.photos-btn, .surprise-btn { position: absolute; z-index: 5; display: inline-flex; align-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 20px; background: rgba(0,0,0,.45); backdrop-filter: blur(4px); color: #fff; font-family: inherit; font-size: 14px; line-height: 1; letter-spacing: .02em; cursor: pointer; transition: background .2s ease, transform .15s ease; -webkit-tap-highlight-color: transparent; }
-.photos-btn { top: 14px; right: 14px; gap: 7px; padding: 7px 13px 7px 11px; }
-.photos-btn[hidden] { display: none; }
-.photos-btn:hover { background: rgba(0,0,0,.7); transform: scale(1.04); }
-.photos-btn:focus-visible, .surprise-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.photos-btn svg, .surprise-btn svg { display: block; flex: 0 0 auto; }
+.surprise-btn { position: absolute; z-index: 5; display: inline-flex; align-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 20px; background: rgba(0,0,0,.45); backdrop-filter: blur(4px); color: #fff; font-family: inherit; font-size: 14px; line-height: 1; letter-spacing: .02em; cursor: pointer; transition: background .2s ease, transform .15s ease; -webkit-tap-highlight-color: transparent; }
+.surprise-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.surprise-btn svg { display: block; flex: 0 0 auto; }
 /* Surprise me: bottom right, label grows leftward so the dice stays under the thumb */
 .surprise-btn { bottom: var(--fab-bottom); left: 14px; height: var(--fab); min-width: var(--fab); padding: 0 calc((var(--fab) - 22px) / 2); overflow: hidden; border-color: rgba(0,0,0,.45); border-radius: 999px; background: rgba(255,255,255,.92); color: #222; backdrop-filter: none; }
 .surprise-btn:hover { background: #ffffff; }
@@ -196,7 +193,7 @@ footer p { margin: 0; }
 .expand-btn[hidden] { display: none; }
 .surprise-btn.rolling svg { animation: diceRoll .5s ease; }
 @keyframes diceRoll { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-@media (max-width: 600px) { .photos-btn { top: 8px; right: 8px; padding: 6px 10px 6px 9px; font-size: 13px; } .surprise-btn { left: 10px; } .expand-btn { left: auto; right: 10px; } :root { --fab: 36px; --fab-bottom: 8px; } }
+@media (max-width: 600px) { .surprise-btn { left: 10px; } .expand-btn { left: auto; right: 10px; } :root { --fab: 34px; --fab-bottom: 8px; } }
 
 .bird-day-frame::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 35%; background: linear-gradient(to top, rgba(0,0,0,.55), transparent); pointer-events: none; z-index: 3; }
 .bird-day-image { display: block; width: 100%; height: 100%; object-fit: cover; background: white; transition: opacity .25s ease, transform .25s ease; }
@@ -558,10 +555,10 @@ footer .footer-line{display:flex;align-items:center;justify-content:center;gap:1
 .thumbnail-column{padding-bottom:12px}
 .bird-caption-bar{border-bottom:1px solid var(--line)}
 #mapTools{border-top:1px solid var(--line);border-radius:0;box-shadow:none}
-.photos-btn,.surprise-btn,.center-dot,.center-dot.playing,.nav-arrow{background:var(--paper);color:var(--ink);border:1px solid var(--line);text-shadow:none;box-shadow:0 1px 6px #0002}
-.photos-btn:hover,.surprise-btn:hover,.center-dot:hover,.nav-arrow:hover{background:var(--paper-2);color:var(--ink)}
+.surprise-btn,.center-dot,.center-dot.playing,.nav-arrow{background:var(--paper);color:var(--ink);border:1px solid var(--line);text-shadow:none;box-shadow:0 1px 6px #0002}
+.surprise-btn:hover,.center-dot:hover,.nav-arrow:hover{background:var(--paper-2);color:var(--ink)}
 .nav-arrow{border-radius:6px;padding:5px 8px;font-size:26px}
-.photos-btn:focus-visible,.surprise-btn:focus-visible,.center-dot:focus-visible,.nav-arrow:focus-visible{outline:2px solid var(--active);outline-offset:3px}
+.surprise-btn:focus-visible,.center-dot:focus-visible,.nav-arrow:focus-visible{outline:2px solid var(--active);outline-offset:3px}
 #globeCountry svg{display:block;width:18px;height:18px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 #globeCountry[hidden]{display:none!important}
 @media(min-width:761px){
@@ -647,6 +644,19 @@ html[data-theme="dark"] .fb-send { color: #16211f; }
 .fb-contact .about-subtitle { margin-top: 0; }
 .fb-contact .about-links { margin-top: 8px; }
 .fb-note { margin: 0; font-size: 12px; line-height: 1.5; color: var(--ink-soft); text-align: left; }
+/* ===== Photo overlay icons: dice, full view and heart are bare icons of one size (no circle); the slideshow circle is smaller ===== */
+:root { --icon: 26px; }
+.surprise-btn { min-width: var(--fab); padding: 0 calc((var(--fab) - var(--icon)) / 2); }
+.surprise-btn svg, .lightbox .like-btn svg { width: var(--icon); height: var(--icon); }
+html .surprise-btn, html .surprise-btn:hover, html .lightbox .like-btn, html .lightbox .like-btn:hover:not(:disabled) {
+background: transparent !important; border-color: transparent !important; box-shadow: none !important; backdrop-filter: none !important; }
+html .surprise-btn, html .surprise-btn:hover, html .lightbox .like-btn:not([aria-pressed="true"]), html .lightbox .like-btn:not([aria-pressed="true"]):hover:not(:disabled) { color: #ffffff; }
+html .lightbox .like-btn { padding: 0 calc((var(--fab) - var(--icon)) / 2); gap: 4px; }
+.surprise-btn svg, .lightbox .like-btn svg { filter: drop-shadow(0 1px 2px rgba(0,0,0,.75)) drop-shadow(0 0 5px rgba(0,0,0,.35)); transition: transform .15s ease; }
+.surprise-btn:hover svg, .lightbox .like-btn:hover:not(:disabled) svg { transform: scale(1.12); }
+.surprise-label, .lightbox .like-count { text-shadow: 0 1px 3px rgba(0,0,0,.85); }
+.center-dot svg { width: 15px; height: 15px; }
+html .nav-arrow { font-size: 24px; padding: 5px 7px; } /* arrows scaled to sit with the smaller slideshow circle */
 </style>
 
 <script data-goatcounter="https://birdblog-majsujan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -677,11 +687,6 @@ html[data-theme="dark"] .fb-send { color: #16211f; }
 
 <div class="bird-day-frame">
 <img id="dailyBirdImage" class="bird-day-image" src="" alt="Featured Bird">
-
-<button type="button" id="photosBtn" class="photos-btn" hidden>
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12"/><circle cx="12" cy="8" r="1.3"/><path d="M21 13l-4-4-6 6"/></svg>
-<span id="photosBtnText"></span>
-</button>
 
 <button type="button" onclick="navigateBird(-1)" class="nav-arrow left-arrow" aria-label="Previous">&#10094;</button>
 <button type="button" onclick="navigateBird(1)" class="nav-arrow right-arrow" aria-label="Next">&#10095;</button>
@@ -965,22 +970,6 @@ function showBirdOfTheDay() {
  showBird(name,birds[name].photo,false); /* on arrival the thumbnail list stays at the top (newest) */
 }
 
-/* "N photos" button on the big photo: only for species with more than one photo */
-function updatePhotosButton(name) {
-const btn = document.getElementById("photosBtn");
-const n = (birds[name]?.photos || []).length;
-btn.hidden = n < 2;
-if (n >= 2) {
-document.getElementById("photosBtnText").textContent = `${n} photos`;
-btn.setAttribute("aria-label", `View all ${n} photos of ${name}`);
-btn.dataset.species = name;
-}
-}
-document.getElementById("photosBtn").addEventListener("click", e => {
-track("photos-button");
-if (slideshowRunning) stopSlideshow();
-openFullView(e.currentTarget.dataset.species);
-});
 document.getElementById("expandBtn").addEventListener("click", () => {
 track("expand-button");
 if (slideshowRunning) stopSlideshow();
@@ -1046,7 +1035,6 @@ countries.forEach((country, i) => {
     }
 });
 
-updatePhotosButton(name);
 document.getElementById("expandBtn").hidden = isPlaceholder(name);
 if (typeof window.updateLikeButton === 'function') window.updateLikeButton(name);
 img.style.opacity = "1";
