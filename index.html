@@ -246,6 +246,11 @@ footer p { margin: 0; }
 .lightbox { display: none; position: fixed; inset: 0; width: 100%; height: 100%; background: rgba(0,0,0,.88); justify-content: center; align-items: center; flex-direction: column; z-index: 9999; padding: 56px 80px 24px; }
 .lightbox-counter { position: absolute; top: 20px; left: 24px; color: #ffffff; font-family: var(--font-mono); font-size: 15px; }
 .lightbox-close { position: absolute; top: 8px; right: 18px; background: none; border: none; color: #ffffff; font-size: 40px; line-height: 1; padding: 4px 10px; cursor: pointer; }
+.lightbox-play { position: absolute; top: 14px; right: 74px; width: 40px; height: 40px; padding: 0; border: none; border-radius: 50%; background: rgba(255,255,255,.15); color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.lightbox-play[hidden] { display: none; }
+.lightbox-play:hover { background: rgba(255,255,255,.3); }
+.lightbox-play:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.lightbox-play svg { display: block; }
 .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; padding: 0; border: none; border-radius: 50%; background: rgba(255,255,255,.15); color: #ffffff; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .2s ease; }
 .lightbox-nav[hidden] { display: none; }
 .lightbox-nav:hover { background: rgba(255,255,255,.3); }
@@ -775,6 +780,7 @@ html[data-theme="dark"] .fb-send { color: #16211f; }
 <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Species photo">
 <div id="lightboxCounter" class="lightbox-counter"></div>
 <button id="closeLightbox" class="lightbox-close" aria-label="Close">&times;</button>
+<button type="button" id="lightboxPlay" class="lightbox-play" aria-label="Start slideshow" title="Slideshow" hidden></button>
 
 <button id="lightboxPrev" class="lightbox-nav lightbox-prev" aria-label="Previous photo">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 5 8 12 15 19"/></svg>
@@ -845,6 +851,7 @@ let birds = {};
 let birdKeys = [];
 let scientificNames = {};
 let currentBirdIndex = 0;
+let navList = []; /* species in the order the gallery is showing them: arrows, swipe and slideshow follow this */
 let slideshowTimer = null;
 let slideshowRunning = false;
 const ICON_PLAY = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="8.5,5 19.5,12 8.5,19"/></svg>';
@@ -857,8 +864,16 @@ function isPlaceholder(name) {
 return !!birds[name]?.photo && birds[name].photo.includes(PLACEHOLDER_MARK);
 }
 function preloadNext() {
-const next = birdKeys[(currentBirdIndex + 1) % birdKeys.length];
+const next = stepTarget(1);
   if (birds[next]?.photo) preloader.src = smallUrl(birds[next].photo, 1600);
+}
+/* The bird one step (+1 / -1) from the current one in the gallery's order, wrapping at the ends.
+   If the current bird isn't in the list (it was filtered out), Next enters at the first bird and Previous at the last. */
+function stepTarget(delta) {
+const list = navList.length ? navList : birdKeys;
+const i = list.indexOf(birdKeys[currentBirdIndex]);
+if (i === -1) return delta > 0 ? list[0] : list[list.length - 1];
+return list[(i + delta + list.length) % list.length];
 }
 /* Cookieless click statistics via GoatCounter (does nothing if GoatCounter is blocked) */
 function track(name) {
@@ -960,7 +975,9 @@ btn.dataset.species = name;
 document.getElementById("photosBtn").addEventListener("click", e => {
 track("photos-button");
 if (slideshowRunning) stopSlideshow();
-showSpecies(e.currentTarget.dataset.species);
+const sp = e.currentTarget.dataset.species;
+const base = navList.length ? navList : birdKeys;
+showSpecies(sp, base.includes(sp) ? base : [sp, ...base]);
 });
 
 function showBird(name, url) {
@@ -1027,16 +1044,18 @@ t.parentElement.classList.toggle("thumbnail-active", t.alt === name);
 }, 50);
 }
 
-function goTo(index, direction) {
-currentBirdIndex = (index + birdKeys.length) % birdKeys.length;
-const name = birdKeys[currentBirdIndex];
+function goToName(name, direction) {
+currentBirdIndex = birdKeys.indexOf(name);
 showBird(name, birds[name].photo);
 animateSwipeDots(direction);
+}
+function goTo(index, direction) {
+goToName(birdKeys[(index + birdKeys.length) % birdKeys.length], direction);
 }
 
 function navigateBird(direction) {
 if (slideshowRunning) stopSlideshow();
-goTo(currentBirdIndex + direction, direction);
+goToName(stepTarget(direction), direction);
 }
 
 function animateSwipeDots(direction) {
@@ -1051,7 +1070,7 @@ function scheduleNextSlide() {
 const delay = isPlaceholder(birdKeys[currentBirdIndex]) ? SLIDE_PLACEHOLDER_MS : SLIDE_MS;
 slideshowTimer = setTimeout(() => {
 if (!slideshowRunning) return;
-goTo(currentBirdIndex + 1, 1);
+goToName(stepTarget(1), 1);
 scheduleNextSlide();
 }, delay);
 }
@@ -1096,7 +1115,15 @@ const pool = birdKeys
 if (!pool.length) return;
 track("surprise");
 if (slideshowRunning) stopSlideshow();
-goTo(pool[Math.floor(Math.random() * pool.length)], 1);
+const pick = pool[Math.floor(Math.random() * pool.length)];
+/* Reset the gallery to a fresh Random order with no search or country filter,
+   so Next/Previous carry on from this bird in the order the thumbnails now show */
+document.getElementById("birdSearch").value = "";
+document.getElementById("countryFilter").value = "";
+const sortSel = document.getElementById("birdSort");
+sortSel.value = "random";
+sortSel.dispatchEvent(new Event("change"));
+goTo(pick, 1);
 btn.classList.add("rolling");
 setTimeout(() => btn.classList.remove("rolling"), 500);
 /* permanently hide the label after first use */
@@ -1142,6 +1169,7 @@ return a;
 function loadThumbnails(list = Object.entries(birds)) {
 const gallery = document.getElementById("thumbnailGallery");
 gallery.innerHTML = "";
+navList = list.map(([name]) => name);
 
 list.forEach(([name, data]) => {
 const wrapper = document.createElement("div");
@@ -1332,6 +1360,7 @@ document.getElementById('lightboxCounter').textContent = counter;
 const single = lightboxList.length < 2;
 document.getElementById('lightboxPrev').hidden = single;
 document.getElementById('lightboxNext').hidden = single;
+document.getElementById('lightboxPlay').hidden = single && photos.length < 2;
 
 /* Photo strip for this species */
 const strip = document.getElementById('lightboxStrip');
@@ -1348,15 +1377,54 @@ const t = document.createElement('img');
 t.src = smallUrl(p.url);
 t.alt = '';
 b.appendChild(t);
-b.onclick = () => { lightboxPhoto = i; renderLightbox(); };
+b.onclick = () => { stopLbSlideshow(); lightboxPhoto = i; renderLightbox(); };
 strip.appendChild(b);
 });
 lightboxPreloader.src = photos[(lightboxPhoto + 1) % photos.length].url;
 }
 }
 
+/* Slideshow in the full view: each photo of a bird in turn, then the next bird in the list */
+const LB_SLIDE_MS = 4000;
+let lbPlaying = false, lbTimer = null;
+function setLbButton() {
+const b = document.getElementById('lightboxPlay');
+b.innerHTML = lbPlaying ? ICON_PAUSE : ICON_PLAY;
+b.setAttribute('aria-label', lbPlaying ? 'Pause slideshow' : 'Start slideshow');
+}
+function lbSchedule() {
+lbTimer = setTimeout(() => {
+if (!lbPlaying) return;
+const n = (birds[lightboxList[lightboxIndex]]?.photos || []).length;
+if (lightboxPhoto + 1 < n) lightboxPhoto++;
+else { lightboxIndex = (lightboxIndex + 1) % lightboxList.length; lightboxPhoto = 0; }
+renderLightbox();
+lbSchedule();
+}, LB_SLIDE_MS);
+}
+function startLbSlideshow() {
+if (lbPlaying) return;
+lbPlaying = true;
+track('lightbox-slideshow-start');
+setLbButton();
+lbSchedule();
+}
+function stopLbSlideshow() {
+lbPlaying = false;
+clearTimeout(lbTimer);
+lbTimer = null;
+setLbButton();
+}
+document.getElementById('lightboxPlay').addEventListener('click', e => {
+e.stopPropagation();
+lbPlaying ? stopLbSlideshow() : startLbSlideshow();
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden && lbPlaying) stopLbSlideshow(); });
+setLbButton();
+
 /* Left/right: previous/next species */
 function stepLightbox(direction) {
+stopLbSlideshow();
 if (lightboxList.length < 2) return;
 lightboxIndex = (lightboxIndex + direction + lightboxList.length) % lightboxList.length;
 lightboxPhoto = 0;
@@ -1365,6 +1433,7 @@ renderLightbox();
 
 /* Up/down (or vertical swipe): previous/next photo of the same species */
 function stepPhoto(direction) {
+stopLbSlideshow();
 const n = (birds[lightboxList[lightboxIndex]]?.photos || []).length;
 if (n < 2) return;
 lightboxPhoto = (lightboxPhoto + direction + n) % n;
@@ -1385,7 +1454,7 @@ renderLightbox();
 lightbox.style.display = 'flex';
 }
 
-function closeLightbox() { lightbox.style.display = 'none'; }
+function closeLightbox() { stopLbSlideshow(); lightbox.style.display = 'none'; }
 
 document.getElementById('closeLightbox').onclick = closeLightbox;
 document.getElementById('lightboxPrev').onclick = () => stepLightbox(-1);
