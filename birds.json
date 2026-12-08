@@ -3,20 +3,23 @@
     "photo": "https://ik.imagekit.io/majsujan/birdblog/abbotts-babbler.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-07"
   },
   "Alpine Swift": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/alpine-swift.jpg",
     "countries": [
       "Greece",
       "Italy"
-    ]
+    ],
+    "first": "2023-04-16"
   },
   "American Coot": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/american-coot.jpg",
     "countries": [
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-19"
   },
   "American Flamingo": {
     "photos": [
@@ -25,14 +28,16 @@
     ],
     "countries": [
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-18"
   },
   "American Kestrel": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/american-kestrel.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-14"
   },
   "American Oystercatcher": {
     "photos": [
@@ -41,19 +46,22 @@
     ],
     "countries": [
       "Aruba"
-    ]
+    ],
+    "first": "2023-12-30"
   },
   "American Wigeon": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/american-wigeon.jpg",
     "countries": [
       "Aruba"
-    ]
+    ],
+    "first": "2023-12-15"
   },
   "Arctic Loon": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/arctic-loon.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-01-09"
   },
   "Arctic Tern": {
     "photos": [
@@ -63,7 +71,8 @@
     ],
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-06-02"
   },
   "Ashy Drongo": {
     "photos": [
@@ -73,14 +82,16 @@
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-15"
   },
   "Ashy Minivet": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/ashy-minivet.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2023-01-07"
   },
   "Ashy Woodswallow": {
     "photos": [
@@ -90,31 +101,36 @@
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-24"
   },
   "Asian Barred Owlet": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/asian-barred-owlet.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Asian Brown Flycatcher": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/asian-brown-flycatcher.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-11"
   },
   "Asian Fairy-bluebird": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-01-01"
   },
   "Asian Golden Weaver": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/asian-golden-weaver.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-21"
   },
   "Asian Green Bee-eater": {
     "photos": [
@@ -126,7 +142,8 @@
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-18"
   },
   "Asian Koel": {
     "photos": [
@@ -136,7 +153,8 @@
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-15"
   },
   "Asian Openbill": {
     "photos": [
@@ -147,14 +165,16 @@
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-17"
   },
   "Asian Palm Swift": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/asian-palm-swift.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-14"
   },
   "Asian Tit": {
     "photos": [
@@ -163,7 +183,8 @@
     ],
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-15"
   },
   "Atlantic Puffin": {
     "photos": [
@@ -173,20 +194,23 @@
     ],
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2023-04-07"
   },
   "Baillon's Crake": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/baillons-crake.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2025-01-06"
   },
   "Bananaquit": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/bananaquit.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-10"
   },
   "Bank Swallow": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/bank-swallow.jpg",
@@ -196,21 +220,24 @@
       "Estonia",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-05-19"
   },
   "Bar-headed Goose": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/bar-headed-goose.jpg",
     "countries": [
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2025-08-05"
   },
   "Bar-tailed Godwit": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/bar-tailed-godwit.jpg",
     "countries": [
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2021-08-17"
   },
   "Bare-eyed Pigeon": {
     "photos": [
@@ -221,7 +248,8 @@
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-10"
   },
   "Barn Swallow": {
     "photos": [
@@ -242,7 +270,8 @@
       "Norway",
       "Thailand",
       "United Kingdom"
-    ]
+    ],
+    "first": "2020-07-22"
   },
   "Barnacle Goose": {
     "photos": [
@@ -257,7 +286,15 @@
       "Netherlands",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2021-09-16"
+  },
+  "Barnacle x Canada Goose (hybrid)": {
+    "photo": "https://ik.imagekit.io/majsujan/birdblog/barnacle-x-canada-goose-hybrid.jpg",
+    "countries": [
+      "Netherlands"
+    ],
+    "first": "2025-07-28"
   },
   "Baya Weaver": {
     "photos": [
@@ -268,19 +305,22 @@
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2022-01-06"
   },
   "Bearded Reedling": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Denmark"
-    ]
+    ],
+    "first": "2022-04-12"
   },
   "Belted Kingfisher": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/belted-kingfisher.jpg",
     "countries": [
       "Aruba"
-    ]
+    ],
+    "first": "2023-12-15"
   },
   "Bengal Bushlark": {
     "photos": [
@@ -289,32 +329,37 @@
     ],
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-01-06"
   },
   "Black Baza": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-19"
   },
   "Black Drongo": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/black-drongo.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-14"
   },
   "Black Grouse": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/black-grouse.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-06-18"
   },
   "Black Guillemot": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/black-guillemot.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-03-17"
   },
   "Black Kite": {
     "photos": [
@@ -324,14 +369,16 @@
     "countries": [
       "Bangladesh",
       "Italy"
-    ]
+    ],
+    "first": "2021-12-16"
   },
   "Black Redstart": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/black-redstart.jpg",
     "countries": [
       "Italy",
       "Netherlands"
-    ]
+    ],
+    "first": "2021-09-18"
   },
   "Black Woodpecker": {
     "photos": [
@@ -341,7 +388,8 @@
     "countries": [
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2021-04-17"
   },
   "Black-bellied Plover": {
     "photos": [
@@ -353,26 +401,30 @@
       "Curaçao",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2023-10-28"
   },
   "Black-bellied Whistling-Duck": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/black-bellied-whistling-duck.jpg",
     "countries": [
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-20"
   },
   "Black-collared Starling": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/black-collared-starling.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-07"
   },
   "Black-crested Bulbul": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/black-crested-bulbul.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Black-crowned Night Heron": {
     "photos": [
@@ -382,7 +434,8 @@
     "countries": [
       "Aruba",
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-18"
   },
   "Black-faced Grassquit": {
     "photos": [
@@ -392,19 +445,22 @@
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-10"
   },
   "Black-headed Bulbul": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/black-headed-bulbul.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-22"
   },
   "Black-headed Cuckooshrike": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/black-headed-cuckooshrike.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2024-12-15"
   },
   "Black-headed Gull": {
     "photos": [
@@ -421,25 +477,29 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-01-27"
   },
   "Black-headed Ibis": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/black-headed-ibis.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-07"
   },
   "Black-hooded Oriole": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/black-hooded-oriole.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-15"
   },
   "Black-legged Kittiwake": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2023-04-06"
   },
   "Black-naped Monarch": {
     "photos": [
@@ -449,26 +509,30 @@
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2023-01-05"
   },
   "Black-naped Oriole": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/black-naped-oriole.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-05"
   },
   "Black-necked Stilt": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/black-necked-stilt.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-10"
   },
   "Black-rumped Flameback": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/black-rumped-flameback.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-14"
   },
   "Black-tailed Godwit": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/black-tailed-godwit.jpg",
@@ -476,61 +540,62 @@
       "Bangladesh",
       "Netherlands",
       "Sweden"
-    ]
+    ],
+    "first": "2023-01-07"
   },
   "Black-throated Thrush": {
     "photos": [
       "https://ik.imagekit.io/majsujan/birdblog/black-throated-thrush-3.jpg",
       "https://ik.imagekit.io/majsujan/birdblog/black-throated-thrush-2.jpg"
-      ],
+    ],
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2026-11-30"
   },
   "Black-winged Cuckooshrike": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/black-winged-cuckooshrike.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2022-01-01"
   },
   "Black-winged Stilt": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/black-winged-stilt.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-07"
   },
   "Blossom-headed Parakeet": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Bangladesh"
-    ]
-  },
-  "Yellow-billed Whistling-Thrush": {
-    "photo": "https://ik.imagekit.io/majsujan/birdblog/blue-whistling-thrush.jpg",
-    "countries": [
-      "Bangladesh",
-      "Thailand"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Blue-bearded Bee-eater": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/blue-bearded-bee-eater.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2022-01-06"
   },
   "Blue-crowned Parakeet": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/blue-crowned-parakeet.jpg",
     "countries": [
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-18"
   },
   "Blue-tailed Bee-eater": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/blue-tailed-bee-eater.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-05"
   },
   "Blue-tailed Emerald": {
     "photos": [
@@ -540,26 +605,30 @@
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-10"
   },
   "Blue-throated Barbet": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/blue-throated-barbet.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Blue-throated Flycatcher": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/blue-throated-flycatcher.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Blue-winged Teal": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/blue-winged-teal.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-10"
   },
   "Bluethroat": {
     "photos": [
@@ -571,40 +640,46 @@
       "Denmark",
       "Estonia",
       "Norway"
-    ]
+    ],
+    "first": "2021-07-12"
   },
   "Blyth's Paradise-Flycatcher": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/blyths-paradise-flycatcher.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Blyth's Pipit": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/blyths-pipit.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-12"
   },
   "Blyth's Reed Warbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/blyths-reed-warbler.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2025-01-07"
   },
   "Bohemian Waxwing": {
     "photos": [
-    "https://ik.imagekit.io/majsujan/birdblog/bohemian-waxwing.jpg",
-    "https://ik.imagekit.io/majsujan/birdblog/bohemian-waxwing-2.jpg"
+      "https://ik.imagekit.io/majsujan/birdblog/bohemian-waxwing.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/bohemian-waxwing-2.jpg"
     ],
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2020-12-16"
   },
   "Booted Eagle": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/booted-eagle.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2025-01-05"
   },
   "Brahminy Kite": {
     "photos": [
@@ -614,7 +689,8 @@
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-14"
   },
   "Brambling": {
     "photos": [
@@ -626,13 +702,15 @@
       "Netherlands",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2020-12-01"
   },
   "Brant": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Denmark"
-    ]
+    ],
+    "first": "2022-04-14"
   },
   "Bronze-winged Jacana": {
     "photos": [
@@ -641,64 +719,74 @@
     ],
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-17"
   },
   "Bronzed Drongo": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/bronzed-drongo.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2024-12-15"
   },
   "Brown Boobook": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2024-12-11"
   },
   "Brown Pelican": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/brown-pelican.jpg",
     "countries": [
       "Aruba"
-    ]
+    ],
+    "first": "2023-12-13"
   },
   "Brown Shrike": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/brown-shrike.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-29"
   },
   "Brown-crested Flycatcher": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/brown-crested-flycatcher.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-16"
   },
   "Brown-throated Parakeet": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/brown-throated-parakeet.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-18"
   },
   "Brown-throated Sunbird": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/brown-throated-sunbird.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-11"
   },
   "Burrowing Owl": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/burrowing-owl.jpg",
     "countries": [
       "Aruba"
-    ]
+    ],
+    "first": "2023-12-14"
   },
   "Cachar Bulbul": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/cachar-bulbul.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Canada Goose": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/canada-goose.jpg",
@@ -709,26 +797,30 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2020-12-25"
   },
   "Carib Grackle": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/carib-grackle.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-20"
   },
   "Caribbean Elaenia": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/caribbean-elaenia.jpg",
     "countries": [
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-19"
   },
   "Caribbean Martin": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/caribbean-martin.jpg",
     "countries": [
       "Aruba"
-    ]
+    ],
+    "first": "2023-12-15"
   },
   "Carrion Crow": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/carrion-crow.jpg",
@@ -737,101 +829,116 @@
       "Germany",
       "Netherlands",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-09-15"
   },
   "Caspian Tern": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Netherlands"
-    ]
+    ],
+    "first": "2025-07-28"
   },
   "Cetti's Warbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Italy",
       "Netherlands"
-    ]
+    ],
+    "first": "2021-09-17"
   },
   "Changeable Hawk-Eagle": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/changeable-hawk-eagle.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2024-12-10"
   },
   "Chestnut Munia": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/chestnut-munia.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-01-09"
   },
   "Chestnut-headed Bee-eater": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/chestnut-headed-bee-eater.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Chestnut-tailed Starling": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/chestnut-tailed-starling.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-15"
   },
   "Chinese Pond-Heron": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/chinese-pond-heron.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-16"
   },
   "Cinnamon Bittern": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/cinnamon-bittern.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-12-31"
   },
   "Citrine Wagtail": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/citrine-wagtail.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-01-09"
   },
   "Clamorous Reed Warbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/clamorous-reed-warbler.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-07"
   },
   "Coal Tit": {
     "photos": [
-    "https://ik.imagekit.io/majsujan/birdblog/coal-tit.jpg",
-    "https://ik.imagekit.io/majsujan/birdblog/coal-tit-2.jpg",
-    "https://ik.imagekit.io/majsujan/birdblog/coal-tit-3.jpg",
-    "https://ik.imagekit.io/majsujan/birdblog/coal-tit-4.jpg",
-    "https://ik.imagekit.io/majsujan/birdblog/coal-tit-5.jpg",
-    "https://ik.imagekit.io/majsujan/birdblog/coal-tit-6.jpg",
-    "https://ik.imagekit.io/majsujan/birdblog/coal-tit-7.jpg"
-   ],
+      "https://ik.imagekit.io/majsujan/birdblog/coal-tit.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/coal-tit-2.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/coal-tit-3.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/coal-tit-4.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/coal-tit-5.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/coal-tit-6.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/coal-tit-7.jpg"
+    ],
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2020-12-01"
   },
   "Collared Flycatcher": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/collared-flycatcher.jpg",
     "countries": [
       "Greece"
-    ]
+    ],
+    "first": "2024-04-25"
   },
   "Collared Kingfisher": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/collared-kingfisher.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-08"
   },
   "Collared Scops-Owl": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-02"
   },
   "Common Buzzard": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-buzzard.jpg",
@@ -844,7 +951,8 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-09-15"
   },
   "Common Chaffinch": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-chaffinch.jpg",
@@ -858,7 +966,8 @@
       "Latvia",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2020-12-01"
   },
   "Common Chiffchaff": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-chiffchaff.jpg",
@@ -871,7 +980,8 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-04-23"
   },
   "Common Crane": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-crane.jpg",
@@ -879,7 +989,8 @@
       "Denmark",
       "Estonia",
       "Norway"
-    ]
+    ],
+    "first": "2021-04-13"
   },
   "Common Cuckoo": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-cuckoo.jpg",
@@ -888,7 +999,8 @@
       "Netherlands",
       "Norway",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-05-19"
   },
   "Common Eider": {
     "photos": [
@@ -899,26 +1011,30 @@
       "Denmark",
       "Estonia",
       "Norway"
-    ]
+    ],
+    "first": "2020-12-01"
   },
   "Common Firecrest": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-firecrest.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2025-11-29"
   },
   "Common Flameback": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-flameback.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-21"
   },
   "Common Gallinule": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-gallinule.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-15"
   },
   "Common Goldeneye": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-goldeneye.jpg",
@@ -927,34 +1043,39 @@
       "Finland",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2020-11-16"
   },
   "Common Grasshopper Warbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Denmark"
-    ]
+    ],
+    "first": "2023-05-26"
   },
   "Common Green-Magpie": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-green-magpie.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Common Greenshank": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-greenshank.jpg",
     "countries": [
       "Belgium",
       "Norway"
-    ]
+    ],
+    "first": "2021-05-06"
   },
   "Common Ground Dove": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-ground-dove.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-10"
   },
   "Common Gull": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-gull.jpg",
@@ -966,20 +1087,23 @@
       "Netherlands",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2020-11-11"
   },
   "Common Hawk-Cuckoo": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-hawk-cuckoo.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-01-06"
   },
   "Common Hill Myna": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-hill-myna.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Common Hoopoe": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-hoopoe.jpg",
@@ -988,51 +1112,58 @@
       "Greece",
       "Italy",
       "Thailand"
-    ]
+    ],
+    "first": "2022-01-09"
   },
   "Common Iora": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-iora.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-14"
   },
   "Common Kingfisher": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-kingfisher.jpg",
     "countries": [
       "Bangladesh",
       "Netherlands"
-    ]
+    ],
+    "first": "2021-09-16"
   },
   "Common Loon": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-06-17"
   },
   "Common Merganser": {
     "photos": [
-    "https://ik.imagekit.io/majsujan/birdblog/common-merganser-2.jpg",
-    "https://ik.imagekit.io/majsujan/birdblog/common-merganser.jpg"
-      ],
+      "https://ik.imagekit.io/majsujan/birdblog/common-merganser-2.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/common-merganser.jpg"
+    ],
     "countries": [
       "Estonia",
       "Italy",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2020-11-25"
   },
   "Common Murre": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2022-09-01"
   },
   "Common Myna": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-myna.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-14"
   },
   "Common Pochard": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-pochard.jpg",
@@ -1041,13 +1172,15 @@
       "Finland",
       "Netherlands",
       "Sweden"
-    ]
+    ],
+    "first": "2021-09-15"
   },
   "Common Quail": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2025-07-16"
   },
   "Common Raven": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-raven.jpg",
@@ -1056,7 +1189,8 @@
       "Italy",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2020-12-20"
   },
   "Common Redshank": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-redshank.jpg",
@@ -1066,7 +1200,8 @@
       "Denmark",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-05-06"
   },
   "Common Redstart": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-redstart.jpg",
@@ -1075,7 +1210,8 @@
       "Italy",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2023-04-15"
   },
   "Common Reed Warbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-reed-warbler.jpg",
@@ -1084,7 +1220,8 @@
       "Denmark",
       "Estonia",
       "Netherlands"
-    ]
+    ],
+    "first": "2022-06-04"
   },
   "Common Ringed Plover": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-ringed-plover.jpg",
@@ -1092,13 +1229,15 @@
       "Denmark",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-03-17"
   },
   "Common Rosefinch": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Denmark"
-    ]
+    ],
+    "first": "2023-05-28"
   },
   "Common Sandpiper": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-sandpiper.jpg",
@@ -1109,14 +1248,16 @@
       "Netherlands",
       "Norway",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-05-16"
   },
   "Common Scoter": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-scoter.jpg",
     "countries": [
       "Denmark",
       "Norway"
-    ]
+    ],
+    "first": "2020-12-01"
   },
   "Common Shelduck": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-shelduck.jpg",
@@ -1125,7 +1266,8 @@
       "Estonia",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-03-17"
   },
   "Common Snipe": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-snipe.jpg",
@@ -1136,7 +1278,8 @@
       "Netherlands",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2021-07-12"
   },
   "Common Swift": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-swift.jpg",
@@ -1150,14 +1293,16 @@
       "Netherlands",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2020-07-22"
   },
   "Common Tailorbird": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-tailorbird.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-14"
   },
   "Common Tern": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/common-tern.jpg",
@@ -1168,7 +1313,8 @@
       "Netherlands",
       "Norway",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-05-21"
   },
   "Common Wood-Pigeon": {
     "photos": [
@@ -1187,98 +1333,106 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2020-12-06"
   },
   "Copper-throated Sunbird": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/copper-throated-sunbird.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-11"
   },
   "Coppersmith Barbet": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/coppersmith-barbet.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2022-01-10"
   },
   "Corn Bunting": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Denmark"
-    ]
+    ],
+    "first": "2022-04-16"
   },
   "Cotton Pygmy-Goose": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/cotton-pygmy-goose.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-07"
   },
   "Crested Bobwhite": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-19"
   },
   "Crested Caracara": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/crested-caracara.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-10"
   },
   "Crested Goshawk": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/crested-goshawk.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Crested Serpent-Eagle": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/crested-serpent-eagle.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2023-01-05"
   },
   "Crested Tit": {
     "photos": [
-    "https://ik.imagekit.io/majsujan/birdblog/crested-tit.jpg",
-    "https://ik.imagekit.io/majsujan/birdblog/crested-tit-2.jpg"
+      "https://ik.imagekit.io/majsujan/birdblog/crested-tit.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/crested-tit-2.jpg"
     ],
-      "countries": [
+    "countries": [
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2021-12-08"
   },
   "Curlew Sandpiper": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/curlew-sandpiper.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-08-21"
   },
   "Dark-necked Tailorbird": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/dark-necked-tailorbird.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-05"
   },
   "Dark-sided Flycatcher": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/dark-sided-flycatcher.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-16"
   },
   "Delicate Prinia": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/delicate-prinia.jpg",
     "countries": [
       "Bangladesh"
-    ]
-  },
-  "Oriental Dollarbird": {
-    "photo": "https://ik.imagekit.io/majsujan/birdblog/dollarbird.jpg",
-    "countries": [
-      "Thailand"
-    ]
+    ],
+    "first": "2022-01-09"
   },
   "Dunlin": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/dunlin.jpg",
@@ -1286,7 +1440,8 @@
       "Netherlands",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2021-07-30"
   },
   "Dunnock": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/dunnock.jpg",
@@ -1294,59 +1449,68 @@
       "Denmark",
       "Norway",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-04-29"
   },
   "Dusky Broadbill": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/dusky-broadbill.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-19"
   },
   "Dusky Warbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/dusky-warbler.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-19"
   },
   "Eared Dove": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eared-dove.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-10"
   },
   "Eared Grebe": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eared-grebe.jpg",
     "countries": [
       "Italy"
-    ]
+    ],
+    "first": "2023-04-15"
   },
   "Eastern Cattle-Egret": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eastern-cattle-egret.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-15"
   },
   "Eastern Red-rumped Swallow": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eastern-red-rumped-swallow.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-01-05"
   },
   "Egyptian Goose": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/egyptian-goose.jpg",
     "countries": [
       "Netherlands",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-09-16"
   },
   "Eurasian Bittern": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Estonia"
-    ]
+    ],
+    "first": "2022-06-04"
   },
   "Eurasian Blackbird": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-blackbird.jpg",
@@ -1362,7 +1526,8 @@
       "Netherlands",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2021-01-13"
   },
   "Eurasian Blackcap": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-blackcap.jpg",
@@ -1373,7 +1538,8 @@
       "Italy",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-05-22"
   },
   "Eurasian Blue Tit": {
     "photos": [
@@ -1394,7 +1560,8 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2020-11-11"
   },
   "Eurasian Bullfinch": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-bullfinch.jpg",
@@ -1402,7 +1569,8 @@
       "Denmark",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2020-12-01"
   },
   "Eurasian Collared-Dove": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-collared-dove.jpg",
@@ -1414,7 +1582,8 @@
       "Italy",
       "Netherlands",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-09-16"
   },
   "Eurasian Coot": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-coot.jpg",
@@ -1428,13 +1597,15 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-01-25"
   },
   "Eurasian Crag-Martin": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Italy"
-    ]
+    ],
+    "first": "2023-04-16"
   },
   "Eurasian Curlew": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-curlew.jpg",
@@ -1443,7 +1614,8 @@
       "Denmark",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-04-13"
   },
   "Eurasian Goshawk": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-goshawk.jpg",
@@ -1451,7 +1623,8 @@
       "Netherlands",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2021-12-08"
   },
   "Eurasian Green Woodpecker": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
@@ -1459,13 +1632,15 @@
       "Germany",
       "Italy",
       "Netherlands"
-    ]
+    ],
+    "first": "2023-04-15"
   },
   "Eurasian Hobby": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-hobby.jpg",
     "countries": [
       "Netherlands"
-    ]
+    ],
+    "first": "2025-07-29"
   },
   "Eurasian Jackdaw": {
     "photos": [
@@ -1479,7 +1654,8 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2020-11-16"
   },
   "Eurasian Jay": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-jay.jpg",
@@ -1491,7 +1667,8 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-04-17"
   },
   "Eurasian Kestrel": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-kestrel.jpg",
@@ -1505,7 +1682,8 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-09-15"
   },
   "Eurasian Linnet": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-linnet.jpg",
@@ -1513,7 +1691,8 @@
       "Denmark",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-05-16"
   },
   "Eurasian Magpie": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-magpie.jpg",
@@ -1526,7 +1705,8 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2020-11-11"
   },
   "Eurasian Moorhen": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-moorhen.jpg",
@@ -1537,7 +1717,8 @@
       "Netherlands",
       "Norway",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-09-16"
   },
   "Eurasian Nuthatch": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-nuthatch.jpg",
@@ -1547,7 +1728,8 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-01-23"
   },
   "Eurasian Oystercatcher": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-oystercatcher.jpg",
@@ -1557,19 +1739,21 @@
       "Estonia",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-03-16"
   },
   "Eurasian Penduline-Tit": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Estonia"
-    ]
+    ],
+    "first": "2022-06-04"
   },
   "Eurasian Siskin": {
     "photos": [
-    "https://ik.imagekit.io/majsujan/birdblog/eurasian-siskin.jpg",
-    "https://ik.imagekit.io/majsujan/birdblog/eurasian-siskin-2.jpg",
-    "https://ik.imagekit.io/majsujan/birdblog/eurasian-siskin-3.jpg"
+      "https://ik.imagekit.io/majsujan/birdblog/eurasian-siskin.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/eurasian-siskin-2.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/eurasian-siskin-3.jpg"
     ],
     "countries": [
       "Denmark",
@@ -1577,7 +1761,8 @@
       "Netherlands",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2021-01-18"
   },
   "Eurasian Skylark": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-skylark.jpg",
@@ -1586,7 +1771,8 @@
       "Estonia",
       "Finland",
       "Norway"
-    ]
+    ],
+    "first": "2021-04-13"
   },
   "Eurasian Sparrowhawk": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-sparrowhawk.jpg",
@@ -1596,7 +1782,8 @@
       "Netherlands",
       "Norway",
       "United Kingdom"
-    ]
+    ],
+    "first": "2020-11-27"
   },
   "Eurasian Spoonbill": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-spoonbill.jpg",
@@ -1604,13 +1791,15 @@
       "Belgium",
       "Denmark",
       "Netherlands"
-    ]
+    ],
+    "first": "2021-09-15"
   },
   "Eurasian Three-toed Woodpecker": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-three-toed-woodpecker.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2022-08-27"
   },
   "Eurasian Tree Sparrow": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-tree-sparrow.jpg",
@@ -1621,24 +1810,27 @@
       "Netherlands",
       "Norway",
       "Thailand"
-    ]
+    ],
+    "first": "2020-11-18"
   },
   "Eurasian Treecreeper": {
     "photos": [
-  "https://ik.imagekit.io/majsujan/birdblog/eurasian-treecreeper.jpg",
-  "https://ik.imagekit.io/majsujan/birdblog/eurasian-treecreeper-2.jpg",
-  "https://ik.imagekit.io/majsujan/birdblog/eurasian-treecreeper-3.jpg"
-   ],   
+      "https://ik.imagekit.io/majsujan/birdblog/eurasian-treecreeper.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/eurasian-treecreeper-2.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/eurasian-treecreeper-3.jpg"
+    ],
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2020-12-16"
   },
   "Eurasian Whimbrel": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-06-18"
   },
   "Eurasian Wigeon": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-wigeon.jpg",
@@ -1648,13 +1840,15 @@
       "Netherlands",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2020-11-18"
   },
   "Eurasian Woodcock": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-woodcock.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2023-05-20"
   },
   "Eurasian Wren": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-wren.jpg",
@@ -1665,21 +1859,24 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2020-11-18"
   },
   "Eurasian Wryneck": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/eurasian-wryneck.jpg",
     "countries": [
       "Bangladesh",
       "Italy"
-    ]
+    ],
+    "first": "2022-01-09"
   },
   "European Golden-Plover": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/european-golden-plover.jpg",
     "countries": [
       "Denmark",
       "Norway"
-    ]
+    ],
+    "first": "2022-04-13"
   },
   "European Goldfinch": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/european-goldfinch.jpg",
@@ -1690,7 +1887,8 @@
       "Italy",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2020-12-16"
   },
   "European Greenfinch": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/european-greenfinch.jpg",
@@ -1701,7 +1899,8 @@
       "Netherlands",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2020-12-01"
   },
   "European Herring Gull": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/european-herring-gull.jpg",
@@ -1716,20 +1915,30 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2020-11-11"
+  },
+  "European Herring x Glaucous Gull (hybrid)": {
+    "photo": "https://ik.imagekit.io/majsujan/birdblog/european-herring-x-glaucous-gull-hybrid.jpg",
+    "countries": [
+      "Norway"
+    ],
+    "first": "2022-05-25"
   },
   "European Honey-buzzard": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/european-honey-buzzard.jpg",
     "countries": [
       "Netherlands"
-    ]
+    ],
+    "first": "2025-07-26"
   },
   "European Pied Flycatcher": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/european-pied-flycatcher.jpg",
     "countries": [
       "Italy",
       "Norway"
-    ]
+    ],
+    "first": "2021-05-22"
   },
   "European Robin": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/european-robin.jpg",
@@ -1741,19 +1950,22 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-01-06"
   },
   "European Serin": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/european-serin.jpg",
     "countries": [
       "Italy"
-    ]
+    ],
+    "first": "2023-04-16"
   },
   "European Shag": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/european-shag.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2022-05-27"
   },
   "European Starling": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/european-starling.jpg",
@@ -1765,7 +1977,8 @@
       "Netherlands",
       "Norway",
       "United Kingdom"
-    ]
+    ],
+    "first": "2020-12-16"
   },
   "European Stonechat": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/european-stonechat.jpg",
@@ -1773,26 +1986,29 @@
       "Denmark",
       "Italy",
       "Netherlands"
-    ]
+    ],
+    "first": "2021-09-16"
   },
   "European Turtle-Dove": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/european-turtle-dove.jpg",
     "countries": [
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2025-08-04"
   },
   "Ferruginous Duck": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/ferruginous-duck.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-07"
   },
   "Fieldfare": {
     "photos": [
-    "https://ik.imagekit.io/majsujan/birdblog/fieldfare.jpg",
-    "https://ik.imagekit.io/majsujan/birdblog/fieldfare-2.jpg",
-    "https://ik.imagekit.io/majsujan/birdblog/fieldfare-3.jpg"
+      "https://ik.imagekit.io/majsujan/birdblog/fieldfare.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/fieldfare-2.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/fieldfare-3.jpg"
     ],
     "countries": [
       "Denmark",
@@ -1802,13 +2018,15 @@
       "Netherlands",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2020-12-04"
   },
   "Forest Wagtail": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/forest-wagtail.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-17"
   },
   "Fulvous-breasted Woodpecker": {
     "photos": [
@@ -1817,7 +2035,8 @@
     ],
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-16"
   },
   "Gadwall": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/gadwall.jpg",
@@ -1829,7 +2048,8 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-05-16"
   },
   "Garden Warbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
@@ -1838,7 +2058,8 @@
       "Estonia",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-09-15"
   },
   "Garganey": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/garganey.jpg",
@@ -1847,19 +2068,22 @@
       "Denmark",
       "Italy",
       "Norway"
-    ]
+    ],
+    "first": "2021-05-16"
   },
   "Glaucous Gull": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/glaucous-gull.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2022-06-09"
   },
   "Glossy Ibis": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/glossy-ibis.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2024-12-03"
   },
   "Goldcrest": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/goldcrest.jpg",
@@ -1869,31 +2093,36 @@
       "Netherlands",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2021-03-07"
   },
   "Golden Eagle": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/golden-eagle.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2020-12-20"
   },
   "Golden-crested Myna": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/golden-crested-myna.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-21"
   },
   "Golden-fronted Leafbird": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/golden-fronted-leafbird.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Golden-headed Cisticola": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/golden-headed-cisticola.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-19"
   },
   "Gray Heron": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/gray-heron.jpg",
@@ -1907,21 +2136,24 @@
       "Sweden",
       "Thailand",
       "United Kingdom"
-    ]
+    ],
+    "first": "2020-12-25"
   },
   "Gray Kingbird": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/gray-kingbird.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-15"
   },
   "Gray Partridge": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/gray-partridge.jpg",
     "countries": [
       "Denmark",
       "Netherlands"
-    ]
+    ],
+    "first": "2022-04-14"
   },
   "Gray Wagtail": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/gray-wagtail.jpg",
@@ -1929,57 +2161,65 @@
       "Bangladesh",
       "Italy",
       "Norway"
-    ]
+    ],
+    "first": "2021-06-03"
   },
   "Gray-backed Shrike": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/gray-backed-shrike.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-20"
   },
   "Gray-eyed Bulbul": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/gray-eyed-bulbul.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-19"
   },
   "Gray-headed Canary-Flycatcher": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/gray-headed-canary-flycatcher.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-12-20"
   },
   "Gray-headed Fish-Eagle": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/gray-headed-fish-eagle.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-19"
   },
   "Gray-headed Lapwing": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/gray-headed-lapwing.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-15"
   },
   "Gray-headed Swamphen": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/gray-headed-swamphen.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-07"
   },
   "Gray-headed Woodpecker": {
-    "photo": 
-      "https://ik.imagekit.io/majsujan/birdblog/gray-headed-woodpecker-2.jpg",
+    "photo": "https://ik.imagekit.io/majsujan/birdblog/gray-headed-woodpecker-2.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2026-11-30"
   },
   "Gray-throated Martin": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2024-12-19"
   },
   "Graylag Goose": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/graylag-goose.jpg",
@@ -1990,7 +2230,15 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-04-13"
+  },
+  "Graylag x Canada Goose (hybrid)": {
+    "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
+    "countries": [
+      "Netherlands"
+    ],
+    "first": "2025-12-27"
   },
   "Great Black-backed Gull": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/great-black-backed-gull.jpg",
@@ -2000,14 +2248,16 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2020-07-10"
   },
   "Great Blue Heron": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/great-blue-heron.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-15"
   },
   "Great Cormorant": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/great-cormorant.jpg",
@@ -2022,7 +2272,8 @@
       "Poland",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2019-11-04"
   },
   "Great Crested Grebe": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/great-crested-grebe.jpg",
@@ -2033,7 +2284,8 @@
       "Italy",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-03-17"
   },
   "Great Egret": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/great-egret.jpg",
@@ -2044,43 +2296,49 @@
       "Netherlands",
       "Sweden",
       "Thailand"
-    ]
+    ],
+    "first": "2021-09-15"
   },
   "Great Gray Shrike": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/great-gray-shrike.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2023-09-23"
   },
   "Great Hornbill": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/great-hornbill.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-11"
   },
   "Great Myna": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/great-myna.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-04"
   },
   "Great Skua": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-09-30"
   },
   "Great Snipe": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2023-06-10"
   },
   "Great Spotted Woodpecker": {
     "photos": [
-    "https://ik.imagekit.io/majsujan/birdblog/great-spotted-woodpecker-2.jpg",
-    "https://ik.imagekit.io/majsujan/birdblog/great-spotted-woodpecker.jpg"
-      ],
+      "https://ik.imagekit.io/majsujan/birdblog/great-spotted-woodpecker-2.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/great-spotted-woodpecker.jpg"
+    ],
     "countries": [
       "Belgium",
       "Denmark",
@@ -2088,7 +2346,8 @@
       "Netherlands",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2020-11-11"
   },
   "Great Tit": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/great-tit.jpg",
@@ -2103,39 +2362,45 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2020-11-11"
   },
   "Great-tailed Grackle": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Aruba"
-    ]
+    ],
+    "first": "2023-12-23"
   },
   "Greater Coucal": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/greater-coucal.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-15"
   },
   "Greater Flameback": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/greater-flameback.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Greater Painted-Snipe": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-12-26"
   },
   "Greater Racket-tailed Drongo": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/greater-racket-tailed-drongo.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Greater Scaup": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/greater-scaup.jpg",
@@ -2143,19 +2408,22 @@
       "Netherlands",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2021-09-15"
   },
   "Greater Spotted Eagle": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/greater-spotted-eagle.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-07"
   },
   "Greater White-fronted Goose": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/greater-white-fronted-goose.jpg",
     "countries": [
       "Netherlands"
-    ]
+    ],
+    "first": "2021-09-16"
   },
   "Greater Whitethroat": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/greater-whitethroat.jpg",
@@ -2164,28 +2432,32 @@
       "Estonia",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-05-16"
   },
   "Greater Yellowlegs": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/greater-yellowlegs.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-14"
   },
   "Greater Yellownape": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/greater-yellownape.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2023-01-07"
   },
   "Green Heron": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/green-heron.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-10"
   },
   "Green Sandpiper": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/green-sandpiper.jpg",
@@ -2194,84 +2466,106 @@
       "Belgium",
       "Netherlands",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-12-18"
   },
   "Green-billed Malkoha": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/green-billed-malkoha.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-19"
   },
   "Green-eared Barbet": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/green-eared-barbet.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-19"
   },
   "Green-winged Teal": {
     "photos": [
-    "https://ik.imagekit.io/majsujan/birdblog/green-winged-teal.jpg",
-    "https://ik.imagekit.io/majsujan/birdblog/green-winged-teal-2.jpg",
-    "https://ik.imagekit.io/majsujan/birdblog/green-winged-teal-3.jpg"
+      "https://ik.imagekit.io/majsujan/birdblog/green-winged-teal.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/green-winged-teal-2.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/green-winged-teal-3.jpg"
     ],
     "countries": [
       "Denmark",
       "Netherlands",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2020-11-25"
   },
   "Greenish Warbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/greenish-warbler.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2024-12-15"
   },
   "Groove-billed Ani": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/groove-billed-ani.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-14"
+  },
+  "Gyrfalcon": {
+    "photos": [
+      "https://ik.imagekit.io/majsujan/birdblog/gyrfalcon.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/gyrfalcon-2.jpg"
+    ],
+    "countries": [
+      "Norway"
+    ],
+    "first": "2026-12-07"
   },
   "Hair-crested Drongo": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/hair-crested-drongo.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2023-01-07"
   },
   "Hawfinch": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-03-10"
   },
   "Hazel Grouse": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/hazel-grouse.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-03-07"
   },
   "Heart-spotted Woodpecker": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/heart-spotted-woodpecker.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-11"
   },
   "Hen Harrier": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/hen-harrier.jpg",
     "countries": [
       "Denmark",
       "Norway"
-    ]
+    ],
+    "first": "2023-06-10"
   },
   "Hodgson's Hawk-Cuckoo": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/hodgsons-hawk-cuckoo.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-12"
   },
   "Hooded Crow": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/hooded-crow.jpg",
@@ -2284,25 +2578,29 @@
       "Latvia",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2020-11-03"
   },
   "Horned Grebe": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/horned-grebe.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2020-12-06"
   },
   "Horned Lark": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/horned-lark.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2023-04-06"
   },
   "House Crow": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/house-crow.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-01-07"
   },
   "House Sparrow": {
     "photos": [
@@ -2322,31 +2620,29 @@
       "Netherlands",
       "Norway",
       "Thailand"
-    ]
-  },
-  "Little Swift": {
-    "photo": "https://ik.imagekit.io/majsujan/birdblog/house-swift.jpg",
-    "countries": [
-      "Thailand"
-    ]
+    ],
+    "first": "2020-11-05"
   },
   "Hudsonian Godwit": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/hudsonian-godwit.jpg",
     "countries": [
       "Aruba"
-    ]
+    ],
+    "first": "2023-12-15"
   },
   "Hudsonian Whimbrel": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/hudsonian-whimbrel.jpg",
     "countries": [
       "Aruba"
-    ]
+    ],
+    "first": "2023-12-17"
   },
   "Iceland Gull": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/iceland-gull.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-04-22"
   },
   "Icterine Warbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/icterine-warbler.jpg",
@@ -2354,124 +2650,144 @@
       "Denmark",
       "Estonia",
       "Norway"
-    ]
+    ],
+    "first": "2022-06-04"
   },
   "Indian Cormorant": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-09"
   },
   "Indian Cuckoo": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-08"
   },
   "Indian Pied Starling": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/indian-pied-starling.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-14"
   },
   "Indian Pond-Heron": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/indian-pond-heron.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-14"
   },
   "Indian Silverbill": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/indian-silverbill.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-12-20"
   },
   "Indochinese Roller": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/indochinese-roller.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-24"
   },
   "Italian Sparrow": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Italy"
-    ]
+    ],
+    "first": "2023-04-15"
   },
   "Japanese Sparrowhawk": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/japanese-sparrowhawk.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-19"
   },
   "Javan Pond-Heron": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/javan-pond-heron.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-04"
   },
   "Jerdon's Baza": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-19"
   },
   "Jungle Babbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/jungle-babbler.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-12-20"
   },
   "Jungle Myna": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/jungle-myna.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-15"
   },
   "Killdeer": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/killdeer.jpg",
     "countries": [
       "Aruba"
-    ]
+    ],
+    "first": "2023-12-15"
   },
   "King Eider": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/king-eider.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2022-10-29"
   },
   "Lapland Longspur": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/lapland-longspur.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-07-17"
   },
   "Large Scimitar-Babbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/large-scimitar-babbler.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-21"
   },
   "Large-billed Crow": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/large-billed-crow.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-14"
   },
   "Laughing Gull": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/laughing-gull.jpg",
     "countries": [
       "Aruba"
-    ]
+    ],
+    "first": "2023-12-15"
   },
   "Least Sandpiper": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/least-sandpiper.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-17"
   },
   "Lesser Black-backed Gull": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/lesser-black-backed-gull.jpg",
@@ -2481,38 +2797,44 @@
       "Denmark",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-04-22"
   },
   "Lesser Necklaced Laughingthrush": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2016-04-20"
   },
   "Lesser Racket-tailed Drongo": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/lesser-racket-tailed-drongo.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-07"
   },
   "Lesser Scaup": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/lesser-scaup.jpg",
     "countries": [
       "Aruba"
-    ]
+    ],
+    "first": "2023-12-25"
   },
   "Lesser Spotted Woodpecker": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/lesser-spotted-woodpecker.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2026-03-21"
   },
   "Lesser Whistling-Duck": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/lesser-whistling-duck.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-12-21"
   },
   "Lesser Whitethroat": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
@@ -2520,35 +2842,40 @@
       "Denmark",
       "Italy",
       "Norway"
-    ]
+    ],
+    "first": "2021-06-01"
   },
   "Lesser Yellowlegs": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/lesser-yellowlegs.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-15"
   },
   "Lineated Barbet": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/lineated-barbet.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2022-12-25"
   },
   "Little Blue Heron": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/little-blue-heron.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-15"
   },
   "Little Cormorant": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/little-cormorant.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-14"
   },
   "Little Egret": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/little-egret.jpg",
@@ -2558,7 +2885,8 @@
       "Italy",
       "Netherlands",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-15"
   },
   "Little Grebe": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/little-grebe.jpg",
@@ -2567,13 +2895,23 @@
       "Netherlands",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2021-01-29"
+  },
+  "Little Heron": {
+    "photo": "https://ik.imagekit.io/majsujan/birdblog/little-heron.jpg",
+    "countries": [
+      "Bangladesh",
+      "Thailand"
+    ],
+    "first": "2023-01-11"
   },
   "Little Owl": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/little-owl.jpg",
     "countries": [
       "Netherlands"
-    ]
+    ],
+    "first": "2022-07-28"
   },
   "Little Ringed Plover": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/little-ringed-plover.jpg",
@@ -2581,44 +2919,58 @@
       "Bangladesh",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2022-12-29"
   },
   "Little Spiderhunter": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/little-spiderhunter.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Little Stint": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/little-stint.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-08-21"
+  },
+  "Little Swift": {
+    "photo": "https://ik.imagekit.io/majsujan/birdblog/house-swift.jpg",
+    "countries": [
+      "Thailand"
+    ],
+    "first": "2025-04-13"
   },
   "Little Tern": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/little-tern.jpg",
     "countries": [
       "Netherlands"
-    ]
+    ],
+    "first": "2025-08-05"
   },
   "Long-eared Owl": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2025-07-16"
   },
   "Long-tailed Duck": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/long-tailed-duck.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2020-12-01"
   },
   "Long-tailed Jaeger": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/long-tailed-jaeger.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2025-05-17"
   },
   "Long-tailed Shrike": {
     "photos": [
@@ -2627,7 +2979,8 @@
     ],
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-15"
   },
   "Long-tailed Tit": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/long-tailed-tit.jpg",
@@ -2637,20 +2990,16 @@
       "Netherlands",
       "Norway",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-09-15"
   },
   "Magnificent Frigatebird": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/magnificent-frigatebird.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
-  },
-  "Sunda Pied-Fantail": {
-    "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
-    "countries": [
-      "Thailand"
-    ]
+    ],
+    "first": "2023-12-13"
   },
   "Mallard": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/mallard.jpg",
@@ -2664,27 +3013,31 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2020-11-03"
   },
   "Mangrove Yellow Warbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/mangrove-yellow-warbler.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-14"
   },
   "Marsh Tit": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/marsh-tit.jpg",
     "countries": [
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-01-06"
   },
   "Marsh Warbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/marsh-warbler.jpg",
     "countries": [
       "Denmark"
-    ]
+    ],
+    "first": "2023-05-24"
   },
   "Meadow Pipit": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/meadow-pipit.jpg",
@@ -2693,57 +3046,73 @@
       "Netherlands",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2021-05-16"
   },
   "Medium Egret": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-17"
   },
   "Merlin": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/merlin.jpg",
     "countries": [
       "Aruba",
       "Norway"
-    ]
+    ],
+    "first": "2021-07-12"
   },
   "Middle Spotted Woodpecker": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Netherlands"
-    ]
+    ],
+    "first": "2025-07-24"
   },
   "Mistle Thrush": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/mistle-thrush.jpg",
     "countries": [
       "Denmark",
       "Netherlands"
-    ]
+    ],
+    "first": "2022-04-17"
   },
   "Monk Parakeet": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/monk-parakeet.jpg",
     "countries": [
       "Greece"
-    ]
+    ],
+    "first": "2024-04-25"
   },
   "Mountain Hawk-Eagle": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/mountain-hawk-eagle.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-16"
   },
   "Mountain Imperial-Pigeon": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/mountain-imperial-pigeon.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-19"
   },
   "Moustached Barbet": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/moustached-barbet.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-19"
+  },
+  "Muscovy Duck": {
+    "photo": "https://ik.imagekit.io/majsujan/birdblog/muscovy-duck.jpg",
+    "countries": [
+      "Aruba"
+    ],
+    "first": "2023-12-14"
   },
   "Mute Swan": {
     "photos": [
@@ -2760,19 +3129,22 @@
       "Poland",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2019-11-04"
   },
   "Neotropic Cormorant": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/neotropic-cormorant.jpg",
     "countries": [
       "Aruba"
-    ]
+    ],
+    "first": "2023-12-25"
   },
   "Northern Gannet": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/northern-gannet.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-09-30"
   },
   "Northern Lapwing": {
     "photos": [
@@ -2786,7 +3158,8 @@
       "Netherlands",
       "Norway",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-04-13"
   },
   "Northern Nutcracker": {
     "photos": [
@@ -2796,13 +3169,15 @@
     ],
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2020-12-01"
   },
   "Northern Parula": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/northern-parula.jpg",
     "countries": [
       "Aruba"
-    ]
+    ],
+    "first": "2023-12-26"
   },
   "Northern Pintail": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/northern-pintail.jpg",
@@ -2810,13 +3185,15 @@
       "Denmark",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2022-04-14"
   },
   "Northern Scrub-Flycatcher": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/northern-scrub-flycatcher.jpg",
     "countries": [
       "Aruba"
-    ]
+    ],
+    "first": "2023-12-16"
   },
   "Northern Shoveler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/northern-shoveler.jpg",
@@ -2826,13 +3203,15 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-09-15"
   },
   "Northern Waterthrush": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/northern-waterthrush.jpg",
     "countries": [
       "Aruba"
-    ]
+    ],
+    "first": "2023-12-14"
   },
   "Northern Wheatear": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/northern-wheatear.jpg",
@@ -2840,7 +3219,8 @@
       "Denmark",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-05-16"
   },
   "Northern Yellow Warbler": {
     "photos": [
@@ -2849,51 +3229,66 @@
     ],
     "countries": [
       "Aruba"
-    ]
+    ],
+    "first": "2023-12-15"
   },
   "Ochraceous Bulbul": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/ochraceous-bulbul.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-11"
   },
   "Olive-backed Pipit": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/olive-backed-pipit.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-01-06"
   },
   "Oriental Darter": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/oriental-darter.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-12-21"
+  },
+  "Oriental Dollarbird": {
+    "photo": "https://ik.imagekit.io/majsujan/birdblog/dollarbird.jpg",
+    "countries": [
+      "Thailand"
+    ],
+    "first": "2025-04-08"
   },
   "Oriental Honey-buzzard": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/oriental-honey-buzzard.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-12-26"
   },
   "Oriental Magpie-Robin": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/oriental-magpie-robin.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-14"
   },
   "Oriental Pied-Hornbill": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/oriental-pied-hornbill.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2016-04-20"
   },
   "Ornate Sunbird": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/ornate-sunbird.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-05"
   },
   "Osprey": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/osprey.jpg",
@@ -2902,62 +3297,72 @@
       "Bangladesh",
       "Curaçao",
       "Denmark"
-    ]
+    ],
+    "first": "2022-01-06"
   },
   "Pacific Reef-Heron": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/pacific-reef-heron.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-10"
   },
   "Pacific Swallow": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/pacific-swallow.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-10"
   },
   "Paddyfield Pipit": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/paddyfield-pipit.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2024-12-04"
   },
   "Pale-billed Flowerpecker": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/pale-billed-flowerpecker.jpg?updatedAt=1792009205549",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-15"
   },
   "Pale-chinned Flycatcher": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/pale-chinned-flycatcher.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Pallas's Fish-Eagle": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/pallass-fish-eagle.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-07"
   },
   "Pallid Swift": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Greece"
-    ]
+    ],
+    "first": "2024-04-24"
   },
   "Parasitic Jaeger": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/parasitic-jaeger.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2022-08-13"
   },
   "Parrot Crossbill": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/parrot-crossbill.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-08-28"
   },
   "Peregrine Falcon": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/peregrine-falcon.jpg",
@@ -2967,91 +3372,105 @@
       "Curaçao",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-07-18"
   },
   "Pied Avocet": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/pied-avocet.jpg",
     "countries": [
       "Denmark",
       "Netherlands"
-    ]
+    ],
+    "first": "2022-04-12"
   },
   "Pied Kingfisher": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/pied-kingfisher.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-01-01"
   },
   "Pied-billed Grebe": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/pied-billed-grebe.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-15"
   },
   "Pin-striped Tit-Babbler": {
     "photos": [
-    "https://ik.imagekit.io/majsujan/birdblog/pin-striped-tit-babbler-2.jpg",
-    "https://ik.imagekit.io/majsujan/birdblog/pin-striped-tit-babbler-.jpg"  
-      ],
+      "https://ik.imagekit.io/majsujan/birdblog/pin-striped-tit-babbler-2.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/pin-striped-tit-babbler-.jpg"
+    ],
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Pine Grosbeak": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-11-27"
   },
   "Pink-footed Goose": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/pink-footed-goose.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-04-13"
   },
   "Pink-necked Green-Pigeon": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/pink-necked-green-pigeon.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-09"
   },
   "Plain Prinia": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/plain-prinia.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-01-01"
   },
   "Plain-backed Sparrow": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/plain-backed-sparrow.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-05"
   },
   "Plaintive Cuckoo": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/plaintive-cuckoo.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-06"
   },
   "Prairie Warbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/prairie-warbler.jpg",
     "countries": [
       "Aruba"
-    ]
+    ],
+    "first": "2023-12-15"
   },
   "Puff-throated Babbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/puff-throated-babbler.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-13"
   },
   "Puff-throated Bulbul": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/puff-throated-bulbul.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-19"
   },
   "Purple Sandpiper": {
     "photos": [
@@ -3060,44 +3479,51 @@
     ],
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2023-04-01"
   },
   "Purple-rumped Sunbird": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/purple-rumped-sunbird.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-15"
   },
   "Rain Quail": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-21"
   },
   "Razorbill": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/razorbill.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2020-12-16"
   },
   "Red Collared-Dove": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/red-collared-dove.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-19"
   },
   "Red Crossbill": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/red-crossbill.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-03-30"
   },
   "Red Junglefowl": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/red-junglefowl.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-10"
   },
   "Red Kite": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/red-kite.jpg",
@@ -3105,19 +3531,22 @@
       "Germany",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2023-07-19"
   },
   "Red Knot": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/red-knot.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-07-22"
   },
   "Red-backed Shrike": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/red-backed-shrike.jpg",
     "countries": [
       "Netherlands"
-    ]
+    ],
+    "first": "2025-07-24"
   },
   "Red-breasted Merganser": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/red-breasted-merganser.jpg",
@@ -3125,58 +3554,67 @@
       "Denmark",
       "Estonia",
       "Norway"
-    ]
+    ],
+    "first": "2020-12-06"
   },
   "Red-breasted Parakeet": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/red-breasted-parakeet.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-20"
   },
   "Red-eyed Vireo": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-19"
   },
   "Red-necked Grebe": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/red-necked-grebe.jpg",
     "countries": [
       "Denmark",
       "Netherlands"
-    ]
+    ],
+    "first": "2022-04-12"
   },
   "Red-necked Phalarope": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/red-necked-phalarope.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2023-06-10"
   },
   "Red-throated Loon": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/red-throated-loon.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-01-28"
   },
   "Red-vented Bulbul": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/red-vented-bulbul.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-14"
   },
   "Red-wattled Lapwing": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/red-wattled-lapwing.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-18"
   },
   "Red-whiskered Bulbul": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/red-whiskered-bulbul.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Redpoll": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/redpoll.jpg",
@@ -3184,7 +3622,8 @@
       "Denmark",
       "Estonia",
       "Norway"
-    ]
+    ],
+    "first": "2021-01-18"
   },
   "Redwing": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/redwing.jpg",
@@ -3193,7 +3632,8 @@
       "Netherlands",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2021-01-13"
   },
   "Reed Bunting": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/reed-bunting.jpg",
@@ -3202,19 +3642,22 @@
       "Estonia",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-05-16"
   },
   "Richard's Pipit": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/richards-pipit.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2024-12-25"
   },
   "Ring Ouzel": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-04-17"
   },
   "Ring-necked Pheasant": {
     "photos": [
@@ -3226,13 +3669,15 @@
       "Denmark",
       "Italy",
       "Netherlands"
-    ]
+    ],
+    "first": "2021-09-17"
   },
   "River Lapwing": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-18"
   },
   "Rock Pigeon": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/rock-pigeon.jpg",
@@ -3252,20 +3697,23 @@
       "Sweden",
       "Thailand",
       "United Kingdom"
-    ]
+    ],
+    "first": "2024-09-15"
   },
   "Rock Pipit": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/rock-pipit.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-02-12"
   },
   "Rook": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/rook.jpg",
     "countries": [
       "Denmark",
       "Norway"
-    ]
+    ],
+    "first": "2020-11-15"
   },
   "Rose-ringed Parakeet": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/rose-ringed-parakeet.jpg",
@@ -3275,57 +3723,66 @@
       "Italy",
       "Netherlands",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-12-17"
   },
   "Roseate Spoonbill": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/roseate-spoonbill.jpg",
     "countries": [
       "Aruba"
-    ]
+    ],
+    "first": "2023-12-25"
   },
   "Ross's Goose": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/rosss-goose.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2023-09-23"
   },
   "Rosy Minivet": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/rosy-minivet.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-07"
   },
   "Rosy Pipit": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/rosy-pipit.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2024-12-21"
   },
   "Rough-legged Hawk": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/rough-legged-hawk.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-08-28"
   },
   "Royal Tern": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/royal-tern.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-13"
   },
   "Ruby-cheeked Sunbird": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/ruby-cheeked-sunbird.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-07"
   },
   "Ruby-topaz Hummingbird": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/ruby-topaz-hummingbird.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-14"
   },
   "Ruddy Turnstone": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/ruddy-turnstone.jpg",
@@ -3333,113 +3790,138 @@
       "Aruba",
       "Curaçao",
       "Norway"
-    ]
+    ],
+    "first": "2021-08-17"
   },
   "Ruddy-breasted Crake": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/ruddy-breasted-crake.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2025-01-07"
   },
   "Ruff": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/ruff.jpg",
     "countries": [
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-07-30"
   },
   "Rufous Treepie": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/rufous-treepie.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-14"
   },
   "Rufous Woodpecker": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Rufous-bellied Niltava": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Rufous-collared Sparrow": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/rufous-collared-sparrow.jpg",
     "countries": [
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-18"
   },
   "Rufous-gorgeted Flycatcher": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Rufous-necked Laughingthrush": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/rufous-necked-laughingthrush.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2024-12-15"
   },
   "Saffron Finch": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/saffron-finch.jpg",
     "countries": [
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-18"
+  },
+  "Saltmarsh Willet": {
+    "photo": "https://ik.imagekit.io/majsujan/birdblog/willet.jpg",
+    "countries": [
+      "Curaçao"
+    ],
+    "first": "2023-12-22"
   },
   "Sanderling": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/sanderling.jpg",
     "countries": [
       "Aruba",
       "Norway"
-    ]
+    ],
+    "first": "2021-08-17"
   },
   "Sandwich Tern": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/sandwich-tern.jpg",
     "countries": [
       "Aruba"
-    ]
+    ],
+    "first": "2023-12-17"
   },
   "Sardinian Warbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/sardinian-warbler.jpg",
     "countries": [
       "Greece"
-    ]
+    ],
+    "first": "2024-04-24"
   },
   "Savi's Warbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Netherlands"
-    ]
+    ],
+    "first": "2021-09-15"
   },
   "Scaly-breasted Munia": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/scaly-breasted-munia.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-29"
   },
   "Scaly-naped Pigeon": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-20"
   },
   "Scarlet Minivet": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/scarlet-minivet.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-20"
   },
   "Scarlet-backed Flowerpecker": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/scarlet-backed-flowerpecker.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2023-01-07"
   },
   "Sedge Warbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/sedge-warbler.jpg",
@@ -3448,38 +3930,44 @@
       "Estonia",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2022-04-13"
   },
   "Shikra": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Shiny Cowbird": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/shiny-cowbird.jpg",
     "countries": [
       "Aruba"
-    ]
+    ],
+    "first": "2023-12-10"
   },
   "Short-billed Dowitcher": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/short-billed-dowitcher.jpg",
     "countries": [
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-18"
   },
   "Short-eared Owl": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/short-eared-owl.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-07-12"
   },
   "Short-toed Snake-Eagle": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/short-toed-snake-eagle.jpg",
     "countries": [
       "Italy"
-    ]
+    ],
+    "first": "2023-04-15"
   },
   "Short-toed Treecreeper": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/short-toed-treecreeper.jpg",
@@ -3487,69 +3975,80 @@
       "Denmark",
       "Germany",
       "Netherlands"
-    ]
+    ],
+    "first": "2023-05-26"
   },
   "Siamese Pied Starling": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/siamese-pied-starling.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-08"
   },
   "Siberian Blue Robin": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/siberian-blue-robin.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Siberian Jay": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/siberian-jay.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2023-02-25"
   },
   "Siberian Rubythroat": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/siberian-rubythroat.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-18"
   },
   "Siberian Stonechat": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/siberian-stonechat.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-01-01"
   },
   "Silver-backed Needletail": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-20"
   },
   "Small Minivet": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/small-minivet.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-04"
   },
   "Smew": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/smew.jpg",
     "countries": [
       "Denmark",
       "Norway"
-    ]
+    ],
+    "first": "2021-05-19"
   },
   "Snowy Egret": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/snowy-egret.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-13"
   },
   "Solitary Sandpiper": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/solitary-sandpiper.jpg",
     "countries": [
       "Aruba"
-    ]
+    ],
+    "first": "2023-12-17"
   },
   "Song Thrush": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/song-thrush.jpg",
@@ -3558,26 +4057,30 @@
       "Finland",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-04-29"
   },
   "Southern Lapwing": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/southern-lapwing.jpg",
     "countries": [
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-20"
   },
   "Spotted Crake": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-05-19"
   },
   "Spotted Dove": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/spotted-dove.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-14"
   },
   "Spotted Flycatcher": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/spotted-flycatcher.jpg",
@@ -3586,32 +4089,37 @@
       "Estonia",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-05-19"
   },
   "Spotted Owlet": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/spotted-owlet.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-12-20"
   },
   "Spotted Redshank": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-08-17"
   },
   "Spotted Sandpiper": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/spotted-sandpiper.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-17"
   },
   "Stejneger's Scoter": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/stejnegers-scoter.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2025-03-04"
   },
   "Stock Dove": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/stock-dove.jpg",
@@ -3619,20 +4127,23 @@
       "Belgium",
       "Netherlands",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-09-16"
   },
   "Stork-billed Kingfisher": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/stork-billed-kingfisher.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2022-12-24"
   },
   "Streak-eared Bulbul": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/streak-eared-bulbul.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-04"
   },
   "Striated Babbler": {
     "photos": [
@@ -3641,64 +4152,73 @@
     ],
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-01-06"
   },
   "Striated Grassbird": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/striated-grassbird.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-01-09"
   },
-  "Little Heron": {
-    "photo": "https://ik.imagekit.io/majsujan/birdblog/little-heron.jpg",
+  "Sunda Pied-Fantail": {
+    "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
-      "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-04"
   },
   "Taiga Bean-Goose": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/taiga-bean-goose.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-04-13"
   },
   "Taiga Flycatcher": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/taiga-flycatcher.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-20"
   },
   "Tawny Owl": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2022-10-02"
   },
   "Temminck's Stint": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/temmincks-stint.jpg",
     "countries": [
       "Bangladesh",
       "Norway"
-    ]
+    ],
+    "first": "2021-07-12"
   },
   "Thick-billed Green-Pigeon": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-13"
   },
   "Thick-billed Warbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/thick-billed-warbler.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-01-09"
   },
   "Thrush Nightingale": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Denmark"
-    ]
+    ],
+    "first": "2023-05-26"
   },
   "Tree Pipit": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/tree-pipit.jpg",
@@ -3706,27 +4226,31 @@
       "Greece",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2022-05-26"
   },
   "Tricolored Heron": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/tricolored-heron.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-14"
   },
   "Tricolored Munia": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/tricolored-munia.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-01-09"
   },
   "Tropical Mockingbird": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/tropical-mockingbird.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-10"
   },
   "Tufted Duck": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/tufted-duck.jpg",
@@ -3738,62 +4262,72 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2020-12-09"
   },
   "Tundra Bean-Goose": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/tundra-bean-goose.jpg",
     "countries": [
       "Netherlands"
-    ]
+    ],
+    "first": "2025-12-27"
   },
   "Twite": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/twite.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-09-30"
   },
   "Two-barred Warbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/two-barred-warbler.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-22"
   },
   "Van Hasselt's Sunbird": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/van-hasselts-sunbird.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-16"
   },
   "Velvet Scoter": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/velvet-scoter.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2020-12-06"
   },
   "Venezuelan Troupial": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/venezuelan-troupial.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-10"
   },
   "Verditer Flycatcher": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/verditer-flycatcher.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-07"
   },
   "Vernal Hanging-Parrot": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Vinous-breasted Myna": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/vinous-breasted-myna.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-09"
   },
   "Water Rail": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/water-rail.jpg",
@@ -3801,13 +4335,15 @@
       "Denmark",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-09-17"
   },
   "Western Cattle-Egret": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-20"
   },
   "Western House-Martin": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/western-house-martin.jpg",
@@ -3819,7 +4355,8 @@
       "Italy",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-05-16"
   },
   "Western Marsh Harrier": {
     "photos": [
@@ -3831,7 +4368,8 @@
       "Italy",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-05-19"
   },
   "Western Yellow Wagtail": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/western-yellow-wagtail.jpg",
@@ -3840,19 +4378,22 @@
       "Italy",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-07-12"
   },
   "Whinchat": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/whinchat.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-08-10"
   },
   "Whiskered Tern": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-09"
   },
   "White Stork": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/white-stork.jpg",
@@ -3861,7 +4402,8 @@
       "Estonia",
       "Italy",
       "Netherlands"
-    ]
+    ],
+    "first": "2021-09-16"
   },
   "White Wagtail": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/white-wagtail.jpg",
@@ -3877,58 +4419,67 @@
       "Norway",
       "Sweden",
       "United Kingdom"
-    ]
+    ],
+    "first": "2021-04-15"
   },
   "White-bellied Sea-Eagle": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/white-bellied-sea-eagle.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-12"
   },
   "White-breasted Waterhen": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/white-breasted-waterhen.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2022-01-09"
   },
   "White-cheeked Pintail": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/white-cheeked-pintail.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-15"
   },
   "White-crested Laughingthrush": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/white-crested-laughingthrush.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-21"
   },
   "White-eyed Parakeet": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/white-eyed-parakeet.jpg",
     "countries": [
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-18"
   },
   "White-nest Swiftlet": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/white-nest-swiftlet.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-17"
   },
   "White-rumped Munia": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/white-rumped-munia.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2024-12-03"
   },
   "White-rumped Shama": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/white-rumped-shama.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "White-tailed Eagle": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/white-tailed-eagle.jpg",
@@ -3936,88 +4487,94 @@
       "Denmark",
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-03-10"
   },
   "White-tailed Hawk": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/white-tailed-hawk.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-12"
   },
   "White-tailed Robin": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/white-tailed-robin.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "White-throated Bulbul": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/white-throated-bulbul.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "White-throated Dipper": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/white-throated-dipper.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2020-12-09"
   },
   "White-throated Fantail": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/white-throated-fantail.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-18"
   },
   "White-throated Kingfisher": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/white-throated-kingfisher.jpg",
     "countries": [
       "Bangladesh",
       "Thailand"
-    ]
+    ],
+    "first": "2021-12-15"
   },
   "White-tipped Dove": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-17"
   },
   "White-winged Crossbill": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/white-winged-crossbill.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-08-17"
   },
   "Whooper Swan": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/whooper-swan.jpg",
     "countries": [
       "Finland",
       "Norway"
-    ]
-  },
-  "Saltmarsh Willet": {
-    "photo": "https://ik.imagekit.io/majsujan/birdblog/willet.jpg",
-    "countries": [
-      "Curaçao"
-    ]
+    ],
+    "first": "2020-12-09"
   },
   "Willow Ptarmigan": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/willow-ptarmigan.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2020-12-20"
   },
   "Willow Tit": {
     "photos": [
-    "https://ik.imagekit.io/majsujan/birdblog/willow-tit.jpg",
-    "https://ik.imagekit.io/majsujan/birdblog/willow-tit-2.jpg",
-    "https://ik.imagekit.io/majsujan/birdblog/willow-tit-3.jpg"
+      "https://ik.imagekit.io/majsujan/birdblog/willow-tit.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/willow-tit-2.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/willow-tit-3.jpg"
     ],
     "countries": [
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2021-01-06"
   },
   "Willow Warbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/willow-warbler.jpg",
@@ -4028,97 +4585,120 @@
       "Netherlands",
       "Norway",
       "Sweden"
-    ]
+    ],
+    "first": "2021-05-16"
   },
   "Wood Lark": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/wood-lark.jpg",
     "countries": [
       "Netherlands",
       "Norway"
-    ]
+    ],
+    "first": "2021-09-19"
   },
   "Wood Sandpiper": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/wood-sandpiper.jpg",
     "countries": [
       "Bangladesh",
       "Norway"
-    ]
+    ],
+    "first": "2021-05-19"
   },
   "Wood Warbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/wood-warbler.jpg",
     "countries": [
       "Greece",
       "Norway"
-    ]
+    ],
+    "first": "2021-05-19"
   },
   "Wreathed Hornbill": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/wreathed-hornbill.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-19"
   },
   "Yellow Oriole": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/yellow-oriole.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-10"
   },
   "Yellow-billed Loon": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Norway"
-    ]
+    ],
+    "first": "2021-03-17"
+  },
+  "Yellow-billed Whistling-Thrush": {
+    "photo": "https://ik.imagekit.io/majsujan/birdblog/blue-whistling-thrush.jpg",
+    "countries": [
+      "Bangladesh",
+      "Thailand"
+    ],
+    "first": "2023-01-08"
   },
   "Yellow-breasted Bunting": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/yellow-breasted-bunting.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2025-01-03"
   },
   "Yellow-browed Warbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/yellow-browed-warbler.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-01-05"
   },
   "Yellow-crowned Night Heron": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/yellow-crowned-night-heron.jpg",
     "countries": [
       "Aruba",
       "Curaçao"
-    ]
+    ],
+    "first": "2023-12-14"
   },
   "Yellow-footed Green-Pigeon": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/yellow-footed-green-pigeon.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2022-12-21"
   },
   "Yellow-legged Gull": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/yellow-legged-gull.jpg",
     "countries": [
       "Greece",
       "Italy"
-    ]
+    ],
+    "first": "2023-04-16"
   },
   "Yellow-vented Bulbul": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/yellow-vented-bulbul.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-05"
   },
   "Yellow-vented Warbler": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/yellow-vented-warbler.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2023-01-08"
   },
   "Yellow-wattled Lapwing": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
     "countries": [
       "Bangladesh"
-    ]
+    ],
+    "first": "2021-12-15"
   },
   "Yellowhammer": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/yellowhammer.jpg",
@@ -4127,42 +4707,21 @@
       "Finland",
       "Germany",
       "Norway"
-    ]
+    ],
+    "first": "2020-12-01"
   },
   "Zebra Dove": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/zebra-dove.jpg",
     "countries": [
       "Thailand"
-    ]
+    ],
+    "first": "2025-04-04"
   },
   "Zitting Cisticola": {
     "photo": "https://ik.imagekit.io/majsujan/birdblog/zitting-cisticola.jpg",
     "countries": [
       "Bangladesh"
-    ]
-  },
-  "Muscovy Duck": {
-    "photo": "https://ik.imagekit.io/majsujan/birdblog/muscovy-duck.jpg",
-    "countries": [
-      "Aruba"
-    ]
-  },
-  "Barnacle x Canada Goose (hybrid)": {
-    "photo": "https://ik.imagekit.io/majsujan/birdblog/barnacle-x-canada-goose-hybrid.jpg",
-    "countries": [
-      "Netherlands"
-    ]
-  },
-  "Graylag x Canada Goose (hybrid)": {
-    "photo": "https://ik.imagekit.io/majsujan/birdblog/placeholder.jpg",
-    "countries": [
-      "Netherlands"
-    ]
-  },
-  "European Herring x Glaucous Gull (hybrid)": {
-    "photo": "https://ik.imagekit.io/majsujan/birdblog/european-herring-x-glaucous-gull-hybrid.jpg",
-    "countries": [
-      "Norway"
-    ]
+    ],
+    "first": "2021-12-19"
   }
 }

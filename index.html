@@ -7,6 +7,7 @@
 <meta property="og:title" content="BIRDBLOG by Sujan Abu Jafar">
 <meta property="og:description" content="Photographic journal of birding lifelist.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="alternate" type="application/rss+xml" title="BirdBlog: new species" href="https://birdblog-majsujan.eu/feed.xml">
 
 <!-- Dark mode: set before first paint -->
 <script>
@@ -729,11 +730,12 @@ html[data-theme="dark"] .fb-send { color: #16211f; }
 <ul class="menu-list" role="listbox" hidden></ul>
 </div>
 <div id="sortMenu" class="menu">
-<button type="button" class="menu-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Sort photos"><span class="menu-label">A–Z</span></button>
+<button type="button" class="menu-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Sort photos"><span class="menu-label">Newest</span></button>
 <ul class="menu-list" role="listbox" hidden></ul>
 </div>
 <select id="countryFilter" hidden aria-hidden="true"></select>
 <select id="birdSort" hidden aria-hidden="true">
+<option value="recent" selected>Newest</option>
 <option value="alpha">A–Z</option>
 <option value="random">Random</option>
 <option value="country">By country</option>
@@ -806,6 +808,7 @@ Bird enthusiast and photographer, medical doctor, and life science researcher fr
 <a class="about-link" href="https://www.instagram.com/birdblog.majsujan/" target="_blank" rel="noopener" data-goatcounter-click="link-instagram">Instagram</a>
 <a class="about-link" href="https://www.flickr.com/photos/birdblog-suzonabuzafor/" target="_blank" rel="noopener" data-goatcounter-click="link-flickr">Flickr</a>
 <a class="about-link" href="https://ebird.org/profile/MTk3MTk3MQ" target="_blank" rel="noopener" data-goatcounter-click="link-ebird">eBird</a>
+<a class="about-link" href="feed.xml" target="_blank" rel="noopener" data-goatcounter-click="link-rss">RSS</a>
 </div>
 <section class="about-credits" aria-labelledby="creditsHeading"><div id="creditsHeading" class="about-subtitle">Credits</div><p>Bird records · eBird</p><p>Map boundaries · Natural Earth &amp; geoBoundaries</p></section>
 <section class="about-credits about-privacy" aria-labelledby="privacyHeading"><div id="privacyHeading" class="about-subtitle">Privacy</div><p>BirdBlog sets no cookies. <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GoatCounter</a> provides basic visit and link-click statistics without saving IP addresses. Likes are counted by a small public counter service, and your browser remembers on your device which birds you liked. Feedback, and the email address if you add one, goes to my inbox through <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Web3Forms</a>. These services see your IP address, as any server you contact does.</p></section>
@@ -875,11 +878,28 @@ b.countries = Array.isArray(b.countries) ? b.countries
 }
 return data;
 }
-/* Small Cloudinary rendition for thumbnails; other hosts are returned unchanged */
+/* Smaller ImageKit rendition (width in px) for thumbnails and the big photo; other hosts are returned unchanged */
 function smallUrl(url, w = 120) {
-return url.includes('/image/upload/') && !/\/upload\/[a-z]_/.test(url)
-? url.replace('/image/upload/', `/image/upload/f_auto,q_auto,w_${w}/`) : url;
+return url.includes('ik.imagekit.io') && !/[?&]tr=/.test(url)
+? url + (url.includes('?') ? '&' : '?') + 'tr=w-' + w : url;
 }
+/* Newest first by first-seen date ("first" in birds.json, never shown on the page); species without one go last */
+function byNewest(a, b) {
+return (b[1].first || '').localeCompare(a[1].first || '') || a[0].localeCompare(b[0]);
+}
+/* Open a bird straight from the address, e.g. birdblog-majsujan.eu/#Black-throated-Thrush (the RSS feed links this way) */
+const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+function openBirdFromHash() {
+let h = location.hash.slice(1);
+if (!h) return;
+try { h = decodeURIComponent(h); } catch (e) {}
+const want = slug(h);
+const name = birdKeys.find(n => slug(n) === want);
+if (!name || !birds[name].photo) return;
+currentBirdIndex = birdKeys.indexOf(name);
+showBird(name, birds[name].photo);
+}
+window.addEventListener('hashchange', openBirdFromHash);
 /* Load the data files: bird data, gallery photos, and (optional) outlines of regions without records */
 Promise.all([
  fetch('birding-data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('No bird data');return r.json();}),
@@ -890,12 +910,12 @@ Promise.all([
  regionsData=withRegionalCoverage(data);data=regionsData;regionByCode=Object.fromEntries(data.regions.map(r=>[r.id,r]));globeRegions=null;
  scientificNames=data.scientificNames||{};birds=normalizeBirds(gallery);birdKeys=Object.keys(birds);
  Object.keys(birdData).forEach(k=>delete birdData[k]);Object.entries(data.countries).forEach(([c,ids])=>birdData[c]=ids.length);
- initApp();renderBirdList();if(globeProjection)drawCountryGlobe();
+ initApp();openBirdFromHash();renderBirdList();if(globeProjection)drawCountryGlobe();
 }).catch(error=>{document.getElementById('info').textContent='Bird data could not load. Please refresh the page.';console.error(error);});
 
 function initApp() {
 showBirdOfTheDay();
-loadThumbnails([...Object.entries(birds)].sort((a, b) => a[0].localeCompare(b[0])));
+loadThumbnails([...Object.entries(birds)].sort(byNewest));
 
 const countryFilter = document.getElementById("countryFilter");
 const countries = [...new Set(Object.values(birds).flatMap(b => b.countries || []))].sort();
@@ -1186,7 +1206,9 @@ if (search) list = list.filter(([name, d]) =>
 name.toLowerCase().includes(search) ||
 (d.countries || []).some(c => c.toLowerCase().includes(search)));
 
-if (sortBox.value === "alpha") {
+if (sortBox.value === "recent") {
+list.sort(byNewest);
+} else if (sortBox.value === "alpha") {
 list.sort((a, b) => a[0].localeCompare(b[0]));
 } else if (sortBox.value === "random") {
 list = shuffleArray(list);
@@ -1427,7 +1449,7 @@ function applyMapHighlight(){if(globeProjection)drawCountryGlobe();}
 function renderBirdList(){
  const query=$map('mapSearch').value.trim().toLowerCase();
  const indices=selectedRegion?regionByCode[selectedRegion].s:selectedCountry?regionsData.countries[selectedCountry]:regionsData.names.map((_,i)=>i);
- const all=(indices||[]).map(i=>regionsData.names[i]).sort((a,b)=>a.localeCompare(b));
+ const all=(indices||[]).map(i=>regionsData.names[i]).sort((a,b)=>byNewest([a,birds[a]||{}],[b,birds[b]||{}]));
  const shown=all.filter(n=>n.toLowerCase().includes(query)||(scientificNames[n]||'').toLowerCase().includes(query));
  renderMapBreadcrumb();
  $map('birdListCount').textContent=`${shown.length}${query?' of '+all.length:''} species`;
