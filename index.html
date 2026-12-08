@@ -186,14 +186,17 @@ footer p { margin: 0; }
 .photos-btn:focus-visible, .surprise-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .photos-btn svg, .surprise-btn svg { display: block; flex: 0 0 auto; }
 /* Surprise me: bottom right, label grows leftward so the dice stays under the thumb */
-.surprise-btn { bottom: var(--fab-bottom); right: 14px; height: var(--fab); min-width: var(--fab); padding: 0 calc((var(--fab) - 22px) / 2); overflow: hidden; border-color: rgba(0,0,0,.45); border-radius: 999px; background: rgba(255,255,255,.92); color: #222; backdrop-filter: none; }
+.surprise-btn { bottom: var(--fab-bottom); left: 14px; height: var(--fab); min-width: var(--fab); padding: 0 calc((var(--fab) - 22px) / 2); overflow: hidden; border-color: rgba(0,0,0,.45); border-radius: 999px; background: rgba(255,255,255,.92); color: #222; backdrop-filter: none; }
 .surprise-btn:hover { background: #ffffff; }
 .surprise-label { max-width: 0; opacity: 0; white-space: nowrap; overflow: hidden; transition: max-width .25s ease, opacity .2s ease, margin .25s ease; }
-.surprise-btn:focus-visible .surprise-label, .surprise-btn.show .surprise-label { max-width: 110px; opacity: 1; margin-right: 8px; }
-@media (hover: hover) { .surprise-btn:hover .surprise-label { max-width: 110px; opacity: 1; margin-right: 8px; } }
+.surprise-btn:focus-visible .surprise-label, .surprise-btn.show .surprise-label { max-width: 110px; opacity: 1; margin-left: 8px; }
+@media (hover: hover) { .surprise-btn:hover .surprise-label { max-width: 110px; opacity: 1; margin-left: 8px; } }
+/* Full-view button: same round style as Surprise me, on the opposite (right) side */
+.expand-btn { left: auto; right: 14px; }
+.expand-btn[hidden] { display: none; }
 .surprise-btn.rolling svg { animation: diceRoll .5s ease; }
 @keyframes diceRoll { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-@media (max-width: 600px) { .photos-btn { top: 8px; right: 8px; padding: 6px 10px 6px 9px; font-size: 13px; } .surprise-btn { right: 10px; } :root { --fab: 36px; --fab-bottom: 8px; } }
+@media (max-width: 600px) { .photos-btn { top: 8px; right: 8px; padding: 6px 10px 6px 9px; font-size: 13px; } .surprise-btn { left: 10px; } .expand-btn { left: auto; right: 10px; } :root { --fab: 36px; --fab-bottom: 8px; } }
 
 .bird-day-frame::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 35%; background: linear-gradient(to top, rgba(0,0,0,.55), transparent); pointer-events: none; z-index: 3; }
 .bird-day-image { display: block; width: 100%; height: 100%; object-fit: cover; background: white; transition: opacity .25s ease, transform .25s ease; }
@@ -238,26 +241,20 @@ footer p { margin: 0; }
 .dot { border-radius: 50%; background: rgba(255,255,255,.35); border: 1px solid rgba(0,0,0,.35); box-shadow: 0 1px 4px rgba(0,0,0,.4); transition: transform .25s ease, opacity .25s ease, background .25s ease; }
 .center-dot { width: var(--fab); height: var(--fab); border-radius: 50%; border: 1px solid rgba(0,0,0,.45); background: rgba(255,255,255,.92); color: #222; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; cursor: pointer; padding: 0; line-height: 1; transition: transform .2s ease, background .2s ease; appearance: none; -webkit-appearance: none; }
 .center-dot:hover { transform: scale(1.08); }
+.center-dot svg { display: block; }
 .center-dot.playing { background: #ffffff; }
 .left-dot, .right-dot { width: 6px; height: 6px; }
 .left-dot.swipe-active, .right-dot.swipe-active { transform: scale(1.8); background: white; border-color: rgba(0,0,0,.55); }
 
 /* ================= Lightbox ================= */
-.lightbox { display: none; position: fixed; inset: 0; width: 100%; height: 100%; background: rgba(0,0,0,.88); justify-content: center; align-items: center; flex-direction: column; z-index: 9999; padding: 56px 80px 24px; }
+.lightbox { display: none; position: fixed; inset: 0; width: 100%; height: 100%; background: rgba(0,0,0,.88); justify-content: center; align-items: center; flex-direction: column; z-index: 9999; padding: 56px 24px 24px; }
 .lightbox-counter { position: absolute; top: 20px; left: 24px; color: #ffffff; font-family: var(--font-mono); font-size: 15px; }
 .lightbox-close { position: absolute; top: 8px; right: 18px; background: none; border: none; color: #ffffff; font-size: 40px; line-height: 1; padding: 4px 10px; cursor: pointer; }
-.lightbox-play { position: absolute; top: 14px; right: 74px; width: 40px; height: 40px; padding: 0; border: none; border-radius: 50%; background: rgba(255,255,255,.15); color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.lightbox-play[hidden] { display: none; }
-.lightbox-play:hover { background: rgba(255,255,255,.3); }
-.lightbox-play:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
-.lightbox-play svg { display: block; }
-.lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; padding: 0; border: none; border-radius: 50%; background: rgba(255,255,255,.15); color: #ffffff; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .2s ease; }
-.lightbox-nav[hidden] { display: none; }
-.lightbox-nav:hover { background: rgba(255,255,255,.3); }
-.lightbox-nav svg, .center-dot svg { display: block; }
-.lightbox-prev { left: 20px; }
-.lightbox-next { right: 20px; }
-.lightbox-close:focus-visible, .lightbox-nav:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.lightbox-close:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.lightbox-frame { position: relative; display: inline-flex; max-width: 100%; border-radius: 8px; overflow: hidden; touch-action: pan-y; }
+.lightbox-frame::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 35%; background: linear-gradient(to top, rgba(0,0,0,.55), transparent); pointer-events: none; z-index: 3; }
+.lightbox-frame [hidden] { display: none !important; }
+.lightbox-frame .nav-arrow, .lightbox-frame .swipe-indicator { z-index: 6; }
 .lightbox-image { max-width: 100%; max-height: 68vh; object-fit: contain; border-radius: 8px; }
 .lightbox-info { margin-top: 14px; text-align: center; color: #ffffff; max-width: 90%; }
 .lightbox-name { font-weight: 300; font-size: 24px; letter-spacing: .04em; }
@@ -323,9 +320,6 @@ header .site-title img { height: 30px; }
 .right-arrow { right: 8px; }
 
 .lightbox { padding: 56px 12px 20px; }
-.lightbox-nav { width: 40px; height: 40px; background: rgba(0,0,0,.45); }
-.lightbox-prev { left: 8px; }
-.lightbox-next { right: 8px; }
 }
 @media (max-width: 480px) {
 #thumbnailGallery { gap: 4px; padding: 4px; }
@@ -625,10 +619,13 @@ html:not([data-theme="dark"]) .surprise-label{text-shadow:0 1px 3px rgba(0,0,0,.
 .like-count { font-variant-numeric: tabular-nums; }
 .like-count:empty { display: none; }
 .like-btn + .bird-copyright { margin-left: 12px; }
-.lightbox-like { margin-top: 10px; text-align: center; }
-.lightbox .like-btn { margin-left: 0; color: #dcdcdc; }
-.lightbox .like-btn:hover:not(:disabled) { color: #ffffff; border-color: rgba(255,255,255,.35); }
-.lightbox .like-btn[aria-pressed="true"] { color: #ff8a65; }
+/* Heart on the photo, bottom right: a soft dark pill with a white outline that fills coral when liked */
+.lightbox-like { position: absolute; right: 14px; bottom: var(--fab-bottom); z-index: 6; }
+.lightbox .like-btn { margin-left: 0; height: var(--fab); min-width: var(--fab); padding: 0 12px; justify-content: center; color: #ffffff; background: rgba(0,0,0,.38); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,.55); box-shadow: 0 1px 6px rgba(0,0,0,.35); }
+.lightbox .like-btn svg { filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
+.lightbox .like-btn:hover:not(:disabled) { color: #ffffff; background: rgba(0,0,0,.55); border-color: #ffffff; }
+.lightbox .like-btn[aria-pressed="true"] { color: #ff7a66; border-color: rgba(255,122,102,.9); }
+@media (max-width: 600px) { .lightbox-like { right: 10px; } }
 @media (prefers-reduced-motion: reduce) { .like-btn.pop svg { animation: none; } }
 
 /* ================= Feedback panel ================= */
@@ -696,8 +693,12 @@ html[data-theme="dark"] .fb-send { color: #16211f; }
 </div>
 
 <button type="button" id="surpriseBtn" class="surprise-btn" aria-label="Surprise me: show a random bird">
-<span class="surprise-label">Surprise me</span>
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/></svg>
+<span class="surprise-label">Surprise me</span>
+</button>
+
+<button type="button" id="expandBtn" class="surprise-btn expand-btn" aria-label="Open full view" title="Full view">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
 </button>
 </div>
 
@@ -780,24 +781,27 @@ html[data-theme="dark"] .fb-send { color: #16211f; }
 <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Species photo">
 <div id="lightboxCounter" class="lightbox-counter"></div>
 <button id="closeLightbox" class="lightbox-close" aria-label="Close">&times;</button>
-<button type="button" id="lightboxPlay" class="lightbox-play" aria-label="Start slideshow" title="Slideshow" hidden></button>
 
-<button id="lightboxPrev" class="lightbox-nav lightbox-prev" aria-label="Previous photo">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 5 8 12 15 19"/></svg>
-</button>
-
+<div class="lightbox-frame">
 <img id="lightboxImage" class="lightbox-image" src="" alt="">
 
-<button id="lightboxNext" class="lightbox-nav lightbox-next" aria-label="Next photo">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg>
-</button>
+<button type="button" id="lightboxPrev" class="nav-arrow left-arrow" aria-label="Previous bird">&#10094;</button>
+<button type="button" id="lightboxNext" class="nav-arrow right-arrow" aria-label="Next bird">&#10095;</button>
+
+<div id="lightboxControls" class="swipe-indicator">
+<span class="dot left-dot"></span>
+<button type="button" id="lightboxPlay" class="center-dot" aria-label="Start slideshow"></button>
+<span class="dot right-dot"></span>
+</div>
+
+<div class="lightbox-like"><button type="button" id="lightboxLikeBtn" class="like-btn" aria-pressed="false" aria-label="Like this bird" title="Like this bird" disabled><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 2.7 5 6.1 5c2 0 3.4 1.1 4.2 2.4h3.4C14.5 6.1 15.9 5 17.9 5c3.4 0 5.1 3.4 3.7 6.7C19.5 16.4 12 21 12 21z"/></svg><span id="lightboxLikeCount" class="like-count"></span></button></div>
+</div>
 
 <div class="lightbox-info">
 <div id="lightboxCaption" class="lightbox-name"></div>
 <div id="lightboxScientific" class="lightbox-scientific"></div>
 <div id="lightboxCountries" class="lightbox-countries"></div>
 <div id="lightboxMeta" class="lightbox-meta"></div>
-<div class="lightbox-like"><button type="button" id="lightboxLikeBtn" class="like-btn" aria-pressed="false" aria-label="Like this bird" title="Like this bird" disabled><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 2.7 5 6.1 5c2 0 3.4 1.1 4.2 2.4h3.4C14.5 6.1 15.9 5 17.9 5c3.4 0 5.1 3.4 3.7 6.7C19.5 16.4 12 21 12 21z"/></svg><span id="lightboxLikeCount" class="like-count"></span></button></div>
 <div id="lightboxStrip" class="lightbox-strip" hidden></div>
 </div>
 </div>
@@ -958,7 +962,7 @@ function dailyBirdName(date=new Date()) {
 function showBirdOfTheDay() {
  const name=dailyBirdName();if(!name)return;
  currentBirdIndex=birdKeys.indexOf(name);
- showBird(name,birds[name].photo);
+ showBird(name,birds[name].photo,false); /* on arrival the thumbnail list stays at the top (newest) */
 }
 
 /* "N photos" button on the big photo: only for species with more than one photo */
@@ -975,12 +979,21 @@ btn.dataset.species = name;
 document.getElementById("photosBtn").addEventListener("click", e => {
 track("photos-button");
 if (slideshowRunning) stopSlideshow();
-const sp = e.currentTarget.dataset.species;
-const base = navList.length ? navList : birdKeys;
-showSpecies(sp, base.includes(sp) ? base : [sp, ...base]);
+openFullView(e.currentTarget.dataset.species);
 });
+document.getElementById("expandBtn").addEventListener("click", () => {
+track("expand-button");
+if (slideshowRunning) stopSlideshow();
+openFullView(birdKeys[currentBirdIndex]);
+});
+/* Full view opens on the gallery's list, so its arrows and slideshow follow the thumbnails */
+function openFullView(name) {
+const base = navList.length ? navList : birdKeys;
+showSpecies(name, base.includes(name) ? base : [name, ...base]);
+if (lightbox.style.display === 'flex') lightboxFromGallery = true;
+}
 
-function showBird(name, url) {
+function showBird(name, url, reveal = true) {
 const img = document.getElementById("dailyBirdImage");
 img.style.opacity = "0";
 
@@ -1034,6 +1047,7 @@ countries.forEach((country, i) => {
 });
 
 updatePhotosButton(name);
+document.getElementById("expandBtn").hidden = isPlaceholder(name);
 if (typeof window.updateLikeButton === 'function') window.updateLikeButton(name);
 img.style.opacity = "1";
 preloadNext();
@@ -1041,7 +1055,20 @@ preloadNext();
 document.querySelectorAll("#thumbnailGallery img").forEach(t => {
 t.parentElement.classList.toggle("thumbnail-active", t.alt === name);
 });
+if (reveal) revealActiveThumbnail();
 }, 50);
+}
+
+/* Keep the highlighted thumbnail visible in the thumbnail panel (scrolls only the panel, never the page) */
+function revealActiveThumbnail() {
+const panel = document.getElementById("thumbnailPanel");
+const active = document.querySelector("#thumbnailGallery .thumbnail-active");
+if (!panel || !active || panel.clientHeight === 0) return;
+const p = panel.getBoundingClientRect(), a = active.getBoundingClientRect();
+if (a.top >= p.top && a.bottom <= p.bottom) return; /* already fully in view */
+const target = panel.scrollTop + (a.top - p.top) - (p.height - a.height) / 2; /* centre it */
+const far = Math.abs(target - panel.scrollTop) > p.height * 3; /* long jump (e.g. Surprise me): no animation */
+panel.scrollTo({ top: Math.max(0, target), behavior: far ? "auto" : "smooth" });
 }
 
 function goToName(name, direction) {
@@ -1244,6 +1271,7 @@ list = shuffleArray(list);
 list = list.filter(([name, data]) => data.countries && data.countries.includes(countryBox.value));
 }
 loadThumbnails(list);
+document.getElementById("thumbnailPanel").scrollTop = 0; /* a new sort/search starts at the top */
 }
 
 function showCountryBox(on) { document.getElementById("countryMenu").hidden = !on; }
@@ -1360,7 +1388,7 @@ document.getElementById('lightboxCounter').textContent = counter;
 const single = lightboxList.length < 2;
 document.getElementById('lightboxPrev').hidden = single;
 document.getElementById('lightboxNext').hidden = single;
-document.getElementById('lightboxPlay').hidden = single && photos.length < 2;
+document.getElementById('lightboxControls').hidden = single && photos.length < 2;
 
 /* Photo strip for this species */
 const strip = document.getElementById('lightboxStrip');
@@ -1385,11 +1413,13 @@ lightboxPreloader.src = photos[(lightboxPhoto + 1) % photos.length].url;
 }
 
 /* Slideshow in the full view: each photo of a bird in turn, then the next bird in the list */
+let lightboxFromGallery = false; /* opened from the gallery (not from the map list)? then closing syncs the gallery to the last bird viewed */
 const LB_SLIDE_MS = 4000;
 let lbPlaying = false, lbTimer = null;
 function setLbButton() {
 const b = document.getElementById('lightboxPlay');
 b.innerHTML = lbPlaying ? ICON_PAUSE : ICON_PLAY;
+b.classList.toggle('playing', lbPlaying);
 b.setAttribute('aria-label', lbPlaying ? 'Pause slideshow' : 'Start slideshow');
 }
 function lbSchedule() {
@@ -1442,6 +1472,7 @@ renderLightbox();
 
 /* Opens the photo; the arrows move through "list" (a country's species, or all species) */
 function showSpecies(name, list = birdKeys) {
+lightboxFromGallery = false;
 if (!birds[name]?.photo) {
 alert("No photo available for this species.");
 return;
@@ -1454,7 +1485,18 @@ renderLightbox();
 lightbox.style.display = 'flex';
 }
 
-function closeLightbox() { stopLbSlideshow(); lightbox.style.display = 'none'; }
+function closeLightbox() {
+stopLbSlideshow();
+lightbox.style.display = 'none';
+if (lightboxFromGallery) {
+lightboxFromGallery = false;
+const name = lightboxList[lightboxIndex];
+if (name && birds[name]?.photo && name !== birdKeys[currentBirdIndex]) {
+currentBirdIndex = birdKeys.indexOf(name);
+showBird(name, birds[name].photo);
+}
+}
+}
 
 document.getElementById('closeLightbox').onclick = closeLightbox;
 document.getElementById('lightboxPrev').onclick = () => stepLightbox(-1);
