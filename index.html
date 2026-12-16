@@ -244,28 +244,67 @@ footer p { margin: 0; }
 .left-dot.swipe-active, .right-dot.swipe-active { transform: scale(1.8); background: white; border-color: rgba(0,0,0,.55); }
 
 /* ================= Lightbox ================= */
-.lightbox { display: none; position: fixed; inset: 0; width: 100%; height: 100%; background: rgba(0,0,0,.88); justify-content: center; align-items: center; flex-direction: column; z-index: 9999; padding: 56px 24px 24px; }
-.lightbox-counter { position: absolute; top: 20px; left: 24px; color: #ffffff; font-family: var(--font-mono); font-size: 15px; }
-.lightbox-close { position: absolute; top: 8px; right: 18px; background: none; border: none; color: #ffffff; font-size: 40px; line-height: 1; padding: 4px 10px; cursor: pointer; }
+/* ===== Full-view popup: the photo gets the whole stage; the info bar is a fixed height so the photo never moves ===== */
+:root { --lb-top: 44px; --lb-info: 76px; --lb-gap: 8px; --lb-side: 16px; }
+.lightbox { display: none; position: fixed; inset: 0; width: 100%; height: 100%; background: rgba(0,0,0,.88); flex-direction: column; z-index: 9999; padding: var(--lb-top) 0 0; box-sizing: border-box; }
+.lightbox-counter { position: absolute; top: 14px; left: 24px; color: #ffffff; font-family: var(--font-mono); font-size: 14px; }
+.lightbox-close { position: absolute; top: 2px; right: 12px; background: none; border: none; color: #ffffff; font-size: 34px; line-height: 1; padding: 4px 10px; cursor: pointer; }
 .lightbox-close:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.lightbox-stage { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; padding: var(--lb-gap) var(--lb-side); }
 .lightbox-frame { position: relative; display: inline-flex; max-width: 100%; border-radius: 8px; overflow: hidden; touch-action: pan-y; }
 .lightbox-frame::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 35%; background: linear-gradient(to top, rgba(0,0,0,.55), transparent); pointer-events: none; z-index: 3; }
 .lightbox-frame [hidden] { display: none !important; }
 .lightbox-frame .nav-arrow, .lightbox-frame .swipe-indicator { z-index: 6; }
-.lightbox-image { max-width: 100%; max-height: 68vh; object-fit: contain; border-radius: 8px; }
-.lightbox-info { margin-top: 14px; text-align: center; color: #ffffff; max-width: 90%; }
-.lightbox-name { font-weight: 300; font-size: 24px; letter-spacing: .04em; }
-.lightbox-scientific { font-style: italic; font-weight: 400; font-size: 16px; color: #dcdcdc; margin-top: 2px; }
-.lightbox-countries { font-size: 14px; color: #bdbdbd; margin-top: 4px; }
-.lightbox-meta { font-size: 13px; color: #bdbdbd; margin-top: 4px; }
-.lightbox-meta:empty { display: none; }
-.lightbox-strip { display: flex; justify-content: center; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
-.lightbox-strip[hidden] { display: none; }
-.lightbox-strip button { padding: 0; border: 0; width: 56px; height: 40px; border-radius: 4px; overflow: hidden; cursor: pointer; background: #222; opacity: .55; outline: 2px solid transparent; outline-offset: 1px; transition: opacity .2s ease, outline-color .2s ease; }
+.lightbox-image { display: block; max-width: calc(100vw - 2 * var(--lb-side)); max-height: calc(100vh - var(--lb-top) - var(--lb-info) - 2 * var(--lb-gap)); max-height: calc(100dvh - var(--lb-top) - var(--lb-info) - 2 * var(--lb-gap)); object-fit: contain; }
+.lightbox-info { flex: 0 0 var(--lb-info); height: var(--lb-info); box-sizing: border-box; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 20px; text-align: left; color: #ffffff; }
+.lightbox-text { flex: 1 1 auto; min-width: 0; }
+.lightbox-title { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.lightbox-name { font-weight: 300; font-size: 22px; line-height: 1.3; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.lightbox-scientific { font-style: italic; font-weight: 400; font-size: 15px; line-height: 1.3; color: #dcdcdc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.lightbox-sub { margin-top: 3px; font-size: 14px; line-height: 1.35; color: #bdbdbd; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.lightbox-meta:not(:empty)::before { content: " \00b7  "; }
+.lightbox-strip { display: flex; flex: 0 0 auto; align-items: center; justify-content: flex-end; gap: 6px; }
+.lightbox-strip button { padding: 0; border: 0; width: 48px; height: 32px; border-radius: 4px; overflow: hidden; cursor: pointer; background: #222; opacity: .55; outline: 2px solid transparent; outline-offset: 1px; transition: opacity .2s ease, outline-color .2s ease; }
 .lightbox-strip button:hover { opacity: .85; }
 .lightbox-strip button.active { opacity: 1; outline-color: #ffffff; }
 .lightbox-strip button:focus-visible { outline-color: #ffffff; }
 .lightbox-strip img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* More than 4 photos: small dots instead of thumbnails, so the bar never gets crowded */
+.lightbox-strip.dots { gap: 0; }
+.lightbox-strip.dots button { width: 22px; height: 22px; border-radius: 50%; background: none; opacity: 1; display: flex; align-items: center; justify-content: center; outline-offset: 0; }
+.lightbox-strip.dots button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #ffffff; opacity: .45; transition: opacity .2s ease, transform .2s ease; }
+.lightbox-strip.dots button:hover::before { opacity: .8; }
+.lightbox-strip.dots button.active { outline-color: transparent; }
+.lightbox-strip.dots button.active::before { opacity: 1; transform: scale(1.3); }
+/* Phone held upright: photo edge to edge; thumbnails get their own row above the text, always reserved */
+@media (max-width: 700px) {
+:root { --lb-info: 148px; --lb-side: 0px; }
+.lightbox-counter { left: 14px; }
+.lightbox-frame { border-radius: 0; }
+.lightbox-info { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 6px; padding: 6px 14px 8px; }
+.lightbox-strip { order: -1; min-height: 40px; justify-content: flex-start; }
+.lightbox-strip button { width: 44px; height: 30px; }
+.lightbox-strip.dots button { width: 22px; height: 22px; }
+.lightbox-title { flex-direction: column; align-items: flex-start; gap: 0; }
+.lightbox-name { font-size: 20px; max-width: 100%; }
+.lightbox-sub { margin-top: 2px; }
+}
+/* Short screens (phone on its side, small windows): one compact info line; the photo takes the rest */
+@media (max-height: 500px) {
+:root { --lb-top: 30px; --lb-info: 40px; --lb-gap: 4px; --lb-side: 12px; }
+.lightbox-counter { top: 7px; left: 16px; font-size: 12px; }
+.lightbox-close { top: 0; right: 8px; font-size: 28px; padding: 0 10px; }
+.lightbox-frame { border-radius: 6px; }
+.lightbox-info { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; }
+.lightbox-text { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
+.lightbox-title { flex-direction: row; align-items: baseline; gap: 8px; flex: 0 1 auto; }
+.lightbox-name { font-size: 17px; max-width: none; }
+.lightbox-scientific { font-size: 13px; }
+.lightbox-sub { flex: 1 1 0; min-width: 0; margin: 0; display: block; font-size: 13px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.lightbox-strip { order: 0; min-height: 0; justify-content: flex-end; }
+.lightbox-strip button { width: 34px; height: 24px; }
+.lightbox-strip.dots button { width: 22px; height: 22px; }
+}
 .photo-badge { position: absolute; top: 5px; right: 5px; padding: 1px 6px; border-radius: 10px; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; line-height: 16px; pointer-events: none; }
 
 /* ================= Dark mode ================= */
@@ -316,7 +355,6 @@ header .site-title img { height: 30px; }
 .left-arrow { left: 8px; }
 .right-arrow { right: 8px; }
 
-.lightbox { padding: 56px 12px 20px; }
 }
 @media (max-width: 480px) {
 #thumbnailGallery { gap: 4px; padding: 4px; }
@@ -787,6 +825,7 @@ html .nav-arrow { font-size: 24px; padding: 5px 7px; } /* arrows scaled to sit w
 <div id="lightboxCounter" class="lightbox-counter"></div>
 <button id="closeLightbox" class="lightbox-close" aria-label="Close">&times;</button>
 
+<div class="lightbox-stage">
 <div class="lightbox-frame">
 <img id="lightboxImage" class="lightbox-image" src="" alt="">
 
@@ -801,13 +840,17 @@ html .nav-arrow { font-size: 24px; padding: 5px 7px; } /* arrows scaled to sit w
 
 <div class="lightbox-like"><button type="button" id="lightboxLikeBtn" class="like-btn" aria-pressed="false" aria-label="Like this bird" title="Like this bird" disabled><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 2.7 5 6.1 5c2 0 3.4 1.1 4.2 2.4h3.4C14.5 6.1 15.9 5 17.9 5c3.4 0 5.1 3.4 3.7 6.7C19.5 16.4 12 21 12 21z"/></svg><span id="lightboxLikeCount" class="like-count"></span></button></div>
 </div>
+</div>
 
 <div class="lightbox-info">
-<div id="lightboxCaption" class="lightbox-name"></div>
-<div id="lightboxScientific" class="lightbox-scientific"></div>
-<div id="lightboxCountries" class="lightbox-countries"></div>
-<div id="lightboxMeta" class="lightbox-meta"></div>
-<div id="lightboxStrip" class="lightbox-strip" hidden></div>
+<div class="lightbox-text">
+<div class="lightbox-title">
+<span id="lightboxCaption" class="lightbox-name"></span>
+<span id="lightboxScientific" class="lightbox-scientific"></span>
+</div>
+<div id="lightboxSub" class="lightbox-sub"><span id="lightboxCountries" class="lightbox-countries"></span><span id="lightboxMeta" class="lightbox-meta"></span></div>
+</div>
+<div id="lightboxStrip" class="lightbox-strip"></div>
 </div>
 </div>
 
@@ -1369,6 +1412,7 @@ document.getElementById('lightboxCaption').textContent = name;
 if (typeof window.updateLightboxLike === 'function') window.updateLightboxLike(name);
 document.getElementById('lightboxScientific').textContent = scientificNames[name] || '';
 document.getElementById('lightboxCountries').textContent = (bird.countries || []).join(', ');
+document.getElementById('lightboxSub').title = (bird.countries || []).join(', ');
 document.getElementById('lightboxMeta').textContent = [current.place, current.date].filter(Boolean).join(' · ');
 let counter = `${lightboxIndex + 1} / ${lightboxList.length}`;
 if (photos.length > 1) counter += `  ·  photo ${lightboxPhoto + 1}/${photos.length}`;
@@ -1381,7 +1425,8 @@ document.getElementById('lightboxControls').hidden = single && photos.length < 2
 /* Photo strip for this species */
 const strip = document.getElementById('lightboxStrip');
 strip.innerHTML = '';
-strip.hidden = photos.length < 2;
+const dots = photos.length > 4; /* more than 4 photos: compact dots instead of thumbnails */
+strip.classList.toggle('dots', dots);
 if (photos.length > 1) {
 photos.forEach((p, i) => {
 const b = document.createElement('button');
@@ -1389,10 +1434,12 @@ b.type = 'button';
 b.className = i === lightboxPhoto ? 'active' : '';
 b.setAttribute('aria-label', `Photo ${i + 1} of ${photos.length}`);
 b.setAttribute('aria-current', i === lightboxPhoto ? 'true' : 'false');
+if (!dots) {
 const t = document.createElement('img');
 t.src = smallUrl(p.url);
 t.alt = '';
 b.appendChild(t);
+}
 b.onclick = () => { stopLbSlideshow(); lightboxPhoto = i; renderLightbox(); };
 strip.appendChild(b);
 });
@@ -1489,7 +1536,7 @@ showBird(name, birds[name].photo);
 document.getElementById('closeLightbox').onclick = closeLightbox;
 document.getElementById('lightboxPrev').onclick = () => stepLightbox(-1);
 document.getElementById('lightboxNext').onclick = () => stepLightbox(1);
-lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+lightbox.addEventListener('click', e => { if (e.target === lightbox || e.target.classList.contains('lightbox-stage')) closeLightbox(); });
 
 document.addEventListener('keydown', e => {
 if (lightbox.style.display !== 'flex') return;
