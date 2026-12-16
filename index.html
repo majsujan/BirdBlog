@@ -2090,6 +2090,13 @@ const current = document.getElementById('dailyBirdCaption')?.textContent;
 if (current && typeof birds !== 'undefined' && birds[current]) window.updateLikeButton(current);
 })();
 
+/* After a mouse or touch click on the round overlay buttons, let go of focus so the keyboard-focus ring doesn't stay around them
+   (clicks made with Enter/Space have detail 0 and keep focus, so keyboard users still get the ring) */
+document.addEventListener('click', e => {
+const b = e.target.closest && e.target.closest('.surprise-btn, .center-dot, .nav-arrow');
+if (b && e.detail > 0) b.blur();
+}, true); /* capture phase: buttons that stop the click from bubbling are covered too */
+
 /* ================= RSS BUTTON =================
    A browser only shows the raw feed text, so the button copies the feed address for an RSS reader instead.
    Without clipboard access it simply opens the feed. */
