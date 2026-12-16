@@ -250,17 +250,19 @@ footer p { margin: 0; }
 .lightbox-counter { position: absolute; top: 14px; left: 24px; color: #ffffff; font-family: var(--font-mono); font-size: 14px; }
 .lightbox-close { position: absolute; top: 2px; right: 12px; background: none; border: none; color: #ffffff; font-size: 34px; line-height: 1; padding: 4px 10px; cursor: pointer; }
 .lightbox-close:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
-.lightbox-stage { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; padding: var(--lb-gap) var(--lb-side); }
+.lightbox-col { flex: 1 1 auto; min-height: 0; align-self: center; width: fit-content; max-width: 100%; display: grid; grid-template-rows: minmax(0, 1fr) var(--lb-info); }
+.lightbox-stage { min-height: 0; display: flex; align-items: center; justify-content: center; padding: var(--lb-gap) 0; }
 .lightbox-frame { position: relative; display: inline-flex; max-width: 100%; border-radius: 8px; overflow: hidden; touch-action: pan-y; }
 .lightbox-frame::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 35%; background: linear-gradient(to top, rgba(0,0,0,.55), transparent); pointer-events: none; z-index: 3; }
 .lightbox-frame [hidden] { display: none !important; }
 .lightbox-frame .nav-arrow, .lightbox-frame .swipe-indicator { z-index: 6; }
 .lightbox-image { display: block; max-width: calc(100vw - 2 * var(--lb-side)); max-height: calc(100vh - var(--lb-top) - var(--lb-info) - 2 * var(--lb-gap)); max-height: calc(100dvh - var(--lb-top) - var(--lb-info) - 2 * var(--lb-gap)); object-fit: contain; }
-.lightbox-info { flex: 0 0 var(--lb-info); height: var(--lb-info); box-sizing: border-box; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 20px; text-align: left; color: #ffffff; }
+/* width 0 + min-width 100%: the info bar takes the photo's width without widening the column, so its text lines up with the photo's edges */
+.lightbox-info { width: 0; min-width: 100%; height: var(--lb-info); box-sizing: border-box; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0; text-align: left; color: #ffffff; }
 .lightbox-text { flex: 1 1 auto; min-width: 0; }
 .lightbox-title { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
-.lightbox-name { font-weight: 300; font-size: 22px; line-height: 1.3; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.lightbox-scientific { font-style: italic; font-weight: 400; font-size: 15px; line-height: 1.3; color: #dcdcdc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.lightbox-name { font-weight: 300; font-size: 22px; line-height: 1.3; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+.lightbox-scientific { font-style: italic; font-weight: 400; font-size: 15px; line-height: 1.3; color: #dcdcdc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 100 auto; }
 .lightbox-sub { margin-top: 3px; font-size: 14px; line-height: 1.35; color: #bdbdbd; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .lightbox-meta:not(:empty)::before { content: " \00b7  "; }
 .lightbox-strip { display: flex; flex: 0 0 auto; align-items: center; justify-content: flex-end; gap: 6px; }
@@ -295,7 +297,7 @@ footer p { margin: 0; }
 .lightbox-counter { top: 7px; left: 16px; font-size: 12px; }
 .lightbox-close { top: 0; right: 8px; font-size: 28px; padding: 0 10px; }
 .lightbox-frame { border-radius: 6px; }
-.lightbox-info { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; }
+.lightbox-info { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding: 0; }
 .lightbox-text { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
 .lightbox-title { flex-direction: row; align-items: baseline; gap: 8px; flex: 0 1 auto; }
 .lightbox-name { font-size: 17px; max-width: none; }
@@ -825,6 +827,7 @@ html .nav-arrow { font-size: 24px; padding: 5px 7px; } /* arrows scaled to sit w
 <div id="lightboxCounter" class="lightbox-counter"></div>
 <button id="closeLightbox" class="lightbox-close" aria-label="Close">&times;</button>
 
+<div class="lightbox-col">
 <div class="lightbox-stage">
 <div class="lightbox-frame">
 <img id="lightboxImage" class="lightbox-image" src="" alt="">
@@ -851,6 +854,7 @@ html .nav-arrow { font-size: 24px; padding: 5px 7px; } /* arrows scaled to sit w
 <div id="lightboxSub" class="lightbox-sub"><span id="lightboxCountries" class="lightbox-countries"></span><span id="lightboxMeta" class="lightbox-meta"></span></div>
 </div>
 <div id="lightboxStrip" class="lightbox-strip"></div>
+</div>
 </div>
 </div>
 
@@ -1536,7 +1540,7 @@ showBird(name, birds[name].photo);
 document.getElementById('closeLightbox').onclick = closeLightbox;
 document.getElementById('lightboxPrev').onclick = () => stepLightbox(-1);
 document.getElementById('lightboxNext').onclick = () => stepLightbox(1);
-lightbox.addEventListener('click', e => { if (e.target === lightbox || e.target.classList.contains('lightbox-stage')) closeLightbox(); });
+lightbox.addEventListener('click', e => { if (e.target === lightbox || e.target.classList.contains('lightbox-stage') || e.target.classList.contains('lightbox-col')) closeLightbox(); });
 
 document.addEventListener('keydown', e => {
 if (lightbox.style.display !== 'flex') return;
