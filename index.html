@@ -267,8 +267,6 @@ footer p { margin: 0; }
 .lightbox-meta:not(:empty)::before { content: " · "; }
 .lightbox-more-countries { flex: 0 0 auto; border: 0; padding: 0; background: none; color: #fff; text-decoration: underline; text-underline-offset: 2px; font: inherit; cursor: pointer; }
 .lightbox-pager { flex: 0 0 auto; align-self: center; border: 1px solid rgba(255,255,255,.42); border-radius: 16px; padding: 6px 11px; color: #fff; background: rgba(255,255,255,.10); font: 12px/1.2 var(--font-mono); cursor: pointer; white-space: nowrap; }
-.lightbox-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
-.lightbox-countries-btn { display: none; }
 .lightbox-pager:hover, .lightbox-pager:focus-visible { background: rgba(255,255,255,.22); }
 /* Photo and country popups live inside the photo frame and share one anchor: centred on the photo, just above its control row. */
 .lightbox-photo-grid, .lightbox-country-overlay { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--fab) + var(--fab-bottom) + 12px); z-index: 8; width: max-content; max-width: calc(100% - 24px); max-height: calc(100% - var(--fab) - var(--fab-bottom) - 24px); box-sizing: border-box; padding: 10px 12px; overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; color: #fff; background: rgba(8,10,12,.78); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.35); }
@@ -298,7 +296,7 @@ footer p { margin: 0; }
 .lightbox-photo-grid button { flex-basis: 52px; width: 52px; }
 .lightbox-country-overlay { gap: 2px 16px; }
 }
-/* Landscape / short viewport: one compact line; countries disappear first, then scientific name. */
+/* Landscape / short viewport: a compact two-line bar (name, then countries and place). */
 @media (max-height: 500px) {
 :root { --lb-top: 4px; --lb-info: 42px; --lb-gap: 2px; --lb-side: 12px; }
 .lightbox-close { top: 2px; right: 5px; font-size: 28px; padding: 0 10px; }
@@ -307,8 +305,7 @@ footer p { margin: 0; }
 .lightbox-title { flex-wrap: nowrap; gap: 8px; }
 .lightbox-name { font-size: 16px; white-space: nowrap; -webkit-line-clamp: 1; }
 .lightbox-scientific { font-size: 12px; }
-.lightbox-sub { display: none; } /* the line is hidden here, so countries move to a button beside the photo counter */
-.lightbox-countries-btn:not([hidden]) { display: block; }
+.lightbox-sub { margin-top: 1px; font-size: 11px; } /* stays visible: countries shrink to what fits, the rest go behind "+N more" */
 .lightbox-pager { padding: 5px 9px; }
 }
 @media (max-width: 700px) and (max-height: 500px) {
@@ -863,7 +860,7 @@ html .nav-arrow { font-size: 24px; padding: 5px 7px; } /* arrows scaled to sit w
 </div>
 <div id="lightboxSub" class="lightbox-sub"><span id="lightboxCountries" class="lightbox-countries"></span><button type="button" id="lightboxMoreCountries" class="lightbox-more-countries" hidden></button><span id="lightboxMeta" class="lightbox-meta"></span></div>
 </div>
-<div class="lightbox-actions"><button type="button" id="lightboxCountriesBtn" class="lightbox-pager lightbox-countries-btn" hidden aria-label="Show all countries">Countries</button><button type="button" id="lightboxPager" class="lightbox-pager" hidden aria-label="Choose photo">Photo 1/2 ▦</button></div>
+<button type="button" id="lightboxPager" class="lightbox-pager" hidden aria-label="Choose photo">Photo 1/2 ▦</button>
 </div>
 </div>
 </div>
@@ -1425,6 +1422,23 @@ lbImg.style.height = Math.floor(lbImg.naturalHeight * scale) + 'px';
 lbImg.addEventListener('load', fitLightboxImage);
 window.addEventListener('resize', fitLightboxImage);
 
+/* Countries line in the info bar: list up to 3 countries, fewer if they don't fit the width; whatever is left out goes behind "+N more".
+   When everything fits, no button is shown. */
+function layoutLbCountries() {
+const countries = birds[lightboxList[lightboxIndex]]?.countries || [];
+const el = document.getElementById('lightboxCountries'), more = document.getElementById('lightboxMoreCountries');
+const apply = n => {
+  el.textContent = countries.slice(0, n).join(', ');
+  const rest = countries.length - n;
+  more.hidden = rest <= 0;
+  more.textContent = rest > 0 ? `+${rest} more` : '';
+};
+let n = Math.min(3, countries.length);
+apply(n);
+while (n > 1 && el.scrollWidth > el.clientWidth + 1) apply(--n);
+}
+window.addEventListener('resize', () => { if (lightbox.style.display === 'flex') layoutLbCountries(); });
+
 function renderLightbox() {
 const name = lightboxList[lightboxIndex];
 const bird = birds[name] || {};
@@ -1441,10 +1455,7 @@ document.getElementById('lightboxScientific').textContent = scientificNames[name
 const countries = bird.countries || [];
 const countriesEl = document.getElementById('lightboxCountries');
 const moreCountries = document.getElementById('lightboxMoreCountries');
-const shownCountries = countries.slice(0, 3);
-countriesEl.textContent = shownCountries.join(', ');
-moreCountries.hidden = countries.length <= shownCountries.length;
-moreCountries.textContent = countries.length > shownCountries.length ? `+${countries.length - shownCountries.length} more` : '';
+layoutLbCountries();
 document.getElementById('lightboxSub').title = countries.join(', ');
 document.getElementById('lightboxMeta').textContent = [current.place, current.date].filter(Boolean).join(' · ');
 const single = lightboxList.length < 2;
@@ -1453,9 +1464,6 @@ document.getElementById('lightboxNext').hidden = single;
 document.getElementById('lightboxControls').hidden = single && photos.length < 2;
 
 /* A single compact pager lives in the info bar; the photo grid is opened on demand. */
-const countriesBtn = document.getElementById('lightboxCountriesBtn');
-countriesBtn.hidden = countries.length < 1;
-countriesBtn.textContent = `Countries · ${countries.length}`;
 const pager = document.getElementById('lightboxPager');
 pager.hidden = photos.length < 2;
 pager.textContent = `Photo ${lightboxPhoto + 1}/${photos.length} ▦`;
@@ -1529,7 +1537,6 @@ photoPager.addEventListener('click', () => {
   countryOverlay.hidden = true;
   photoGrid.hidden = !photoGrid.hidden;
 });
-const countriesBtn2 = document.getElementById('lightboxCountriesBtn');
 function toggleCountryOverlay() {
   photoGrid.hidden = true;
   if (!countryOverlay.hidden) { countryOverlay.hidden = true; return; }
@@ -1544,14 +1551,13 @@ function toggleCountryOverlay() {
   countryOverlay.hidden = false;
 }
 countriesTrigger.addEventListener('click', toggleCountryOverlay);
-countriesBtn2.addEventListener('click', toggleCountryOverlay);
 
 // Dismiss either floating panel when the user taps/clicks anywhere outside it.
 // The corresponding trigger is excluded here because its own handler toggles it.
 document.addEventListener('click', e => {
   const target = e.target;
   if (!photoGrid.hidden && !photoGrid.contains(target) && !photoPager.contains(target)) photoGrid.hidden = true;
-  if (!countryOverlay.hidden && !countryOverlay.contains(target) && !countriesTrigger.contains(target) && !countriesBtn2.contains(target)) countryOverlay.hidden = true;
+  if (!countryOverlay.hidden && !countryOverlay.contains(target) && !countriesTrigger.contains(target)) countryOverlay.hidden = true;
 });
 
 /* Left/right: previous/next species */
@@ -1590,6 +1596,7 @@ renderLightbox();
 lbOpener = document.activeElement;
 lightbox.style.display = 'flex';
 fitLightboxImage();
+layoutLbCountries();
 document.getElementById('closeLightbox').focus({ preventScroll: true });
 }
 
@@ -2107,6 +2114,33 @@ sync();
 </script>
 
 <script>
+/* Email buttons (About and Feedback). The address is assembled here so it is not sitting in the page source.
+   Computers: copy the address (a mailto link silently does nothing when no mail app is set up).
+   Phones and tablets: open the mail app. */
+(function () {
+const address = ['mdajs4991', 'gmail.com'].join('@');
+const mailto = 'mailto:' + address;
+const links = document.querySelectorAll('.js-email');
+const touch = window.matchMedia('(hover: none)').matches;
+links.forEach(a => {
+  a.href = mailto;
+  a.dataset.label = a.textContent;
+  if (!touch) a.title = 'Copy my email address';
+});
+document.addEventListener('click', async e => {
+  const a = e.target.closest && e.target.closest('.js-email');
+  if (!a || touch || !navigator.clipboard || !navigator.clipboard.writeText) return; /* otherwise let the link open the mail app */
+  e.preventDefault();
+  try { await navigator.clipboard.writeText(address); }
+  catch (err) { window.location.href = mailto; return; }
+  a.textContent = 'Address copied';
+  clearTimeout(a._t);
+  a._t = setTimeout(() => { a.textContent = a.dataset.label; }, 2500);
+});
+})();
+</script>
+
+<script>
 /* Public aggregate only: no API token, browser storage, or extra tracking event. */
 (async function loadFooterVisits(){
   const counter=document.getElementById('footerVisits');
@@ -2251,7 +2285,7 @@ link.addEventListener('click', async e => {
    falls back to opening the visitor's mail app. */
 (function () {
 const ENDPOINT = 'https://api.web3forms.com/submit';
-const ACCESS_KEY = '54ed86e3-53ac-468b-a583-70457a39b4d0';
+const ACCESS_KEY = 'PASTE-YOUR-WEB3FORMS-ACCESS-KEY-HERE';
 const MIN_GAP_MS = 20000;
 
 const panel = document.getElementById('feedbackPanel');
