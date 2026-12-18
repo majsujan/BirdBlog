@@ -267,6 +267,8 @@ footer p { margin: 0; }
 .lightbox-meta:not(:empty)::before { content: " · "; }
 .lightbox-more-countries { flex: 0 0 auto; border: 0; padding: 0; background: none; color: #fff; text-decoration: underline; text-underline-offset: 2px; font: inherit; cursor: pointer; }
 .lightbox-pager { flex: 0 0 auto; align-self: center; border: 1px solid rgba(255,255,255,.42); border-radius: 16px; padding: 6px 11px; color: #fff; background: rgba(255,255,255,.10); font: 12px/1.2 var(--font-mono); cursor: pointer; white-space: nowrap; }
+.lightbox-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.lightbox-countries-btn { display: none; }
 .lightbox-pager:hover, .lightbox-pager:focus-visible { background: rgba(255,255,255,.22); }
 /* Photo and country popups live inside the photo frame and share one anchor: centred on the photo, just above its control row. */
 .lightbox-photo-grid, .lightbox-country-overlay { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--fab) + var(--fab-bottom) + 12px); z-index: 8; width: max-content; max-width: calc(100% - 24px); max-height: calc(100% - var(--fab) - var(--fab-bottom) - 24px); box-sizing: border-box; padding: 10px 12px; overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; color: #fff; background: rgba(8,10,12,.78); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.35); }
@@ -305,7 +307,8 @@ footer p { margin: 0; }
 .lightbox-title { flex-wrap: nowrap; gap: 8px; }
 .lightbox-name { font-size: 16px; white-space: nowrap; -webkit-line-clamp: 1; }
 .lightbox-scientific { font-size: 12px; }
-.lightbox-sub { display: none; }
+.lightbox-sub { display: none; } /* the line is hidden here, so countries move to a button beside the photo counter */
+.lightbox-countries-btn:not([hidden]) { display: block; }
 .lightbox-pager { padding: 5px 9px; }
 }
 @media (max-width: 700px) and (max-height: 500px) {
@@ -860,7 +863,7 @@ html .nav-arrow { font-size: 24px; padding: 5px 7px; } /* arrows scaled to sit w
 </div>
 <div id="lightboxSub" class="lightbox-sub"><span id="lightboxCountries" class="lightbox-countries"></span><button type="button" id="lightboxMoreCountries" class="lightbox-more-countries" hidden></button><span id="lightboxMeta" class="lightbox-meta"></span></div>
 </div>
-<button type="button" id="lightboxPager" class="lightbox-pager" hidden aria-label="Choose photo">Photo 1/2 ▦</button>
+<div class="lightbox-actions"><button type="button" id="lightboxCountriesBtn" class="lightbox-pager lightbox-countries-btn" hidden aria-label="Show all countries">Countries</button><button type="button" id="lightboxPager" class="lightbox-pager" hidden aria-label="Choose photo">Photo 1/2 ▦</button></div>
 </div>
 </div>
 </div>
@@ -987,7 +990,7 @@ Promise.all([
  if(coverage&&coverage.regions&&coverage.boundaries)regionalCoverage=coverage;
  regionsData=withRegionalCoverage(data);data=regionsData;regionByCode=Object.fromEntries(data.regions.map(r=>[r.id,r]));globeRegions=null;
  scientificNames=data.scientificNames||{};birds=normalizeBirds(gallery);birdKeys=Object.keys(birds);
- Object.keys(birdData).forEach(k=>delete birdData[k]);Object.entries(data.countries).forEach(([c,ids])=>birdData[c]=ids.length);
+ Object.keys(birdData).forEach(k=>delete birdData[k]);Object.entries(data.countries).forEach(([c,ids])=>birdData[c]=ids.length);nameCache.clear();
  initApp();openBirdFromHash();renderBirdList();if(globeProjection)drawCountryGlobe();
 }).catch(error=>{document.getElementById('info').textContent='Bird data could not load. Please refresh the page.';console.error(error);});
 
@@ -1403,11 +1406,11 @@ let lightboxIndex = 0;
 let lightboxPhoto = 0;
 const lightboxPreloader = new Image();
 const LB_IMG_W = 2400;       /* largest rendition requested for the full view */
-const LB_MAX_UPSCALE = 3;    /* small originals are enlarged up to this factor so every photo fills the stage */
+const LB_MAX_UPSCALE = 1;    /* 1 = never enlarge: low-resolution originals stay smaller on big screens so they don't look soft. Raise it (e.g. 1.5) to let them grow a little. */
 const lbImg = document.getElementById('lightboxImage');
 let lbOpener = null;
 
-/* Size the photo to fill the stage (never cropped), whatever its pixel size, so small originals are not shown as thumbnails */
+/* Fit the photo inside the stage (never cropped). Large photos are scaled down to fit; small ones keep their natural size (see LB_MAX_UPSCALE). */
 function fitLightboxImage() {
 if (lightbox.style.display !== 'flex' || !lbImg.naturalWidth) return;
 const root = getComputedStyle(document.documentElement), box = getComputedStyle(lightbox);
@@ -1450,6 +1453,9 @@ document.getElementById('lightboxNext').hidden = single;
 document.getElementById('lightboxControls').hidden = single && photos.length < 2;
 
 /* A single compact pager lives in the info bar; the photo grid is opened on demand. */
+const countriesBtn = document.getElementById('lightboxCountriesBtn');
+countriesBtn.hidden = countries.length < 1;
+countriesBtn.textContent = `Countries · ${countries.length}`;
 const pager = document.getElementById('lightboxPager');
 pager.hidden = photos.length < 2;
 pager.textContent = `Photo ${lightboxPhoto + 1}/${photos.length} ▦`;
@@ -1523,29 +1529,29 @@ photoPager.addEventListener('click', () => {
   countryOverlay.hidden = true;
   photoGrid.hidden = !photoGrid.hidden;
 });
-countriesTrigger.addEventListener('click', () => {
+const countriesBtn2 = document.getElementById('lightboxCountriesBtn');
+function toggleCountryOverlay() {
   photoGrid.hidden = true;
-  if (!countryOverlay.hidden) {
-    countryOverlay.hidden = true;
-    return;
-  }
+  if (!countryOverlay.hidden) { countryOverlay.hidden = true; return; }
   const countries = birds[lightboxList[lightboxIndex]]?.countries || [];
   countryOverlay.replaceChildren();
   countries.forEach(country => {
-  const item = document.createElement('button');
-  item.type = 'button'; item.textContent = country; item.title = 'Show ' + country + ' on the map';
-  item.onclick = () => { closeLightbox(); goToCountryOnMap(country); };
-  countryOverlay.appendChild(item);
-});
+    const item = document.createElement('button');
+    item.type = 'button'; item.textContent = country; item.title = 'Show ' + country + ' on the map';
+    item.onclick = () => { closeLightbox(); goToCountryOnMap(country); };
+    countryOverlay.appendChild(item);
+  });
   countryOverlay.hidden = false;
-});
+}
+countriesTrigger.addEventListener('click', toggleCountryOverlay);
+countriesBtn2.addEventListener('click', toggleCountryOverlay);
 
 // Dismiss either floating panel when the user taps/clicks anywhere outside it.
 // The corresponding trigger is excluded here because its own handler toggles it.
 document.addEventListener('click', e => {
   const target = e.target;
   if (!photoGrid.hidden && !photoGrid.contains(target) && !photoPager.contains(target)) photoGrid.hidden = true;
-  if (!countryOverlay.hidden && !countryOverlay.contains(target) && !countriesTrigger.contains(target)) countryOverlay.hidden = true;
+  if (!countryOverlay.hidden && !countryOverlay.contains(target) && !countriesTrigger.contains(target) && !countriesBtn2.contains(target)) countryOverlay.hidden = true;
 });
 
 /* Left/right: previous/next species */
@@ -1668,7 +1674,20 @@ function withRegionalCoverage(data){
  return {...data,regions:[...records.values()],boundaries:{type:'FeatureCollection',features:[...features.values()].map(f=>({...f,properties:{...f.properties,count:records.get(f.properties.id)?.s.length||0}}))}};
 }
 const aliasMap={'United States of America':'United States','Russian Federation':'Russia','Curacao':'Curaçao','Czechia':'Czech Republic'};
-const normalizeName=n=>aliasMap[n]||n;
+/* Outline names and your data's country names can differ ("Ivory Coast" / "Côte d'Ivoire"): match them by known synonyms and ignoring accents and case */
+const NAME_GROUPS=[['United States','United States of America','USA'],['United Kingdom','UK','Great Britain'],['Russia','Russian Federation'],['Czech Republic','Czechia'],['Curaçao','Curacao'],['Türkiye','Turkey','Turkiye'],['North Macedonia','Macedonia'],['Eswatini','Swaziland'],["Côte d'Ivoire",'Ivory Coast'],['Tanzania','United Republic of Tanzania'],['Bahamas','The Bahamas'],['Serbia','Republic of Serbia'],['Guinea-Bissau','Guinea Bissau'],['Timor-Leste','East Timor'],['Myanmar','Burma','Myanmar (Burma)'],['Congo','Republic of the Congo','Congo (Republic of the)'],['Democratic Republic of the Congo','Congo (Democratic Republic of the)','DR Congo'],['Cabo Verde','Cape Verde'],['South Korea','Republic of Korea'],['North Korea'],['Vietnam','Viet Nam'],['Laos','Lao PDR'],['Falkland Islands','Falkland Islands (Malvinas)'],['Brunei','Brunei Darussalam'],['Syria','Syrian Arab Republic'],['Moldova','Republic of Moldova'],['Gambia','The Gambia'],['Bosnia and Herzegovina','Bosnia & Herzegovina']];
+const nameKey=n=>String(n).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,'and').replace(/^the /,'').replace(/[^a-z0-9]+/g,' ').trim();
+const nameGroups=new Map();NAME_GROUPS.forEach(g=>g.forEach(n=>nameGroups.set(nameKey(n),g)));
+const nameCache=new Map();
+function normalizeName(n){
+ if(nameCache.has(n))return nameCache.get(n);
+ let out=aliasMap[n]||n;
+ if(!Object.hasOwn(birdData,out)){
+  const key=nameKey(n),hit=(nameGroups.get(key)||[]).find(g=>Object.hasOwn(birdData,g))||Object.keys(birdData).find(k=>nameKey(k)===key);
+  if(hit)out=hit;
+ }
+ nameCache.set(n,out);return out;
+}
 let selectedRegion=null;
 let regionByCode=Object.fromEntries(regionsData.regions.map(r=>[r.id,r]));
 let highlightSet=null, selectedCountry=null, globeActive=true, worldGeometry=null;
@@ -1712,10 +1731,31 @@ $map('mapSearchClear').onclick=()=>{window.clearMapSearch();$map('mapSearch').fo
 
 
 
-fetch('https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json').then(r=>{if(!r.ok)throw Error('Country data unavailable');return r.json();}).then(data=>{worldGeometry=data;if(globeProjection){drawCountryGlobe();fitGlobeSelection(!selectedCountry);}}).catch(()=>{$map('mapMessage').textContent='Country outlines could not load. You can still search countries and browse your species.';});
+/* Country outlines: try several hosts in turn (a CDN, GitHub, then an optional copy next to this page named countries.geo.json) */
+const GEO_URLS=['https://cdn.jsdelivr.net/gh/johan/world.geo.json@master/countries.geo.json','https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json','countries.geo.json'];
+let geoLoading=null;
+function loadWorldGeometry(){
+ if(worldGeometry)return Promise.resolve();
+ if(!geoLoading)geoLoading=(async()=>{
+  let last;
+  for(const url of GEO_URLS){
+   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),10000);
+   try{const r=await fetch(url,{signal:ctl.signal});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(!d||!Array.isArray(d.features)||!d.features.length)throw Error('Unexpected data');worldGeometry=d;return;}
+   catch(e){last=e;}finally{clearTimeout(timer);}
+  }
+  throw last||Error('Country data unavailable');
+ })().finally(()=>{geoLoading=null;});
+ return geoLoading;
+}
+function applyWorldGeometry(){if(globeProjection){drawCountryGlobe();fitGlobeSelection(!selectedCountry);}}
+function showGeometryError(){$map('mapMessage').textContent='Country outlines could not load. You can still search countries and browse the species list.';$map('retryGlobe').hidden=false;}
+function loadWorldGeometryNow(){loadWorldGeometry().then(applyWorldGeometry).catch(showGeometryError);}
+loadWorldGeometryNow();
+function loadScript(src){return new Promise((resolve,reject)=>{const el=document.createElement('script');el.src=src;el.onload=resolve;el.onerror=()=>{el.remove();reject(Error('Script unavailable'));};document.head.append(el);});}
 function loadGlobe(){
  if(window.d3)return Promise.resolve();
- if(!globeLoading)globeLoading=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js';s.onload=resolve;s.onerror=()=>{globeLoading=null;s.remove();reject(Error('Globe unavailable'));};document.head.append(s);});return globeLoading;
+ if(!globeLoading)globeLoading=loadScript('https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js').catch(()=>loadScript('https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js')).catch(()=>{globeLoading=null;throw Error('Globe unavailable');});
+ return globeLoading;
 }
 function hasRegionalView(){return !!selectedCountry&&regionsData.regions.some(r=>r.c===selectedCountry);}
 function usesRegionalOutline(feature){const name=normalizeName(feature.properties.name);return selectedCountry===name&&regionsData.regions.some(r=>r.c===name);}
@@ -1759,13 +1799,17 @@ function coastGlobe(speed){
  }
  coastFrame=requestAnimationFrame(tick);
 }
+/* Plain mouse-wheel scrolling over the globe scrolls the page (otherwise the globe traps the page); Ctrl/⌘ + wheel, trackpad pinch, the + / − buttons and the keyboard zoom it. Set to false for wheel-zoom without a modifier. */
+const WHEEL_NEEDS_CTRL=true;
+let wheelHintTimer=null;
+const globeZoomFilter=e=>e.type==='wheel'?(!WHEEL_NEEDS_CTRL||e.ctrlKey||e.metaKey):(!e.ctrlKey&&!e.button);
 async function startGlobe(){
  $map('mapMessage').textContent='Loading globe…';
  try{await loadGlobe();
  if(!globeProjection){
   globeProjection=d3.geoOrthographic().clipAngle(90).rotate([-10,-25,0]);globePath=d3.geoPath(globeProjection);globeSVG=d3.select('#birdGlobe svg');
   let previous=null,lastMove=0,velocity=[0,0];
-  globeZoomBehavior=d3.zoom().scaleExtent([.85,80]).clickDistance(5).wheelDelta(e=>-e.deltaY*(e.deltaMode===1?.05:.0024)*(e.ctrlKey?4:1)).on('start',e=>{
+  globeZoomBehavior=d3.zoom().scaleExtent([.85,80]).clickDistance(5).filter(globeZoomFilter).wheelDelta(e=>-e.deltaY*(e.deltaMode===1?.05:.0024)*(e.ctrlKey?4:1)).on('start',e=>{
    stopGlobeCoast();if(e.sourceEvent){stopCameraAnimation();globeSVG.interrupt();}previous=e.transform;velocity=[0,0];lastMove=performance.now();
   }).on('zoom',e=>{
    const t=e.transform,source=e.sourceEvent,now=performance.now();
@@ -1779,13 +1823,19 @@ async function startGlobe(){
    if(e.sourceEvent&&performance.now()-lastMove<100&&!window.matchMedia('(prefers-reduced-motion:reduce)').matches)coastGlobe(velocity);
   });
   globeSVG.call(globeZoomBehavior).on('dblclick.zoom',null);
+  globeSVG.on('wheel.hint',e=>{
+   if(!WHEEL_NEEDS_CTRL||e.ctrlKey||e.metaKey)return;
+   const msg=$map('mapMessage');if(msg.textContent&&!wheelHintTimer)return;
+   msg.textContent='Hold '+(/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl')+' and scroll to zoom the globe';
+   clearTimeout(wheelHintTimer);wheelHintTimer=setTimeout(()=>{if(msg.textContent.startsWith('Hold '))msg.textContent='';wheelHintTimer=null;},1600);
+  },{passive:true});
 
   globeSVG.on('keydown',e=>{stopCameraAnimation();stopGlobeCoast();if(e.key==='+'||e.key==='='){e.preventDefault();stepGlobeZoom(1.6);}else if(e.key==='-'){e.preventDefault();stepGlobeZoom(1/1.6);}else{const delta={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,10],ArrowDown:[0,-10]}[e.key];if(!delta)return;e.preventDefault();globeSVG.interrupt();const r=globeProjection.rotate();globeProjection.rotate([r[0]+delta[0],Math.max(-89,Math.min(89,r[1]+delta[1])),0]);drawCountryGlobe();}});
  }
  drawCountryGlobe();fitGlobeSelection(true);$map('mapMessage').textContent='';$map('retryGlobe').hidden=true;
  }catch(e){$map('mapMessage').textContent='Globe could not load. Your species lists are available below.';$map('retryGlobe').hidden=false;}
 }
-$map('retryGlobe').onclick=startGlobe;
+$map('retryGlobe').onclick=()=>{$map('retryGlobe').hidden=true;if(!worldGeometry)loadWorldGeometryNow();startGlobe();};
 $map('globePlus').onclick=()=>stepGlobeZoom(1.6);
 $map('globeMinus').onclick=()=>stepGlobeZoom(1/1.6);
 
@@ -2238,7 +2288,7 @@ form.addEventListener('submit', async e => {
   if (Date.now() - lastSent < MIN_GAP_MS) { setStatus('Please wait a moment before sending another message.'); return; }
 
   const text = message;
-  if (!configured) { mailtoFallback(text, 'Direct sending is not set up yet.'); return; }
+  if (!configured) { console.warn('BirdBlog feedback: paste your Web3Forms access key into ACCESS_KEY to enable direct sending.'); mailtoFallback(text + (email ? '\n\nReply to: ' + email : ''), 'Sending from this page is not available right now.'); return; }
 
   sending = true; send.disabled = true; setStatus('Sending…');
   const controller = new AbortController();
@@ -2252,13 +2302,14 @@ form.addEventListener('submit', async e => {
       signal: controller.signal
     });
     const data = await r.json().catch(() => ({}));
-    if (!r.ok || !data.success) throw new Error('send failed');
+    if (r.status === 429) { setStatus('Too many messages just now. Please try again a little later.'); return; }
+    if (!r.ok || !data.success) { console.warn('Web3Forms:', r.status, data.message || ''); throw new Error('send failed'); }
     lastSent = Date.now();
     msg.value = ''; mail.value = '';
     setStatus('Thank you! Your message has been sent.');
     try { if (typeof track === 'function') track('feedback-sent'); } catch (err) {}
   } catch (err) {
-    mailtoFallback(text, 'Sorry, that did not go through.');
+    mailtoFallback(text + (email ? '\n\nReply to: ' + email : ''), 'Sorry, that did not go through.');
   } finally {
     clearTimeout(timeout); sending = false; send.disabled = false;
   }
