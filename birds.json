@@ -3017,8 +3017,11 @@
     "first": "2020-11-03"
   },
   "Mangrove Yellow Warbler": {
-    "photo": "https://ik.imagekit.io/majsujan/birdblog/mangrove-yellow-warbler.jpg",
-    "countries": [
+     "photos": [
+       "https://ik.imagekit.io/majsujan/birdblog/mangrove-yellow-warbler.jpg",
+       "https://ik.imagekit.io/majsujan/birdblog/mangrove-yellow-warbler-2.jpg"
+    ],
+       "countries": [
       "Aruba",
       "Curaçao"
     ],
@@ -3223,10 +3226,7 @@
     "first": "2021-05-16"
   },
   "Northern Yellow Warbler": {
-    "photos": [
-      "https://ik.imagekit.io/majsujan/birdblog/northern-yellow-warbler.jpg",
-      "https://ik.imagekit.io/majsujan/birdblog/northern-yellow-warbler-2.jpg"
-    ],
+    "photo": "https://ik.imagekit.io/majsujan/birdblog/northern-yellow-warbler.jpg",
     "countries": [
       "Aruba"
     ],
