@@ -3291,8 +3291,12 @@
     "first": "2025-04-05"
   },
   "Osprey": {
-    "photo": "https://ik.imagekit.io/majsujan/birdblog/osprey.jpg",
-    "countries": [
+    "photos": [
+      "https://ik.imagekit.io/majsujan/birdblog/osprey.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/osprey-3.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/osprey-3.jpg"
+    ],
+      "countries": [
       "Aruba",
       "Bangladesh",
       "Curaçao",
@@ -3424,8 +3428,11 @@
     "first": "2021-04-13"
   },
   "Pink-necked Green-Pigeon": {
-    "photo": "https://ik.imagekit.io/majsujan/birdblog/pink-necked-green-pigeon.jpg",
-    "countries": [
+    "photos": [
+      "https://ik.imagekit.io/majsujan/birdblog/pink-necked-green-pigeon.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/pink-necked-green-pigeon-2.jpg"
+    ],
+      "countries": [
       "Thailand"
     ],
     "first": "2025-04-09"
@@ -4680,7 +4687,10 @@
     "first": "2023-04-16"
   },
   "Yellow-vented Bulbul": {
-    "photo": "https://ik.imagekit.io/majsujan/birdblog/yellow-vented-bulbul.jpg",
+    "photos": [
+      "https://ik.imagekit.io/majsujan/birdblog/yellow-vented-bulbul.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/yellow-vented-bulbul-2.jpg"
+    ],
     "countries": [
       "Thailand"
     ],
