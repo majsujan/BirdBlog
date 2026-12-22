@@ -27,10 +27,20 @@ document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
 @font-face{font-family:'Jost';font-style:italic;font-weight:400;font-display:swap;src:url('fonts/jost-latin-400-italic.woff2') format('woff2')}
 @font-face{font-family:'Space Mono';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/space-mono-latin-400-normal.woff2') format('woff2')}
     
+/* Letters used in local bird names; each file loads only when such a letter is on the page */
+@font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/jost-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:'Jost';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/jost-latin-ext-500-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:'Noto Local';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/noto-sans-greek-400-normal.woff2') format('woff2');unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:'Noto Local';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/noto-sans-greek-500-normal.woff2') format('woff2');unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:'Noto Local';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/noto-sans-bengali-bengali-400-normal.woff2') format('woff2');unicode-range:U+0964-0965,U+0980-09FE,U+200C-200D}
+@font-face{font-family:'Noto Local';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/noto-sans-bengali-bengali-500-normal.woff2') format('woff2');unicode-range:U+0964-0965,U+0980-09FE,U+200C-200D}
+@font-face{font-family:'Noto Local';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/noto-sans-thai-thai-400-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B}
+@font-face{font-family:'Noto Local';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/noto-sans-thai-thai-500-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B}
+
 /* ================= Variables ================= */
 :root {
 --page-max-width: 1632px;
---font-main: 'Jost', 'Futura', 'Century Gothic', sans-serif;
+--font-main: 'Jost', 'Noto Local', 'Futura', 'Century Gothic', sans-serif;
 --font-mono: 'Space Mono', 'Courier New', monospace;
 --forest: #6a9f69;
 --cream: #faf8f3;
@@ -200,39 +210,34 @@ footer p { margin: 0; }
 
 /* Caption bar */
 .bird-caption-bar { position: relative; z-index: 10; display: flex; align-items: center; width: 100%; min-height: 36px; padding: 6px 20px; background: var(--paper-2) var(--grain); color: var(--ink); border-top: 1px solid var(--line); font-size: 18px; font-weight: 500; letter-spacing: .04em; }
-.bird-title-group { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 0 1 auto; }
+.bird-title-group { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 0 1 auto; }
+.bird-names { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
 #dailyBirdCaption { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 18px; line-height: 1.2; }
 .bird-copyright { flex-shrink: 0; margin-left: auto; font-size: 12px; letter-spacing: .04em; color: var(--ink-soft); }
 
-.bird-info-toggle { position: relative; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; padding: 0; background: none; border: none; font-size: 0; line-height: 1; color: var(--ink-soft); cursor: pointer; transition: transform .25s ease, opacity .25s ease, color .25s ease; }
-.bird-info-toggle::before { content: ""; width: 7px; height: 7px; border-left: 1.5px solid currentColor; border-top: 1.5px solid currentColor; transform: rotate(45deg) translate(1px, 1px); }
-.bird-info-toggle.open::before { transform: rotate(225deg) translate(1px, 1px); }
-.bird-info-toggle:hover { color: var(--ink); }
-.bird-info-toggle:hover:not(.open) { transform: translateY(-2px) scale(1.15); }
-.bird-info-toggle.open { transform: none; }
-.bird-info-toggle:active { transform: scale(.95); }
+.bird-info-toggle { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 36px; height: 36px; margin: -5px 0; padding: 0; background: none; border: 0; border-radius: 50%; color: var(--ink-soft); cursor: pointer; transition: color .2s ease, background .2s ease; }
+.bird-info-toggle svg, .name-pin svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.bird-info-toggle:hover, .bird-info-toggle.open { color: var(--ink); background: var(--line); }
+.bird-info-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
-.bird-info-drawer { position: absolute; left: 0; right: 0; bottom: 100%; min-height: 78px; background: rgba(45,45,45,.72); backdrop-filter: blur(4px); box-shadow: 0 -4px 16px rgba(0,0,0,.15); padding: 10px 20px; border-top: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; justify-content: center; opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .32s ease, transform .32s cubic-bezier(.22,.8,.28,1); z-index: 1; }
+.bird-info-drawer { position: absolute; left: 0; right: 0; bottom: 100%; background: rgba(45,45,45,.72); backdrop-filter: blur(4px); box-shadow: 0 -4px 16px rgba(0,0,0,.15); padding: 5px 12px; border-top: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; justify-content: center; opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .32s ease, transform .32s cubic-bezier(.22,.8,.28,1); z-index: 1; }
 .bird-info-drawer.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
-.drawer-scientific { font-style: italic; font-weight: 400; font-size: 18px; color: #ffffff; line-height: 1.5; margin-bottom: 6px; }
-.drawer-observed { font-size: 16px; color: #ececec; line-height: 1.5; }
-.drawer-map-btn {
-    padding: 0;
-    border: none;
-    background: none;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
-}
-
-.drawer-map-btn:hover {
-    color: var(--accent);
-}
-
-.drawer-map-btn:focus-visible {
-    outline: 1px solid currentColor;
-    outline-offset: 2px;
-}
+/* Scientific name (or pronunciation) beside the bird's name */
+.bird-sub { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 400; letter-spacing: .01em; line-height: 1.2; color: var(--ink-soft); }
+.is-sci { font-style: italic; }
+/* Countries strip on the photo (gallery and full view): map pin, then the countries. Quiet on purpose. */
+.name-panel { display: flex; align-items: flex-start; gap: 2px; color: #ececec; }
+.name-pin { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 32px; height: 30px; margin: 0; padding: 0; border: 0; border-radius: 15px; background: none; color: inherit; cursor: pointer; }
+.name-pin svg { width: 18px; height: 18px; }
+.name-chips { display: flex; flex-wrap: nowrap; flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.name-panel.open .name-chips { flex-wrap: wrap; max-height: 96px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.4) transparent; }
+.name-chips button { flex: 0 0 auto; min-height: 30px; padding: 0 9px; border: 0; border-radius: 15px; background: none; color: inherit; font: inherit; font-size: 14px; font-weight: 400; letter-spacing: .01em; line-height: 1.2; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.name-chips button:hover, .name-pin:hover { color: #fff; background: rgba(255,255,255,.12); }
+.name-chips button[aria-pressed="true"] { color: #fff; background: rgba(255,255,255,.24); }
+.name-chips .name-more { text-decoration: underline; text-underline-offset: 3px; }
+.name-pin:focus-visible, .name-chips button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+@media (hover: none) { .name-chips button, .name-pin { min-height: 35px; } .name-chips button:hover:not([aria-pressed="true"]), .name-pin:hover { background: none; } .name-panel.open .name-chips { max-height: 88px; } }
+.lightbox-sub.strip-open { visibility: hidden; } /* the strip already lists the countries */
 
 .swipe-indicator { position: absolute; left: 50%; bottom: calc(var(--fab-bottom) - 4px); transform: translateX(-50%); display: flex; align-items: center; gap: 6px; z-index: 6; padding: 4px 8px; border-radius: 20px; background: rgba(0,0,0,.20); backdrop-filter: blur(4px); }
 .dot { border-radius: 50%; background: rgba(255,255,255,.35); border: 1px solid rgba(0,0,0,.35); box-shadow: 0 1px 4px rgba(0,0,0,.4); transition: transform .25s ease, opacity .25s ease, background .25s ease; }
@@ -260,7 +265,7 @@ footer p { margin: 0; }
 .lightbox-text { flex: 1 1 auto; min-width: 0; }
 .lightbox-title { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
 .lightbox-name { font-weight: 350; font-size: 21px; line-height: 1.2; letter-spacing: .025em; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 0; flex: 0 1 auto; }
-.lightbox-scientific { font-style: italic; font-size: 14px; line-height: 1.25; color: #d2d2d2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+.lightbox-scientific { font-size: 14px; line-height: 1.25; color: #d2d2d2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
 .lightbox-sub { margin-top: 3px; font-size: 13px; line-height: 1.3; color: #bdbdbd; display: flex; align-items: baseline; gap: 5px; min-width: 0; overflow: hidden; white-space: nowrap; }
 .lightbox-countries { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .lightbox-meta { flex: 0 0 auto; white-space: nowrap; }
@@ -269,17 +274,19 @@ footer p { margin: 0; }
 .lightbox-pager { flex: 0 0 auto; align-self: center; border: 1px solid rgba(255,255,255,.42); border-radius: 16px; padding: 6px 11px; color: #fff; background: rgba(255,255,255,.10); font: 12px/1.2 var(--font-mono); cursor: pointer; white-space: nowrap; }
 .lightbox-pager:hover, .lightbox-pager:focus-visible { background: rgba(255,255,255,.22); }
 /* Photo and country popups live inside the photo frame and share one anchor: centred on the photo, just above its control row. */
-.lightbox-photo-grid, .lightbox-country-overlay { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--fab) + var(--fab-bottom) + 12px); z-index: 8; width: max-content; max-width: calc(100% - 24px); max-height: calc(100% - var(--fab) - var(--fab-bottom) - 24px); box-sizing: border-box; padding: 10px 12px; overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; color: #fff; background: rgba(8,10,12,.78); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.35); }
+.lightbox-photo-grid { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--fab) + var(--fab-bottom) + 12px); z-index: 8; width: max-content; max-width: calc(100% - 24px); max-height: calc(100% - var(--fab) - var(--fab-bottom) - 24px); box-sizing: border-box; padding: 10px 12px; overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; color: #fff; background: rgba(8,10,12,.78); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.35); }
 .lightbox-photo-grid[hidden], .lightbox-country-overlay[hidden] { display: none !important; }
 .lightbox-photo-grid { display: flex; flex-flow: row nowrap; justify-content: flex-start; align-items: center; gap: 7px; }
 .lightbox-photo-grid button { position: relative; flex: 0 0 clamp(56px, 7vw, 92px); width: clamp(56px, 7vw, 92px); aspect-ratio: 4 / 3; border: 2px solid transparent; border-radius: 5px; padding: 0; background: #222; overflow: hidden; cursor: pointer; }
 .lightbox-photo-grid button.active { border-color: #fff; box-shadow: 0 0 0 2px rgba(255,255,255,.4); }
-.lightbox-photo-grid button:focus-visible, .lightbox-country-overlay button:focus-visible, .lightbox-pager:focus-visible, .lightbox-more-countries:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.lightbox-photo-grid button:focus-visible, .lightbox-pager:focus-visible, .lightbox-more-countries:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .lightbox-photo-grid img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .lightbox-photo-grid button span { position: absolute; right: 4px; bottom: 3px; color: #fff; font: 10px var(--font-mono); text-shadow: 0 1px 3px #000; }
-.lightbox-country-overlay { display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, auto); grid-auto-columns: minmax(110px, max-content); gap: 2px 24px; line-height: 1.5; text-align: left; }
-.lightbox-country-overlay button { display: block; border: 0; border-radius: 3px; padding: 3px 2px; background: none; color: inherit; text-align: left; font: inherit; white-space: nowrap; cursor: pointer; }
-.lightbox-country-overlay button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lightbox-country-overlay { position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; padding: 5px 12px; text-align: left; background: rgba(45,45,45,.72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); border-top: 1px solid rgba(255,255,255,.08); }
+.lightbox-title .bird-info-toggle { color: #d2d2d2; align-self: center; margin: -8px 0; }
+.lightbox-title .bird-info-toggle:hover, .lightbox-title .bird-info-toggle.open { color: #fff; background: rgba(255,255,255,.16); }
+.lightbox-title .bird-info-toggle[hidden] { display: none; }
+.lightbox-countries b { font-size: 16px; font-weight: 500; color: #fff; }
 /* On narrow portrait screens the metadata stacks, but the photo controls stay in the name bar. */
 @media (max-width: 700px) {
 :root { --lb-info: 96px; --lb-side: 0px; --lb-top: 4px; }
@@ -291,10 +298,9 @@ footer p { margin: 0; }
 .lightbox-scientific { font-size: 13px; }
 .lightbox-sub { margin-top: 3px; font-size: 12px; }
 .lightbox-pager { padding: 6px 9px; font-size: 11px; }
-.lightbox-photo-grid, .lightbox-country-overlay { max-width: calc(100% - 16px); padding: 8px 10px; }
+.lightbox-photo-grid { max-width: calc(100% - 16px); padding: 8px 10px; }
 .lightbox-photo-grid { gap: 5px; }
 .lightbox-photo-grid button { flex-basis: 52px; width: 52px; }
-.lightbox-country-overlay { gap: 2px 16px; }
 }
 /* Landscape / short viewport: a compact two-line bar (name, then countries and place). */
 @media (max-height: 500px) {
@@ -355,6 +361,9 @@ header .site-title img { height: 30px; }
 #themeToggle { font-size: 18px; }
 .bird-caption-bar { padding: 6px 12px; min-height: 54px; gap: 8px; }
 .bird-title-group { flex: 1 1 0; min-width: 0; }
+.bird-names { flex-direction: column; align-items: flex-start; gap: 1px; }
+.bird-sub { max-width: 100%; font-size: 13px; }
+.bird-info-toggle { width: 40px; height: 40px; }
 #dailyBirdCaption { font-size: 16px; line-height: 1.2; white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .bird-copyright { flex: 0 0 auto; margin-left: 0; font-size: 11px; letter-spacing: .02em; text-align: right; white-space: nowrap; }
 }
@@ -643,6 +652,14 @@ html:not([data-theme="dark"]) .surprise-label{text-shadow:0 1px 3px rgba(0,0,0,.
  #mapStage,#birdSidebar{height:clamp(560px,calc(100svh - 104px),860px)}
 }
 
+/* Map pins: one per country where the chosen bird was seen */
+.bird-pin{cursor:pointer;outline:none}.bird-pin path{fill:#c24a20;stroke:#fff;stroke-width:2}.bird-pin circle{fill:#fff}
+.bird-pin.hot path{fill:#1b1d1a}.bird-pin:focus-visible path{stroke:#1b1d1a;stroke-width:3}
+.pin-label rect{fill:#1b1d1a}.pin-label text{fill:#fff;font-size:14px;font-family:var(--font-main)}.pin-label{pointer-events:none}
+.pin-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;padding:7px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.pin-row:hover,.pin-row.hot{background:var(--paper-2)}.pin-row span{color:var(--ink-soft);text-align:right}
+.pin-row:focus-visible{outline:2px solid var(--active);outline-offset:-2px}
+
 /* Quiet, theme-aware visit total; absent when the service is unavailable. */
 .footer-visits{font-size:11px;color:var(--ink);font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
 .footer-visits::before{content:"·";margin-right:10px;opacity:.6}
@@ -755,13 +772,13 @@ html .nav-arrow { font-size: 24px; padding: 5px 7px; } /* arrows scaled to sit w
 
 <div class="bird-caption-bar">
 <div id="birdInfoDrawer" class="bird-info-drawer">
-<div class="drawer-scientific">Scientific name</div>
-<div class="drawer-observed"></div>
+<div id="drawerNames"></div>
 </div>
 
 <div class="bird-title-group">
-<span id="dailyBirdCaption">Loading...</span>
-<button id="birdInfoToggle" class="bird-info-toggle" aria-label="Show bird info">△</button>
+<div class="bird-names"><span id="dailyBirdCaption">Loading...</span>
+<span id="dailyBirdSub" class="bird-sub is-sci"></span></div>
+<button type="button" id="birdInfoToggle" class="bird-info-toggle" aria-expanded="false" aria-controls="birdInfoDrawer" aria-label="Countries and local names" title="Countries and local names"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></button>
 </div>
 
 <button type="button" id="likeBtn" class="like-btn" aria-pressed="false" aria-label="Like this bird" title="Like this bird" disabled><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 2.7 5 6.1 5c2 0 3.4 1.1 4.2 2.4h3.4C14.5 6.1 15.9 5 17.9 5c3.4 0 5.1 3.4 3.7 6.7C19.5 16.4 12 21 12 21z"/></svg><span id="likeCount" class="like-count" aria-live="polite"></span></button>
@@ -848,7 +865,7 @@ html .nav-arrow { font-size: 24px; padding: 5px 7px; } /* arrows scaled to sit w
 
 <div class="lightbox-like"><button type="button" id="lightboxLikeBtn" class="like-btn" aria-pressed="false" aria-label="Like this bird" title="Like this bird" disabled><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 2.7 5 6.1 5c2 0 3.4 1.1 4.2 2.4h3.4C14.5 6.1 15.9 5 17.9 5c3.4 0 5.1 3.4 3.7 6.7C19.5 16.4 12 21 12 21z"/></svg><span id="lightboxLikeCount" class="like-count"></span></button></div>
 <div id="lightboxPhotoGrid" class="lightbox-photo-grid" hidden aria-label="Choose a photo"></div>
-<div id="lightboxCountryOverlay" class="lightbox-country-overlay" hidden aria-label="All countries"></div>
+<div id="lightboxCountryOverlay" class="lightbox-country-overlay" hidden aria-label="Countries and local names"></div>
 </div>
 </div>
 
@@ -856,7 +873,8 @@ html .nav-arrow { font-size: 24px; padding: 5px 7px; } /* arrows scaled to sit w
 <div class="lightbox-text">
 <div class="lightbox-title">
 <span id="lightboxCaption" class="lightbox-name"></span>
-<span id="lightboxScientific" class="lightbox-scientific"></span>
+<span id="lightboxScientific" class="lightbox-scientific is-sci"></span>
+<button type="button" id="lightboxNames" class="bird-info-toggle" aria-label="Countries and local names" title="Countries and local names"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></button>
 </div>
 <div id="lightboxSub" class="lightbox-sub"><span id="lightboxCountries" class="lightbox-countries"></span><button type="button" id="lightboxMoreCountries" class="lightbox-more-countries" hidden></button><span id="lightboxMeta" class="lightbox-meta"></span></div>
 </div>
@@ -879,7 +897,7 @@ Bird enthusiast and photographer, medical doctor, and life science researcher fr
 <a class="about-link" href="https://ebird.org/profile/MTk3MTk3MQ" target="_blank" rel="noopener" data-goatcounter-click="link-ebird">eBird</a>
 <a class="about-link" id="rssLink" href="feed.xml" target="_blank" rel="noopener" title="Copy the feed address for your RSS reader" data-goatcounter-click="link-rss">RSS</a>
 </div>
-<section class="about-credits" aria-labelledby="creditsHeading"><div id="creditsHeading" class="about-subtitle">Credits</div><p>Bird records · eBird</p><p>Map boundaries · Natural Earth &amp; geoBoundaries</p></section>
+<section class="about-credits" aria-labelledby="creditsHeading"><div id="creditsHeading" class="about-subtitle">Credits</div><p>Bird records · eBird</p><p>Local names · eBird/Clements Checklist, edited by me</p><p>Map boundaries · Natural Earth &amp; geoBoundaries</p></section>
 <section class="about-credits about-privacy" aria-labelledby="privacyHeading"><div id="privacyHeading" class="about-subtitle">Privacy</div><p>BirdBlog sets no cookies. <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GoatCounter</a> provides basic visit and link-click statistics without saving IP addresses. Likes are counted by a small public counter service, and your browser remembers on your device which birds you liked. Feedback, and the email address if you add one, goes to my inbox through <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Web3Forms</a>. These services see your IP address, as any server you contact does.</p></section>
 </div>
 
@@ -961,6 +979,89 @@ function smallUrl(url, w = 120) {
 return url.includes('ik.imagekit.io') && !/[?&]tr=/.test(url)
 ? url + (url.includes('?') ? '&' : '?') + 'tr=w-' + w : url;
 }
+/* ================= LOCAL NAMES =================
+   local-names.json: {"tags": {country: language tag}, "names": {bird: {country: [name, pronunciation]}}} */
+let localNames = { tags: {}, names: {} };
+function localName(bird, country) {
+const v = localNames.names[bird]?.[country];
+if (!v) return null;
+const tag = v[2] || localNames.tags[country] || '';   /* v[2]: a fallback name in another language */
+return { name: v[0].charAt(0).toLocaleUpperCase(tag || undefined) + v[0].slice(1), say: v[1] || '', tag };
+}
+/* Search ignores accents, so "kjott" finds "kjøttmeis" */
+const foldText = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/ł/g, 'l');
+const localSearch = new Map();
+function matchesLocalName(bird, folded) {
+if (!localSearch.has(bird)) localSearch.set(bird, Object.values(localNames.names[bird] || {}).flat().map(foldText).join('\n'));
+return localSearch.get(bird).includes(folded);
+}
+/* The country the gallery is filtered by, if this bird was seen there */
+function galleryCountry(bird) {
+const c = document.getElementById('countryFilter').value;
+return c && (birds[bird]?.countries || []).includes(c) ? c : '';
+}
+/* Title line: English and scientific name, or the chosen country's name and its pronunciation */
+function setTitle(titleEl, subEl, bird, country = '') {
+const n = country && localName(bird, country);
+titleEl.textContent = n ? n.name : bird;
+titleEl.lang = n ? n.tag : 'en';
+titleEl.title = n ? bird : '';
+subEl.textContent = n && n.say ? n.say : scientificNames[bird] || '';
+subEl.classList.toggle('is-sci', !(n && n.say));
+}
+const PIN_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+function make(tag, cls, text) { const e = document.createElement(tag); if (tag === 'button') e.type = 'button'; if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+function pinButton(bird) {
+const b = make('button', 'name-pin');
+const n = (birds[bird]?.countries || []).length;
+b.innerHTML = PIN_ICON;
+b.title = n > 1 ? `Show ${n} countries on the map` : 'Show on the map';
+b.setAttribute('aria-label', b.title);
+b.onclick = () => window.showSpeciesOnMap(bird);
+return b;
+}
+/* Countries strip: the first two or three countries that fit, then "+N more", which opens the rest (scrolls if very long).
+   A country shows its local name; clicking it again brings English back. Countries without one, such as the United Kingdom, show English. */
+function fillNamePanel(box, bird, only, onPick, open = false) {
+const all = only ? [only] : birds[bird]?.countries || [];
+const panel = make('div', 'name-panel'), chips = make('div', 'name-chips');
+let picked = '';
+const chip = c => {
+const b = make('button', '', c);
+b.dataset.country = c;
+b.setAttribute('aria-pressed', String(c === picked));
+b.onclick = () => { picked = picked === c ? '' : c; chips.querySelectorAll('[data-country]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.country === picked))); onPick(picked); };
+return b;
+};
+const draw = n => {
+chips.replaceChildren(...all.slice(0, n).map(chip));
+if (n >= all.length) return;
+const more = make('button', 'name-more', `+${all.length - n} more`);
+more.setAttribute('aria-label', `Show ${all.length - n} more countries`);
+more.onclick = () => { panel.classList.add('open'); draw(all.length); chips.children[n]?.focus({ preventScroll: true }); };
+chips.append(more);
+};
+panel.append(pinButton(bird), chips);
+box.replaceChildren(panel);
+if (open) { panel.classList.add('open'); draw(all.length); return; }
+let n = Math.min(3, all.length);
+draw(n);
+while (n > 1 && chips.scrollWidth > chips.clientWidth + 1) draw(--n);
+}
+/* Buttons on a photo move up so an open strip does not cover them; on a low photo the arrows move up too */
+function liftControls(frame, strip) {
+const h = strip ? strip.offsetHeight : 0;
+if (h) frame.style.setProperty('--fab-bottom', `${h + 8}px`); else frame.style.removeProperty('--fab-bottom');
+const low = h && frame.clientHeight < 340;
+frame.querySelectorAll('.nav-arrow').forEach(a => { a.style.top = low ? `calc(50% - ${Math.round(h / 2)}px)` : ''; });
+}
+/* Everything under the gallery photo; always starts in English */
+function renderBirdNames(bird) {
+const title = document.getElementById('dailyBirdCaption'), sub = document.getElementById('dailyBirdSub'), only = galleryCountry(bird);
+setTitle(title, sub, bird);
+fillNamePanel(document.getElementById('drawerNames'), bird, only, country => setTitle(title, sub, bird, country));
+}
+
 /* Newest first by first-seen date ("first" in birds.json, never shown on the page); species without one go last */
 function byNewest(a, b) {
 return (b[1].first || '').localeCompare(a[1].first || '') || a[0].localeCompare(b[0]);
@@ -982,8 +1083,10 @@ window.addEventListener('hashchange', openBirdFromHash);
 Promise.all([
  fetch('birding-data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('No bird data');return r.json();}),
  fetch('birds.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('No gallery data');return r.json();}),
- fetch('regional-coverage.json').then(r=>r.ok?r.json():null).catch(()=>null) /* if missing, the map still works with only the regions you have visited */
-]).then(([data,gallery,coverage])=>{
+ fetch('regional-coverage.json').then(r=>r.ok?r.json():null).catch(()=>null), /* if missing, the map still works with only the regions you have visited */
+ fetch('local-names.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null) /* if missing, the page simply shows no local names */
+]).then(([data,gallery,coverage,local])=>{
+ if(local&&local.names)localNames=local;
  if(coverage&&coverage.regions&&coverage.boundaries)regionalCoverage=coverage;
  regionsData=withRegionalCoverage(data);data=regionsData;regionByCode=Object.fromEntries(data.regions.map(r=>[r.id,r]));globeRegions=null;
  scientificNames=data.scientificNames||{};birds=normalizeBirds(gallery);birdKeys=Object.keys(birds);
@@ -1032,16 +1135,8 @@ openFullView(birdKeys[currentBirdIndex]);
 /* Full view opens on the gallery's list, so its arrows and slideshow follow the thumbnails */
 function openFullView(name) {
 const base = navList.length ? navList : birdKeys;
-showSpecies(name, base.includes(name) ? base : [name, ...base]);
+showSpecies(name, base.includes(name) ? base : [name, ...base], document.getElementById('countryFilter').value);
 if (lightbox.style.display === 'flex') lightboxFromGallery = true;
-}
-
-/* Shared by the caption drawer and the full view: show a country on the map and scroll to it */
-function goToCountryOnMap(country) {
-highlightSet = new Set([country]);
-applyMapHighlight();
-if (window.selectCountryFromSearch) window.selectCountryFromSearch(country, birdData[country] || 0);
-document.getElementById("mapTools").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function showBird(name, url, reveal = true) {
@@ -1051,36 +1146,7 @@ img.style.opacity = "0";
 setTimeout(() => {
 img.src = smallUrl(url, 1600);
 img.alt = name;
-document.getElementById("dailyBirdCaption").textContent = name;
-document.querySelector(".drawer-scientific").textContent = scientificNames[name] || "Scientific name unavailable";
-
-/* Countries line doubles as a "Show on map" button */
-const obs = document.querySelector(".drawer-observed");
-obs.innerHTML = "";
-
-const countries = birds[name].countries || [];
-
-const globe = document.createElement("span");
-globe.textContent = "🌍 ";
-obs.appendChild(globe);
-
-countries.forEach((country, i) => {
-
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "drawer-map-btn";
-    btn.textContent = country;
-
-    btn.onclick = () => goToCountryOnMap(country);
-
-    obs.appendChild(btn);
-
-    if (i < countries.length - 1) {
-        obs.appendChild(
-            document.createTextNode(", ")
-        );
-    }
-});
+renderBirdNames(name);
 
 document.getElementById("expandBtn").hidden = isPlaceholder(name);
 if (typeof window.updateLikeButton === 'function') window.updateLikeButton(name);
@@ -1293,7 +1359,7 @@ const search = searchBox.value.toLowerCase();
 
 /* Matches species names and country names */
 if (search) list = list.filter(([name, d]) =>
-name.toLowerCase().includes(search) ||
+name.toLowerCase().includes(search) || matchesLocalName(name, foldText(search)) ||
 (d.countries || []).some(c => c.toLowerCase().includes(search)));
 
 if (sortBox.value === "recent") {
@@ -1317,6 +1383,8 @@ if (sortBox.value !== "country") countryBox.value = "";
 updateGallery();
 });
 countryBox.addEventListener("change", updateGallery);
+/* The names on offer follow the country filter */
+[countryBox, sortBox].forEach(box => box.addEventListener("change", () => { const name = birdKeys[currentBirdIndex]; if (name) renderBirdNames(name); }));
 searchBox.addEventListener("input", updateGallery);
 
 /* Search icon opens/closes the search box */
@@ -1390,9 +1458,15 @@ document.getElementById("dailyBirdImage").addEventListener("load", syncThumbnail
 (function () {
 const btn = document.getElementById("birdInfoToggle");
 const drawer = document.getElementById("birdInfoDrawer");
+const liftPhotoControls = () => liftControls(document.querySelector(".bird-day-frame"), drawer.classList.contains("open") ? drawer : null);
+new ResizeObserver(liftPhotoControls).observe(drawer);
 btn.addEventListener("click", () => {
-drawer.classList.toggle("open");
-btn.classList.toggle("open");
+const open = drawer.classList.toggle("open");
+btn.classList.toggle("open", open);
+btn.setAttribute("aria-expanded", String(open));
+liftPhotoControls();
+const name = birdKeys[currentBirdIndex];
+if (!open && name) renderBirdNames(name); /* closing the panel brings the English name back */
 });
 })();
 
@@ -1401,6 +1475,7 @@ const lightbox = document.getElementById('lightbox');
 let lightboxList = [];
 let lightboxIndex = 0;
 let lightboxPhoto = 0;
+let lightboxCountry = ''; /* opened from one country's list: only that country's name is shown */
 const lightboxPreloader = new Image();
 const LB_IMG_W = 2400;       /* largest rendition requested for the full view */
 const LB_MAX_UPSCALE = 1;    /* 1 = never enlarge: low-resolution originals stay smaller on big screens so they don't look soft. Raise it (e.g. 1.5) to let them grow a little. */
@@ -1422,11 +1497,16 @@ lbImg.style.height = Math.floor(lbImg.naturalHeight * scale) + 'px';
 lbImg.addEventListener('load', fitLightboxImage);
 window.addEventListener('resize', fitLightboxImage);
 
-/* Countries line in the info bar: list up to 3 countries, fewer if they don't fit the width; whatever is left out goes behind "+N more".
-   When everything fits, no button is shown. */
+/* Line under the title: up to 3 countries, fewer if they don't fit, then "+N more", which opens the countries strip.
+   Opened from one country's list, it shows that country's local name instead. */
 function layoutLbCountries() {
-const countries = birds[lightboxList[lightboxIndex]]?.countries || [];
+const bird = lightboxList[lightboxIndex], countries = birds[bird]?.countries || [];
 const el = document.getElementById('lightboxCountries'), more = document.getElementById('lightboxMoreCountries');
+const only = countries.includes(lightboxCountry) ? lightboxCountry : '', n1 = only && localName(bird, only);
+document.getElementById('lightboxNames').hidden = !!only;
+more.hidden = true;
+if (n1) { const b = make('b', '', n1.name); b.lang = n1.tag; el.replaceChildren(b, n1.say ? ` (${n1.say})` : ''); return; }
+if (only) { el.textContent = only; return; }
 const apply = n => {
   el.textContent = countries.slice(0, n).join(', ');
   const rest = countries.length - n;
@@ -1449,13 +1529,11 @@ const img = document.getElementById('lightboxImage');
 img.src = smallUrl(current.url, LB_IMG_W);
 if (img.complete) fitLightboxImage();
 img.alt = photos.length > 1 ? `${name} (photo ${lightboxPhoto + 1} of ${photos.length})` : name;
-document.getElementById('lightboxCaption').textContent = name;
+setTitle(document.getElementById('lightboxCaption'), document.getElementById('lightboxScientific'), name);
 if (typeof window.updateLightboxLike === 'function') window.updateLightboxLike(name);
-document.getElementById('lightboxScientific').textContent = scientificNames[name] || '';
 const countries = bird.countries || [];
-const countriesEl = document.getElementById('lightboxCountries');
-const moreCountries = document.getElementById('lightboxMoreCountries');
 layoutLbCountries();
+if (!countryOverlay.hidden) openLbNames(false);
 document.getElementById('lightboxSub').title = countries.join(', ');
 document.getElementById('lightboxMeta').textContent = [current.place, current.date].filter(Boolean).join(' · ');
 const single = lightboxList.length < 2;
@@ -1534,35 +1612,45 @@ const countryOverlay = document.getElementById('lightboxCountryOverlay');
 const photoPager = document.getElementById('lightboxPager');
 const countriesTrigger = document.getElementById('lightboxMoreCountries');
 photoPager.addEventListener('click', () => {
-  countryOverlay.hidden = true;
+  closeLbNames();
   photoGrid.hidden = !photoGrid.hidden;
 });
-function toggleCountryOverlay() {
-  photoGrid.hidden = true;
-  if (!countryOverlay.hidden) { countryOverlay.hidden = true; return; }
-  const countries = birds[lightboxList[lightboxIndex]]?.countries || [];
-  countryOverlay.replaceChildren();
-  countries.forEach(country => {
-    const item = document.createElement('button');
-    item.type = 'button'; item.textContent = country; item.title = 'Show ' + country + ' on the map';
-    item.onclick = () => { closeLightbox(); goToCountryOnMap(country); };
-    countryOverlay.appendChild(item);
-  });
-  countryOverlay.hidden = false;
+/* Countries strip in the full view: same as in the gallery, and it stays open while you browse */
+function markLbNames(on) {
+  namesTrigger.classList.toggle('open', on);
+  namesTrigger.setAttribute('aria-expanded', String(on));
+  document.getElementById('lightboxSub').classList.toggle('strip-open', on);
 }
-countriesTrigger.addEventListener('click', toggleCountryOverlay);
+function openLbNames(all) {
+  photoGrid.hidden = true;
+  const name = lightboxList[lightboxIndex];
+  countryOverlay.hidden = false;
+  markLbNames(true);
+  fillNamePanel(countryOverlay, name, '', country => setTitle(document.getElementById('lightboxCaption'), document.getElementById('lightboxScientific'), name, country), all);
+  liftControls(document.querySelector('.lightbox-frame'), countryOverlay);
+}
+function closeLbNames() {
+  if (countryOverlay.hidden) return;
+  countryOverlay.hidden = true;
+  markLbNames(false);
+  liftControls(document.querySelector('.lightbox-frame'), null);
+  setTitle(document.getElementById('lightboxCaption'), document.getElementById('lightboxScientific'), lightboxList[lightboxIndex]);
+}
+new ResizeObserver(() => { if (!countryOverlay.hidden) liftControls(document.querySelector('.lightbox-frame'), countryOverlay); }).observe(countryOverlay);
+const namesTrigger = document.getElementById('lightboxNames');
+namesTrigger.addEventListener('click', () => { countryOverlay.hidden ? openLbNames(false) : closeLbNames(); });
+countriesTrigger.addEventListener('click', () => openLbNames(true));
 
-// Dismiss either floating panel when the user taps/clicks anywhere outside it.
-// The corresponding trigger is excluded here because its own handler toggles it.
+// Dismiss the photo grid when the user taps/clicks anywhere outside it.
+// Its trigger is excluded here because its own handler toggles it.
 document.addEventListener('click', e => {
   const target = e.target;
   if (!photoGrid.hidden && !photoGrid.contains(target) && !photoPager.contains(target)) photoGrid.hidden = true;
-  if (!countryOverlay.hidden && !countryOverlay.contains(target) && !countriesTrigger.contains(target)) countryOverlay.hidden = true;
 });
 
 /* Left/right: previous/next species */
 function stepLightbox(direction) {
-photoGrid.hidden = true; countryOverlay.hidden = true;
+photoGrid.hidden = true;
 stopLbSlideshow();
 if (lightboxList.length < 2) return;
 lightboxIndex = (lightboxIndex + direction + lightboxList.length) % lightboxList.length;
@@ -1572,7 +1660,7 @@ renderLightbox();
 
 /* Up/down (or vertical swipe): previous/next photo of the same species */
 function stepPhoto(direction) {
-photoGrid.hidden = true; countryOverlay.hidden = true;
+photoGrid.hidden = true;
 stopLbSlideshow();
 const n = (birds[lightboxList[lightboxIndex]]?.photos || []).length;
 if (n < 2) return;
@@ -1581,14 +1669,15 @@ renderLightbox();
 }
 
 /* Opens the photo; the arrows move through "list" (a country's species, or all species) */
-function showSpecies(name, list = birdKeys) {
-photoGrid.hidden = true; countryOverlay.hidden = true;
+function showSpecies(name, list = birdKeys, country = '') {
+photoGrid.hidden = true; closeLbNames();
 lightboxFromGallery = false;
 if (!birds[name]?.photo) {
 alert("No photo available for this species.");
 return;
 }
 lightboxList = list;
+lightboxCountry = country;
 lightboxIndex = Math.max(0, list.indexOf(name));
 lightboxPhoto = 0;
 track('lightbox: ' + name);
@@ -1601,7 +1690,7 @@ document.getElementById('closeLightbox').focus({ preventScroll: true });
 }
 
 function closeLightbox() {
-photoGrid.hidden = true; countryOverlay.hidden = true;
+photoGrid.hidden = true; closeLbNames();
 stopLbSlideshow();
 lightbox.style.display = 'none';
 if (lbOpener && lbOpener.focus && document.contains(lbOpener)) lbOpener.focus({ preventScroll: true });
@@ -1620,12 +1709,11 @@ document.getElementById('closeLightbox').onclick = closeLightbox;
 document.getElementById('lightboxPrev').onclick = () => stepLightbox(-1);
 document.getElementById('lightboxNext').onclick = () => stepLightbox(1);
 photoGrid.addEventListener('click', e => { if (e.target === photoGrid) photoGrid.hidden = true; });
-countryOverlay.addEventListener('click', e => { if (e.target === countryOverlay) countryOverlay.hidden = true; });
 lightbox.addEventListener('click', e => { if (e.target === lightbox || e.target.classList.contains('lightbox-stage') || e.target.classList.contains('lightbox-col')) closeLightbox(); });
 
 document.addEventListener('keydown', e => {
 if (lightbox.style.display !== 'flex') return;
-if (e.key === 'Escape') { if (!photoGrid.hidden) photoGrid.hidden = true; else if (!countryOverlay.hidden) countryOverlay.hidden = true; else closeLightbox(); e.stopImmediatePropagation(); }
+if (e.key === 'Escape') { if (!photoGrid.hidden) photoGrid.hidden = true; else if (!countryOverlay.hidden) closeLbNames(); else closeLightbox(); e.stopImmediatePropagation(); }
 else if (e.key === 'ArrowLeft') stepLightbox(-1);
 else if (e.key === 'ArrowRight') stepLightbox(1);
 else if (e.key === 'ArrowUp') { e.preventDefault(); stepPhoto(-1); }
@@ -1705,26 +1793,28 @@ function applyMapHighlight(){if(globeProjection)drawCountryGlobe();}
 function renderBirdList(){
  const query=$map('mapSearch').value.trim().toLowerCase();
  const indices=selectedRegion?regionByCode[selectedRegion].s:selectedCountry?regionsData.countries[selectedCountry]:regionsData.names.map((_,i)=>i);
+ if(pinnedBird){renderPinnedList();return;}
  const all=(indices||[]).map(i=>regionsData.names[i]).sort((a,b)=>byNewest([a,birds[a]||{}],[b,birds[b]||{}]));
- const shown=all.filter(n=>n.toLowerCase().includes(query)||(scientificNames[n]||'').toLowerCase().includes(query));
+ const folded=foldText(query),shown=all.filter(n=>n.toLowerCase().includes(query)||(query&&matchesLocalName(n,folded))||(scientificNames[n]||'').toLowerCase().includes(query));
  renderMapBreadcrumb();
  $map('birdListCount').textContent=`${shown.length}${query?' of '+all.length:''} species`;
  $map('mapSearchClear').hidden=!query;
  const matches=$map('countryMatches');matches.replaceChildren();
  if(query)Object.keys(birdData).filter(n=>n.toLowerCase().includes(query)).slice(0,6).forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>selectBirdCountry(n);matches.append(b);});
+ else if(pinReturn&&selectedCountry){const b=document.createElement('button');b.textContent='← '+pinReturn+' pins';b.onclick=()=>pinBird(pinReturn);matches.append(b);}
  const list=$map('birdListRows');list.replaceChildren();
  if(!shown.length){const p=document.createElement('p');p.textContent=!all.length?'No species recorded here in my published eBird data.':'No birds match this search. Try another name or select World.';list.append(p);}
  shown.forEach(name=>{
   const row=document.createElement('div');row.className='bird-list-row';
   const b=document.createElement(birds[name]?.photo?'button':'div');
-  if(birds[name]?.photo){b.onclick=()=>showSpecies(name,shown.filter(n=>birds[n]?.photo));const img=document.createElement('img');img.loading='lazy';img.alt='';img.src=smallUrl(birds[name].photo,120);img.onerror=()=>{img.hidden=true;};b.append(img);}
+  if(birds[name]?.photo){b.onclick=()=>showSpecies(name,shown.filter(n=>birds[n]?.photo),selectedCountry||'');const img=document.createElement('img');img.loading='lazy';img.alt='';img.src=smallUrl(birds[name].photo,120);img.onerror=()=>{img.hidden=true;};b.append(img);}
   else{const icon=document.createElement('span');icon.className='no-photo';icon.textContent='—';b.append(icon);}
   const text=document.createElement('span'),title=document.createElement('strong');title.textContent=name;text.append(title);
   if(scientificNames[name]){const sci=document.createElement('small');sci.textContent=scientificNames[name];text.append(sci);}b.append(text);row.append(b);list.append(row);
  });
 }
 function selectBirdCountry(name){
- hideRegionTooltip();
+ hideRegionTooltip();unpinBird(!!name);
  selectedCountry=name;selectedRegion=null;highlightSet=null;$map('mapSearch').value='';renderBirdList();applyMapHighlight();updateRegionLayer();
  
  
@@ -1732,8 +1822,77 @@ function selectBirdCountry(name){
 }
 window.selectCountryFromSearch=name=>{showExplorePanel('map');selectBirdCountry(name);};
 window.clearMapSearch=()=>{$map('mapSearch').value='';highlightSet=null;renderBirdList();applyMapHighlight();};
-window.showSpeciesOnMap=name=>{selectedCountry=null;selectedRegion=null;updateRegionLayer();$map('mapSearch').value=name;highlightSet=new Set(birds[name]?.countries||[]);renderBirdList();applyMapHighlight();showExplorePanel('map');if(globeActive)fitGlobeSelection();$map('mapTools').scrollIntoView({behavior:'smooth',block:'start'});};
-$map('mapSearch').oninput=()=>{highlightSet=null;renderBirdList();applyMapHighlight();};
+/* ----- Map pins for one bird -----
+   A pin on every country where it was seen. The globe turns so they can all be seen but does not zoom in;
+   clicking a pin (or its row in the list) opens that country as usual. */
+let pinnedBird=null,pinReturn=null,hotPin=null;
+const PIN_ISLANDS={'Aruba':[-69.97,12.52],'Curaçao':[-68.99,12.17]};
+const pinSpots=new Map();
+function unpinBird(keepReturn){if(keepReturn)pinReturn=pinnedBird||pinReturn;else pinReturn=null;pinnedBird=null;hotPin=null;}
+function pinBird(name){
+ hideRegionTooltip();pinnedBird=name;pinReturn=null;hotPin=null;selectedCountry=null;selectedRegion=null;$map('mapSearch').value='';
+ highlightSet=new Set(birds[name]?.countries||[]);renderBirdList();applyMapHighlight();fitGlobeSelection();
+}
+window.showSpeciesOnMap=name=>{
+ track('map-pins');if(lightbox.style.display==='flex')closeLightbox();
+ pinBird(name);showExplorePanel();
+};
+function renderPinnedList(){
+ const countries=birds[pinnedBird]?.countries||[];
+ renderMapBreadcrumb();
+ $map('birdListCount').textContent=`Seen in ${countries.length} ${countries.length===1?'country':'countries'}`;
+ $map('mapSearchClear').hidden=true;$map('countryMatches').replaceChildren();
+ $map('birdListRows').replaceChildren(...countries.map(c=>{
+  const row=make('button','pin-row',c),n=localName(pinnedBird,c);row.dataset.country=c;
+  if(n){const s=make('span','',n.name);s.lang=n.tag;row.append(s);}
+  row.onclick=()=>selectBirdCountry(c);row.onmouseenter=row.onfocus=()=>setHotPin(c);row.onmouseleave=row.onblur=()=>setHotPin(null);
+  return row;
+ }));
+}
+function setHotPin(c){if(hotPin===c)return;hotPin=c;document.querySelectorAll('.pin-row').forEach(r=>r.classList.toggle('hot',r.dataset.country===c));drawPins();}
+/* A point well inside the country's largest part, so the pin always stands on the country itself */
+function pinSpot(country){
+ if(PIN_ISLANDS[country])return PIN_ISLANDS[country];
+ if(pinSpots.has(country))return pinSpots.get(country);
+ const f=worldGeometry?.features.find(x=>normalizeName(x.properties.name)===country);if(!f)return null;
+ const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;
+ const main=polys.map(coordinates=>orientGlobeFeature({type:'Feature',properties:{},geometry:{type:'Polygon',coordinates}})).sort((a,b)=>d3.geoArea(b)-d3.geoArea(a))[0];
+ const ring=main.geometry.coordinates[0],[[w,s],[e,n]]=d3.geoBounds(main),span=(e-w+360)%360;
+ let best=d3.geoCentroid(main),room=-1;
+ const squeeze=Math.cos((s+n)/2*Math.PI/180);
+ const edge=p=>{let m=1e9;for(let i=1;i<ring.length;i++){const ax=(ring[i-1][0]-p[0])*squeeze,ay=ring[i-1][1]-p[1],bx=(ring[i][0]-p[0])*squeeze,by=ring[i][1]-p[1],dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/(dx*dx+dy*dy||1)));m=Math.min(m,Math.hypot(ax+t*dx,ay+t*dy));}return m;};
+ for(let i=1;i<24;i++)for(let j=1;j<24;j++){const p=[w+span*i/24,s+(n-s)*j/24];if(!d3.geoContains(main,p))continue;const d=edge(p);if(d>room){room=d;best=p;}}
+ pinSpots.set(country,best);return best;
+}
+/* Centre of the smallest circle around the pins */
+function pinCenter(points){
+ let c=points[0];
+ for(let i=1;i<=300;i++){const far=points.reduce((a,p)=>d3.geoDistance(c,p)>d3.geoDistance(c,a)?p:a,points[0]);c=d3.geoInterpolate(c,far)(1/(i+1));}
+ return c;
+}
+function drawPins(){
+ if(!globeSVG)return;
+ const t=globeProjection.translate(),center=globeProjection.invert(t),size=window.matchMedia('(max-width:760px)').matches?.8:1;
+ const data=(pinnedBird?birds[pinnedBird]?.countries||[]:[]).map(c=>({c,at:pinSpot(c)})).filter(d=>d.at&&d3.geoDistance(d.at,center)<Math.PI/2-.01).map(d=>({...d,xy:globeProjection(d.at)}))
+  .sort((a,b)=>(a.c===hotPin)-(b.c===hotPin)||a.xy[1]-b.xy[1]);
+ globeSVG.selectAll('.bird-pin').data(data,d=>d.c).join(enter=>{
+  const g=enter.append('g').attr('class','bird-pin').attr('tabindex',0).attr('role','button');
+  g.append('path').attr('d','M0 0C0 0 12-12 12-21A12 12 0 0 0-12-21C-12-12 0 0 0 0Z');g.append('circle').attr('cy',-21).attr('r',4.5);return g;
+ }).attr('aria-label',d=>`${d.c}: open this country`).classed('hot',d=>d.c===hotPin).attr('transform',d=>`translate(${d.xy[0]},${d.xy[1]}) scale(${size})`)
+  .on('pointerenter',(e,d)=>{if(e.pointerType!=='touch')setHotPin(d.c);}).on('pointerleave',()=>setHotPin(null))
+  .on('focus',(e,d)=>setHotPin(d.c)).on('blur',()=>setHotPin(null))
+  .on('click',(e,d)=>{e.stopPropagation();selectBirdCountry(d.c);})
+  .on('keydown',(e,d)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();selectBirdCountry(d.c);}});
+ if(document.activeElement?.classList?.contains('bird-pin')===false)globeSVG.selectAll('.bird-pin').order();
+ const label=globeSVG.selectAll('.pin-label').data(data.filter(d=>d.c===hotPin)).join(enter=>{const g=enter.append('g').attr('class','pin-label');g.append('rect').attr('rx',5).attr('height',24);g.append('text').attr('y',17).attr('text-anchor','middle');return g;}).raise();
+ label.select('text').text(d=>d.c);
+ label.each(function(d){
+  const g=d3.select(this),w=g.select('text').node().getComputedTextLength()+18,width=$map('birdGlobe').clientWidth;
+  g.select('rect').attr('width',w).attr('x',-w/2);
+  g.attr('transform',`translate(${Math.max(w/2+4,Math.min(width-w/2-4,d.xy[0]))},${Math.max(4,d.xy[1]-36*size-26)})`);
+ });
+}
+$map('mapSearch').oninput=()=>{unpinBird(false);highlightSet=null;renderBirdList();applyMapHighlight();};
 $map('mapSearchClear').onclick=()=>{window.clearMapSearch();$map('mapSearch').focus();};
 
 
@@ -1786,6 +1945,7 @@ function drawCountryGlobe(){
  updateGlobeControls(k);
  const center=globeProjection.invert([w/2,visibleH/2]);
  globeSVG.selectAll('.island').data([['Aruba',12.52,-69.97],['Curaçao',12.17,-68.99]].filter(s=>d3.geoDistance([s[2],s[1]],center)<Math.PI/2)).join('circle').attr('class','island').attr('cx',s=>globeProjection([s[2],s[1]])[0]).attr('cy',s=>globeProjection([s[2],s[1]])[1]).attr('r',5).attr('fill',s=>getColor(birdData[s[0]])).attr('stroke','#333').style('cursor','pointer').on('click',(e,s)=>selectBirdCountry(s[0]));
+ drawPins();
 }
 let cameraFrame=null,flightId=0;
 function stopCameraAnimation(){flightId++;if(cameraFrame!==null)cancelAnimationFrame(cameraFrame);cameraFrame=null;}
@@ -1852,7 +2012,7 @@ new MutationObserver(()=>{if(globeProjection)drawCountryGlobe();}).observe(docum
 function regionStyle(feature){const p=feature.properties,dark=document.documentElement.dataset.theme==='dark';return {fillColor:regionFill(feature),fillOpacity:.68,color:selectedRegion===p.id?(dark?'#b5d9c3':'#173d2b'):(dark?'#77918a':'#87968a'),weight:selectedRegion===p.id?2:.8};}
 function updateRegionLayer(){if(globeProjection)drawCountryGlobe();}
 function selectBirdRegion(id){
- hideRegionTooltip();
+ hideRegionTooltip();unpinBird(true);
  const region=regionByCode[id];if(!region)return;
  selectedCountry=region.c;selectedRegion=id;highlightSet=null;$map('mapSearch').value='';
  renderBirdList();applyMapHighlight();updateRegionLayer();
@@ -1906,7 +2066,7 @@ function cameraForFeature(raw,detail=false){
 }
 
 function selectionCamera(){
- if(!selectedCountry){const v=globeViewport();return {rotation:[0,-20,0],zoom:window.matchMedia('(max-width:760px)').matches?Math.max(.85,Math.min(v.width-28,v.height-28)/(2*v.base)):1};}
+ if(!selectedCountry){const v=globeViewport(),spots=pinnedBird?(birds[pinnedBird]?.countries||[]).map(pinSpot).filter(Boolean):[],at=spots.length?pinCenter(spots):[0,20];return {rotation:[-at[0],-at[1],0],zoom:window.matchMedia('(max-width:760px)').matches?Math.max(.85,Math.min(v.width-28,v.height-28)/(2*v.base)):1};}
  const country=worldGeometry?.features.find(f=>normalizeName(f.properties.name)===selectedCountry);
  const region=selectedRegion?regionsData.boundaries.features.find(f=>f.properties.id===selectedRegion):null;
  if(country){
@@ -1999,9 +2159,9 @@ function renderMapBreadcrumb(){
  $map('exploreTab').textContent='Explore';$map('exploreTab').setAttribute('title','Explore');$map('exploreTab').setAttribute('aria-label','Explore the map');
 
  for(const prefix of ['crumb']){
-  $map(prefix+'World').disabled=!selectedCountry;
+  $map(prefix+'World').disabled=!selectedCountry&&!pinnedBird;
   $map(prefix+'Country').hidden=!selectedCountry;$map(prefix+'Country').textContent=selectedCountry||'';$map(prefix+'Country').disabled=!selectedRegion;
-  $map(prefix+'Region').hidden=!selectedRegion;$map(prefix+'Region').textContent=selectedRegion?regionByCode[selectedRegion].n:'';
+  $map(prefix+'Region').hidden=!selectedRegion&&!pinnedBird;$map(prefix+'Region').textContent=selectedRegion?regionByCode[selectedRegion].n:pinnedBird||'';
  }
 
 }
