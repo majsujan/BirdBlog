@@ -3017,11 +3017,11 @@
     "first": "2020-11-03"
   },
   "Mangrove Yellow Warbler": {
-     "photos": [
-       "https://ik.imagekit.io/majsujan/birdblog/mangrove-yellow-warbler.jpg",
-       "https://ik.imagekit.io/majsujan/birdblog/mangrove-yellow-warbler-2.jpg"
+    "photos": [
+      "https://ik.imagekit.io/majsujan/birdblog/mangrove-yellow-warbler.jpg",
+      "https://ik.imagekit.io/majsujan/birdblog/mangrove-yellow-warbler-2.jpg"
     ],
-       "countries": [
+    "countries": [
       "Aruba",
       "Curaçao"
     ],
@@ -3296,7 +3296,7 @@
       "https://ik.imagekit.io/majsujan/birdblog/osprey-2.jpg",
       "https://ik.imagekit.io/majsujan/birdblog/osprey-3.jpg"
     ],
-      "countries": [
+    "countries": [
       "Aruba",
       "Bangladesh",
       "Curaçao",
@@ -3432,7 +3432,7 @@
       "https://ik.imagekit.io/majsujan/birdblog/pink-necked-green-pigeon.jpg",
       "https://ik.imagekit.io/majsujan/birdblog/pink-necked-green-pigeon-2.jpg"
     ],
-      "countries": [
+    "countries": [
       "Thailand"
     ],
     "first": "2025-04-09"
