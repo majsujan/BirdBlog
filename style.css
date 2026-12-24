@@ -1,0 +1,780 @@
+@font-face{font-family:'Jost';font-style:normal;font-weight:300;font-display:swap;src:url('fonts/jost-latin-300-normal.woff2') format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/jost-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/jost-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Jost';font-style:italic;font-weight:400;font-display:swap;src:url('fonts/jost-latin-400-italic.woff2') format('woff2')}
+    
+/* Letters used in local bird names; each file loads only when such a letter is on the page */
+@font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/jost-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:'Jost';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/jost-latin-ext-500-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:'Noto Local';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/noto-sans-greek-400-normal.woff2') format('woff2');unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:'Noto Local';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/noto-sans-greek-500-normal.woff2') format('woff2');unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:'Noto Local';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/noto-sans-bengali-bengali-400-normal.woff2') format('woff2');unicode-range:U+0964-0965,U+0980-09FE,U+200C-200D}
+@font-face{font-family:'Noto Local';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/noto-sans-bengali-bengali-500-normal.woff2') format('woff2');unicode-range:U+0964-0965,U+0980-09FE,U+200C-200D}
+@font-face{font-family:'Noto Local';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/noto-sans-thai-thai-400-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B}
+@font-face{font-family:'Noto Local';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/noto-sans-thai-thai-500-normal.woff2') format('woff2');unicode-range:U+0E01-0E5B}
+
+/* ================= Variables ================= */
+:root {
+--page-max-width: 1632px;
+--font-main: 'Jost', 'Noto Local', 'Futura', 'Century Gothic', sans-serif;
+--forest: #6a9f69;
+--cream: #faf8f3;
+--accent: #d0572c;
+--active: #d0572c;
+--paper: #faf8f3;
+--paper-2: #efeadc;
+--ink: #1b1d1a;
+--ink-soft: #5b6058;
+--line: rgba(27,29,26,.14);
+--field: rgba(255,255,255,.65);
+--thumb: rgba(27,29,26,.30);
+--footer-bg: #efeadc;
+--track-caps: .14em;
+--ctl-h: 40px;
+--fab: 34px;
+--fab-bottom: 16px;
+--grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html[data-theme="dark"] {
+color-scheme: dark;
+--accent: #e08a63;
+--active: #7fb5a6;
+--paper: #16211f;
+--paper-2: #1d2b28;
+--ink: #e4e9e4;
+--ink-soft: #9fb1ab;
+--line: rgba(228,233,228,.14);
+--field: rgba(255,255,255,.06);
+--thumb: rgba(228,233,228,.32);
+--footer-bg: #0f1817;
+--outer: #0f1817;
+--header-bg: #23453a;
+--num: #70d89a;
+--cream: #16211f;
+--grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.9 0 0 0 0 0.8 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ================= Global ================= */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { min-height: 100%; margin: 0; background-color: #ffffff; }
+body { min-height: 100vh; color: var(--ink); font-size: 16px; line-height: 1.5; font-weight: 400; letter-spacing: .01em; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body, button, input, select, textarea { font-family: var(--font-main); }
+input, select, textarea { font-size: .9375rem; }
+.site-page { width: 100%; max-width: var(--page-max-width); min-height: 100vh; margin: 0 auto; background-color: var(--cream); box-shadow: 0 0 13px 3px rgba(0,0,0,.23); }
+
+/* One heading style for every section title */
+.about-title { margin: 0; color: var(--ink); font-size: 1.1rem; font-weight: 500; letter-spacing: var(--track-caps); text-transform: uppercase; }
+
+/* ================= Header ================= */
+header { display: flex; align-items: center; position: sticky; top: 0; z-index: 3000; min-height: 108px; padding: 0 24px; background: #ffffff; color: #111111; box-shadow: 0 1px 0 rgba(0,0,0,.10); }
+.header-inner { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+header .site-title { margin: 0; line-height: 0; }
+header .site-title img { display: block; height: clamp(34px, 4.4vw, 56px); width: auto; max-width: 100%; }
+header .site-title .logo-dark { display: none; }
+html[data-theme="dark"] header .site-title .logo-light { display: none; }
+html[data-theme="dark"] header .site-title .logo-dark { display: block; }
+.header-nav { display: flex; align-items: center; gap: 38px; }
+.nav-tab { background: transparent; border: none; border-bottom: 2px solid transparent; color: inherit; font-weight: 500; font-size: 17px; line-height: 1; letter-spacing: var(--track-caps); text-transform: uppercase; padding: 10px 3px; cursor: pointer; transition: border-color .2s ease; }
+.nav-tab:hover { border-bottom-color: var(--accent); }
+.nav-tab:focus-visible, .nav-arrow:focus-visible, .center-dot:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+.nav-tab:focus-visible { outline-color: #111111; }
+#themeToggle { font-size: 22px; letter-spacing: 0; }
+
+/* ================= Footer ================= */
+footer { width: 100%; margin: 0; padding: 16px; text-align: center; background: var(--footer-bg) var(--grain); color: var(--ink-soft); border-top: 1px solid var(--line); font-weight: 400; font-size: .875rem; letter-spacing: .06em; }
+footer p { margin: 0; }
+
+/* ================= Info banner ================= */
+#info { text-align: center; padding: 10px; font-size: 16px; background: #f6f6f6; border-top: 1px solid #e6e6e6; border-bottom: 1px solid #e6e6e6; }
+#info:empty { display: none; }
+
+/* ================= Species Explorer ================= */
+
+/* ================= Map tools band ================= */
+
+.menu-list button { display: block; width: 100%; padding: 8px 12px; border: none; border-radius: 8px; background: none; color: inherit; font-family: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.menu-list button:hover, .menu-list button:focus-visible { background: var(--paper-2); outline: none; }
+.menu { position: relative; }
+.menu[hidden] { display: none; }
+.menu-btn { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; background: var(--field); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; font-size: 15px; letter-spacing: .02em; white-space: nowrap; cursor: pointer; }
+.menu-btn::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); opacity: .7; transition: transform .2s ease; }
+.menu-btn[aria-expanded="true"]::after { transform: rotate(225deg) translate(-1px, -1px); }
+.menu-btn:focus-visible { outline: 2px solid rgba(95,143,94,.35); outline-offset: 1px; border-color: #5f8f5e; }
+.menu-label { overflow: hidden; text-overflow: ellipsis; max-width: 34vw; }
+.menu-list { position: absolute; top: 40px; right: 0; z-index: 1500; min-width: 100%; margin: 0; padding: 4px; list-style: none; max-height: 260px; overflow-y: auto; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+.menu-list[hidden] { display: none; }
+.menu-list button { white-space: nowrap; }
+.menu-list button.current { font-weight: 500; }
+
+/* ================= World map ================= */
+#mainPanel { position: relative; width: 100%; margin: 0; padding: 0; overflow: hidden; scroll-margin-top: 120px; }
+
+#map { display: block; width: 100%; height: 60vh; min-height: 500px; margin: 0; padding: 0; border: 0; border-radius: 0; }
+
+.scale { width: 140px; height: 12px; border-radius: 6px; background: linear-gradient(to right, rgb(255,245,0), rgb(255,205,0), rgb(245,165,0), rgb(235,125,0), rgb(220,85,0), rgb(200,45,0), rgb(175,20,0), rgb(145,0,0)); }
+
+/* Country panel and species list */
+
+/* About panel */
+.hamburger-panel[hidden] { display: none !important; }
+.hamburger-panel { position: absolute; overflow-y: auto; background: var(--paper-2) var(--grain); color: var(--ink); border: 1px solid var(--line); padding: 16px; box-shadow: 0 8px 20px rgba(0,0,0,.25); z-index: 9990; display: flex; flex-direction: column; gap: 12px; width: 95%; }
+.about-title { margin-top: 12px; text-align: left; }
+.about-text { margin-top: 8px; font-size: 1rem; font-weight: 400; line-height: 1.65; text-align: left; }
+.about-subtitle { margin-top: 10px; font-size: 1rem; font-weight: 500; letter-spacing: var(--track-caps); text-transform: uppercase; text-align: left; }
+.about-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2px; }
+.about-link { display: inline-block; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--field); color: var(--ink); text-decoration: none; font-size: 14px; letter-spacing: .06em; transition: border-color .2s ease, color .2s ease; }
+.about-link:hover { border-color: var(--accent); color: var(--accent); }
+.about-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ================= Thumbnail gallery ================= */
+.thumbnail-column { display: flex; flex-direction: column; width: 100%; min-width: 0; margin: 0; padding: 0 6px; background: var(--paper-2) var(--grain); border-left: 1px solid var(--line); }
+.thumbnail-controls { position: relative; z-index: 20; display: flex; align-items: center; width: 100%; padding: 4px 6px; gap: 6px; }
+.toolbar-right { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-shrink: 0; }
+#birdSearch { height: 36px; background-color: var(--field); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; }
+#birdSearch::placeholder { color: var(--ink-soft); opacity: 1; }
+.gallery-toggle { display: none; align-items: center; justify-content: center; width: 36px; height: 36px; flex: 0 0 36px; background: transparent; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; font-size: 20px; font-weight: 300; line-height: 1; cursor: pointer; transition: background .2s ease; }
+.gallery-toggle:hover { background: var(--field); }
+#thumbnailPanel { flex: 1 1 auto; min-height: 0; width: 100%; margin: 0; padding: 0; overflow-x: hidden; overflow-y: auto; background: transparent; scrollbar-width: thin; scrollbar-color: var(--thumb) transparent; }
+#thumbnailGallery { width: 100%; margin: 0; background: transparent; }
+.thumbnail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; width: 100%; gap: 5px; padding: 2px 5px 5px 5px; margin: 0; }
+.thumbnail-active { outline: 3px solid var(--active); outline-offset: 1px; }
+#thumbnailGallery img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 4px; }
+#thumbnailPanel::-webkit-scrollbar { width: 8px; }
+#thumbnailPanel::-webkit-scrollbar-track { background: transparent; }
+#thumbnailPanel::-webkit-scrollbar-thumb { background: var(--thumb); border: 2px solid transparent; background-clip: padding-box; border-radius: 10px; }
+#thumbnailPanel::-webkit-scrollbar-thumb:hover { background: var(--ink-soft); background-clip: padding-box; }
+@media (hover: none) { #thumbnailGallery div > div { opacity: 1 !important; transform: translateY(0) !important; } }
+
+.thumbnail-search-button { width: 36px; height: 36px; flex: 0 0 36px; background: transparent; border: none; box-shadow: none; color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+.thumbnail-search-button:hover { opacity: .8; }
+.thumbnail-search-button svg { display: block; pointer-events: none; transform: translateX(-1px); }
+.thumbnail-search-button svg circle, .thumbnail-search-button svg line { stroke: currentColor; }
+.thumbnail-search { flex: 1 1 auto; min-width: 0; height: 36px; padding: 0 16px; letter-spacing: .02em; transition: max-width .25s ease, opacity .25s ease, padding .25s ease; }
+.collapsed-search { width: 0; max-width: 0; padding: 0; border: none; opacity: 0; overflow: hidden; flex: 0 0 0; }
+.thumbnail-search:focus { outline: 2px solid rgba(95,143,94,.35); outline-offset: 1px; border-color: #5f8f5e; }
+
+/* ================= Bird of the day ================= */
+.nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: none; border: none; padding: 8px; font-family: inherit; font-size: 34px; color: rgba(255,255,255,.95); text-shadow: 0 0 4px rgba(40,40,40,.7), 0 0 10px rgba(40,40,40,.5), 1px 1px 4px rgba(0,0,0,.35); cursor: pointer; user-select: none; z-index: 4; transition: transform .15s ease, opacity .15s ease; -webkit-tap-highlight-color: transparent; }
+.nav-arrow:focus:not(:focus-visible) { outline: none; }
+.left-arrow { left: 12px; }
+.right-arrow { right: 12px; }
+.nav-arrow:hover { transform: translateY(-50%) scale(1.08); }
+
+.bird-day-layout { display: grid; grid-template-columns: minmax(0, 22fr) minmax(420px, 12fr); width: 100%; margin: 0; align-items: start; background: var(--cream); scroll-margin-top: 108px; }
+.bird-day-main { width: 100%; min-width: 0; margin: 0; padding: 0; position: relative; background: #444; }
+.bird-day-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; touch-action: pan-y; }
+
+.surprise-btn { position: absolute; z-index: 5; display: inline-flex; align-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 20px; background: rgba(0,0,0,.45); backdrop-filter: blur(4px); color: #fff; font-family: inherit; font-size: 14px; line-height: 1; letter-spacing: .02em; cursor: pointer; transition: background .2s ease, transform .15s ease; -webkit-tap-highlight-color: transparent; }
+.surprise-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.surprise-btn svg { display: block; flex: 0 0 auto; }
+/* Surprise me: bottom right, label grows leftward so the dice stays under the thumb */
+.surprise-btn { bottom: var(--fab-bottom); left: 14px; height: var(--fab); min-width: var(--fab); padding: 0 calc((var(--fab) - 22px) / 2); overflow: hidden; border-color: rgba(0,0,0,.45); border-radius: 999px; background: rgba(255,255,255,.92); color: #222; backdrop-filter: none; }
+.surprise-btn:hover { background: #ffffff; }
+.surprise-label { max-width: 0; opacity: 0; white-space: nowrap; overflow: hidden; transition: max-width .25s ease, opacity .2s ease, margin .25s ease; }
+.surprise-btn:focus-visible .surprise-label, .surprise-btn.show .surprise-label { max-width: 110px; opacity: 1; margin-left: 8px; }
+@media (hover: hover) { .surprise-btn:hover .surprise-label { max-width: 110px; opacity: 1; margin-left: 8px; } }
+/* Full-view button: same round style as Surprise me, on the opposite (right) side */
+.expand-btn { left: auto; right: 14px; }
+.expand-btn[hidden] { display: none; }
+.surprise-btn.rolling svg { animation: diceRoll .5s ease; }
+@keyframes diceRoll { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@media (max-width: 600px) { .surprise-btn { left: 10px; } .expand-btn { left: auto; right: 10px; } :root { --fab: 34px; --fab-bottom: 8px; } }
+
+.bird-day-frame::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 35%; background: linear-gradient(to top, rgba(0,0,0,.55), transparent); pointer-events: none; z-index: 3; }
+.bird-day-image { display: block; width: 100%; height: 100%; object-fit: cover; background: white; transition: opacity .25s ease, transform .25s ease; }
+
+/* Caption bar */
+.bird-caption-bar { position: relative; z-index: 10; display: flex; align-items: center; width: 100%; min-height: 36px; padding: 6px 20px; background: var(--paper-2) var(--grain); color: var(--ink); border-top: 1px solid var(--line); font-size: 18px; font-weight: 500; letter-spacing: .04em; }
+.bird-title-group { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 0 1 auto; }
+.bird-names { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+#dailyBirdCaption { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 18px; line-height: 1.2; }
+.bird-copyright { flex-shrink: 0; margin-left: auto; font-size: 12px; letter-spacing: .04em; color: var(--ink-soft); }
+
+.bird-info-toggle { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 36px; height: 36px; margin: -5px 0; padding: 0; background: none; border: 0; border-radius: 50%; color: var(--ink-soft); cursor: pointer; transition: color .2s ease, background .2s ease; }
+.bird-info-toggle svg, .name-pin svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.bird-info-toggle:hover, .bird-info-toggle.open { color: var(--ink); background: var(--line); }
+.bird-info-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.bird-info-drawer { position: absolute; left: 0; right: 0; bottom: 100%; background: rgba(45,45,45,.72); backdrop-filter: blur(4px); box-shadow: 0 -4px 16px rgba(0,0,0,.15); padding: 5px 12px; border-top: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; justify-content: center; opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .32s ease, transform .32s cubic-bezier(.22,.8,.28,1); z-index: 1; }
+.bird-info-drawer.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+/* Scientific name (or pronunciation) beside the bird's name */
+.bird-sub { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 400; letter-spacing: .01em; line-height: 1.2; color: var(--ink-soft); }
+.is-sci { font-style: italic; }
+/* Countries strip on the photo (gallery and full view): map pin, then the countries. Quiet on purpose. */
+.name-panel { display: flex; align-items: flex-start; gap: 2px; color: #ececec; }
+.name-pin { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 32px; height: 30px; margin: 0; padding: 0; border: 0; border-radius: 15px; background: none; color: inherit; cursor: pointer; }
+.name-pin svg { width: 18px; height: 18px; }
+.name-pin.with-label { width: auto; padding: 0 11px 0 7px; gap: 6px; font: inherit; font-size: 14px; font-weight: 400; letter-spacing: .01em; }
+.name-chips { display: flex; flex-wrap: nowrap; flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.name-chips button, .chip-more { flex: 0 0 auto; min-height: 30px; padding: 0 9px; border: 0; border-radius: 15px; background: none; color: inherit; font: inherit; font-size: 14px; font-weight: 400; letter-spacing: .01em; line-height: 1.2; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; text-decoration: underline; text-decoration-color: rgba(255,255,255,.34); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.name-chips button:hover, .chip-more:hover, .name-pin:hover { color: #fff; background: rgba(255,255,255,.12); }
+.name-chips button[aria-pressed="true"] { color: #fff; background: rgba(255,255,255,.24); text-decoration-color: transparent; }
+.name-pin:focus-visible, .name-chips button:focus-visible, .chip-more:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+/* Opened: never more than two lines high; longer lists scroll, and the last line fades while there is more below */
+.name-chips.all { flex-wrap: wrap; max-height: 60px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.45) transparent; }
+.name-chips.more-below { -webkit-mask-image: linear-gradient(to bottom, #000 62%, rgba(0,0,0,.25)); mask-image: linear-gradient(to bottom, #000 62%, rgba(0,0,0,.25)); }
+@media (hover: none) { .name-chips button, .chip-more, .name-pin { min-height: 35px; } .name-chips.all { max-height: 70px; } .name-chips button:hover:not([aria-pressed="true"]), .chip-more:hover, .name-pin:hover { background: none; } }
+
+.swipe-indicator { position: absolute; left: 50%; bottom: calc(var(--fab-bottom) - 4px); transform: translateX(-50%); display: flex; align-items: center; gap: 6px; z-index: 6; padding: 4px 8px; border-radius: 20px; background: rgba(0,0,0,.20); backdrop-filter: blur(4px); }
+.dot { border-radius: 50%; background: rgba(255,255,255,.35); border: 1px solid rgba(0,0,0,.35); box-shadow: 0 1px 4px rgba(0,0,0,.4); transition: transform .25s ease, opacity .25s ease, background .25s ease; }
+.center-dot { width: var(--fab); height: var(--fab); border-radius: 50%; border: 1px solid rgba(0,0,0,.45); background: rgba(255,255,255,.92); color: #222; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; cursor: pointer; padding: 0; line-height: 1; transition: transform .2s ease, background .2s ease; appearance: none; -webkit-appearance: none; }
+.center-dot:hover { transform: scale(1.08); }
+.center-dot svg { display: block; }
+.center-dot.playing { background: #ffffff; }
+.left-dot, .right-dot { width: 6px; height: 6px; }
+.left-dot.swipe-active, .right-dot.swipe-active { transform: scale(1.8); background: white; border-color: rgba(0,0,0,.55); }
+
+/* ================= Lightbox ================= */
+/* The photo stage and info bar have independent, fixed rows: changing metadata never resizes the photo. */
+:root { --lb-top: 8px; --lb-info: 68px; --lb-gap: 3px; --lb-side: 12px; }
+.lightbox { display: none; position: fixed; inset: 0; width: 100%; height: 100%; background: rgba(0,0,0,.90); flex-direction: column; z-index: 9999; padding: var(--lb-top) 0 0; box-sizing: border-box; }
+.lightbox-close { position: absolute; top: 5px; right: 7px; background: none; border: none; color: #fff; font-size: 34px; line-height: 1; padding: 4px 10px; cursor: pointer; z-index: 20; }
+.lightbox-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.lightbox-col { flex: 1 1 auto; min-height: 0; align-self: center; width: fit-content; min-width: min(100%, 440px); max-width: 100%; display: grid; grid-template-rows: minmax(0, 1fr) var(--lb-info); }
+.lightbox-stage { position: relative; min-height: 0; display: flex; align-items: center; justify-content: center; padding: var(--lb-gap) 0; }
+.lightbox-frame { position: relative; display: inline-flex; max-width: 100%; max-height: 100%; border-radius: 5px; overflow: hidden; touch-action: pan-y; }
+.lightbox-frame::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 35%; background: linear-gradient(to top, rgba(0,0,0,.48), transparent); pointer-events: none; z-index: 3; }
+.lightbox-frame [hidden] { display: none !important; }
+.lightbox-frame .nav-arrow, .lightbox-frame .swipe-indicator { z-index: 6; }
+.lightbox-image { display: block; flex: none; max-width: calc(100vw - 2 * var(--lb-side)); max-height: calc(100vh - var(--lb-info) - 2 * var(--lb-gap) - 8px); max-height: calc(100dvh - var(--lb-info) - 2 * var(--lb-gap) - 8px); object-fit: contain; }
+/* width 0 + min-width 100%: the bar is as wide as the photo and an open country list never stretches it */
+.lightbox-info { width: 0; min-width: 100%; height: var(--lb-info); box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0; text-align: left; color: #fff; overflow: visible; }
+.lightbox-text { flex: 1 1 auto; min-width: 0; }
+.lightbox-title { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.lightbox-name { font-weight: 350; font-size: 21px; line-height: 1.2; letter-spacing: .025em; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 0; flex: 0 1 auto; }
+.lightbox-scientific { font-size: 14px; line-height: 1.25; color: #d2d2d2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+/* Countries under the title. Each one is a button that shows the bird's name there */
+.lightbox-sub { margin-top: 2px; font-size: 13px; line-height: 1.3; color: #cfcfcf; display: flex; align-items: flex-start; min-width: 0; }
+.lightbox-countries.name-chips { flex: 0 1 auto; margin-left: -8px; }
+.lightbox-sub .name-chips button, .lightbox-sub .chip-more { min-height: 26px; padding: 0 8px; font-size: 14px; }
+.lightbox-sub .name-chips.all { max-height: 52px; }
+.lightbox-countries > span { padding: 2px 8px; }
+.lightbox-countries b { font-size: 16px; font-weight: 500; color: #fff; }
+@media (min-width: 701px) and (min-height: 501px) {
+.lightbox-info:has(.name-chips.all) { padding: 0; }
+.lightbox-info:has(.name-chips.all) .lightbox-sub { margin-top: 0; }
+.lightbox-sub .name-chips.all { max-height: 42px; }
+.lightbox-sub .name-chips.all button, .lightbox-sub .name-chips.all + .chip-more { min-height: 21px; line-height: 1.1; font-size: 13px; }
+}
+@media (min-width: 701px) and (hover: none) { /* tablets: one line that scrolls sideways keeps the buttons easy to tap */
+.lightbox-sub .name-chips.all { flex-wrap: nowrap; max-height: none; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; }
+.lightbox-sub .name-chips.all button, .lightbox-sub .name-chips.all + .chip-more { min-height: 35px; }
+}
+.lightbox-meta { flex: 0 0 auto; padding: 4px 0; white-space: nowrap; }
+.lightbox-meta:not(:empty)::before { content: "· "; }
+.lightbox-pager { flex: 0 0 auto; align-self: center; border: 1px solid rgba(255,255,255,.42); border-radius: 16px; padding: 6px 11px; color: #fff; background: rgba(255,255,255,.10); font: 12px/1.2 var(--font-main); cursor: pointer; white-space: nowrap; }
+.lightbox-pager:hover, .lightbox-pager:focus-visible { background: rgba(255,255,255,.22); }
+/* Photo and country popups live inside the photo frame and share one anchor: centred on the photo, just above its control row. */
+.lightbox-photo-grid { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--fab) + var(--fab-bottom) + 12px); z-index: 8; width: max-content; max-width: calc(100% - 24px); max-height: calc(100% - var(--fab) - var(--fab-bottom) - 24px); box-sizing: border-box; padding: 10px 12px; overflow-x: auto; overflow-y: hidden; touch-action: pan-x pan-y; color: #fff; background: rgba(8,10,12,.78); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.35); }
+.lightbox-photo-grid[hidden], .lightbox-country-overlay[hidden] { display: none !important; }
+.lightbox-photo-grid { display: flex; flex-flow: row nowrap; justify-content: flex-start; align-items: center; gap: 7px; }
+.lightbox-photo-grid button { position: relative; flex: 0 0 clamp(56px, 7vw, 92px); width: clamp(56px, 7vw, 92px); aspect-ratio: 4 / 3; border: 2px solid transparent; border-radius: 5px; padding: 0; background: #222; overflow: hidden; cursor: pointer; }
+.lightbox-photo-grid button.active { border-color: #fff; box-shadow: 0 0 0 2px rgba(255,255,255,.4); }
+.lightbox-photo-grid button:focus-visible, .lightbox-pager:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.lightbox-photo-grid img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.lightbox-photo-grid button span { position: absolute; right: 4px; bottom: 3px; color: #fff; font: 10px var(--font-main); text-shadow: 0 1px 3px #000; }
+/* Phones held upright: the other countries, and the photo thumbnails, open in the free space under the photo */
+.lightbox-country-overlay { position: absolute; left: 8px; right: 8px; bottom: 6px; z-index: 8; padding: 4px 6px; color: #ececec; background: rgba(45,45,45,.72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); border-radius: 10px; }
+.lightbox-stage > .lightbox-photo-grid { bottom: 6px; max-height: none; background: rgba(45,45,45,.72); border-color: transparent; box-shadow: none; }
+/* On narrow portrait screens the metadata stacks, but the photo controls stay in the name bar. */
+@media (max-width: 700px) {
+:root { --lb-info: 96px; --lb-side: 0px; --lb-top: 4px; }
+.lightbox-frame { border-radius: 0; }
+.lightbox-info { padding: 7px 14px 9px; gap: 8px; align-items: center; }
+.lightbox-text { align-self: center; }
+.lightbox-title { flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 1px; }
+.lightbox-name { font-size: 19px; }
+.lightbox-scientific { font-size: 13px; }
+.lightbox-sub { margin-top: 1px; font-size: 12px; }
+.lightbox-sub .name-chips button, .lightbox-sub .chip-more { min-height: 34px; }
+.lightbox-pager { padding: 6px 9px; font-size: 11px; }
+.lightbox-photo-grid { max-width: calc(100% - 16px); padding: 8px 10px; }
+.lightbox-photo-grid { gap: 5px; }
+.lightbox-photo-grid button { flex-basis: 64px; width: 64px; }
+}
+/* Landscape / short viewport: a compact two-line bar (name, then countries and place). */
+@media (max-height: 500px) {
+:root { --lb-top: 4px; --lb-info: 42px; --lb-gap: 2px; --lb-side: 12px; }
+.lightbox-close { top: 2px; right: 5px; font-size: 28px; padding: 0 10px; }
+.lightbox-frame { border-radius: 5px; }
+.lightbox-info { flex-direction: row; padding: 0; gap: 10px; }
+.lightbox-title { flex-wrap: nowrap; gap: 8px; }
+.lightbox-name { font-size: 16px; white-space: nowrap; -webkit-line-clamp: 1; }
+.lightbox-scientific { font-size: 12px; }
+/* one line only here, so an opened list scrolls sideways */
+.lightbox-sub { margin-top: 0; font-size: 11px; }
+.lightbox-sub .name-chips button, .lightbox-sub .chip-more { min-height: 22px; font-size: 13px; }
+.lightbox-sub .name-chips.all { flex-wrap: nowrap; max-height: none; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; }
+.lightbox-pager { padding: 5px 9px; }
+}
+@media (max-width: 700px) and (max-height: 500px) {
+.lightbox-info { padding: 0 12px; }
+.lightbox-name { font-size: 15px; }
+.lightbox-scientific { font-size: 11px; }
+}
+.photo-badge { position: absolute; top: 5px; right: 5px; padding: 1px 6px; border-radius: 10px; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; line-height: 16px; pointer-events: none; }
+
+/* ================= Dark mode ================= */
+html[data-theme="dark"], html[data-theme="dark"] body { background-color: var(--outer); }
+html[data-theme="dark"] .site-page { box-shadow: 0 0 13px 3px rgba(0,0,0,.6); }
+html[data-theme="dark"] header { background: var(--header-bg); color: var(--ink); box-shadow: 0 1px 0 rgba(255,255,255,.10); }
+html[data-theme="dark"] .nav-tab:focus-visible { outline-color: var(--ink); }
+html[data-theme="dark"] #info { background: var(--paper-2); border-color: var(--line); color: var(--ink); }
+
+html[data-theme="dark"] .bird-day-main { background: var(--outer); }
+
+/* ================= Responsive ================= */
+@media (max-width: 1024px) {
+.bird-day-layout { grid-template-columns: 1fr; }
+.thumbnail-column { border-left: 0; border-top: 1px solid var(--line); }
+#thumbnailPanel { max-height: 250px; overscroll-behavior: contain; scrollbar-gutter: stable; transition: max-height .35s ease, opacity .25s ease; }
+#thumbnailPanel.collapsed { max-height: 0 !important; height: 0 !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; opacity: 0; overflow: hidden; }
+.thumbnail-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0 5px 5px 5px; }
+.gallery-toggle { display: flex; }
+#mainPanel { display: flex; flex-direction: row; align-items: stretch; }
+
+#map { height: 65vh; min-height: 450px; }
+
+}
+@media (max-width: 768px) {
+.header-nav { gap: 14px; }
+#thumbnailGallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 8px; }
+#thumbnailPanel { max-height: 180px; }
+
+.about-text { margin-top: 6px; }
+.thumbnail-search { flex: 1 1 100%; }
+.toolbar-right { flex-shrink: 1; }
+}
+@media (max-width: 700px) {
+input, select, textarea { font-size: 16px; } /* stops iOS zoom */
+header { min-height: 0; padding: 10px 12px; }
+.header-inner { flex-direction: column; gap: 5px; }
+header .site-title img { height: 30px; }
+.nav-tab { font-size: 14px; letter-spacing: .06em; }
+#themeToggle { font-size: 18px; }
+.bird-caption-bar { padding: 6px 12px; min-height: 54px; gap: 8px; }
+.bird-title-group { flex: 1 1 0; min-width: 0; }
+.bird-names { flex-direction: column; align-items: flex-start; gap: 1px; }
+.bird-sub { max-width: 100%; font-size: 13px; }
+.bird-info-toggle { width: 40px; height: 40px; }
+#dailyBirdCaption { font-size: 16px; line-height: 1.2; white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bird-copyright { flex: 0 0 auto; margin-left: 0; font-size: 11px; letter-spacing: .02em; text-align: right; white-space: nowrap; }
+}
+@media (max-width: 600px) {
+.nav-arrow { font-size: 30px; }
+.left-arrow { left: 8px; }
+.right-arrow { right: 8px; }
+
+}
+@media (max-width: 480px) {
+#thumbnailGallery { gap: 4px; padding: 4px; }
+#thumbnailGallery div > div { font-size: 11px !important; padding: 2px 4px !important; }
+#thumbnailPanel { max-height: 160px; }
+.thumbnail-search { padding-inline: 12px; }
+}
+/* Persistent country list; bottom sheet-inspired layout on small screens. */
+#mapTools{scroll-margin-top:110px;background:var(--paper)}
+.bird-map-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;border-top:1px solid var(--line)}
+#mapStage{position:relative;min-width:0}#map{height:660px;min-height:0;background:#d9e9ee}
+#birdSidebar{height:660px;display:flex;flex-direction:column;padding:22px;background:var(--paper);border-left:1px solid var(--line);min-width:0}
+
+#birdListBody{display:flex;flex-direction:column;min-height:0;flex:1}#birdListBody>label{font-size:12px;margin-bottom:6px;color:var(--ink-soft)}
+.sidebar-search{display:flex;align-items:center;border:1px solid var(--line);border-radius:7px;background:var(--paper-2)}#mapSearch{width:100%;min-width:0;height:46px;padding:10px 12px;border:0;background:transparent;color:var(--ink);border-radius:7px;font-size:16px}#mapSearchClear{border:0;background:none;color:var(--ink);font-size:24px;width:40px;height:44px;cursor:pointer}
+#countryMatches{display:flex;gap:6px;flex-wrap:wrap;max-height:100px;overflow:auto}#countryMatches:empty{display:none}#countryMatches button{border:1px solid var(--line);border-radius:20px;background:var(--paper-2);color:var(--ink);padding:9px 12px;margin-top:8px;cursor:pointer}
+#birdListCount{font-size:13px;color:var(--ink-soft);padding:12px 0;margin:0;border-bottom:1px solid var(--line)}#birdListRows{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain}
+.bird-list-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.bird-list-row img{width:48px;height:48px;border-radius:6px;object-fit:cover;background:var(--paper-2)}.bird-list-row button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;padding:0;min-height:48px}.bird-list-row strong{font-size:15px;font-weight:500}.bird-list-row small{display:block;font-size:12px;font-style:italic;color:var(--ink-soft)}.bird-list-row .no-photo{width:48px;height:48px;background:var(--paper-2);border-radius:6px;display:grid;place-items:center;color:var(--ink-soft)}
+
+#birdGlobe{position:absolute;inset:0;background:#deedf2;z-index:600}#birdGlobe[hidden], #globeZoom[hidden], #mapSearchClear[hidden] {display:none}#birdGlobe svg{width:100%;height:100%;touch-action:none}#birdGlobe p{position:absolute;bottom:8px;left:12px;right:12px;text-align:center;font-size:12px;color:#324e59;pointer-events:none}#globeZoom{position:absolute;top:12px;right:12px;z-index:800;display:grid;gap:3px}#globeZoom button{min-width:44px;min-height:44px;border:1px solid #bdcacc;border-radius:4px;background:#fff;color:#243a40;cursor:pointer;font-size:20px}#mapMessage{position:absolute;bottom:35px;left:12px;max-width:75%;z-index:850;background:var(--paper);color:var(--ink);font-size:12px;margin:0;border-radius:4px}#mapMessage:not(:empty){padding:8px}
+@media(max-width:760px){.bird-map-layout{display:flex;flex-direction:column}#mapTools{scroll-margin-top:85px}#map{height:48svh;min-height:290px;max-height:460px}#birdSidebar{position:relative;z-index:900;height:auto;max-height:none;padding:0 16px 16px;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;margin-top:-12px;box-shadow:0 -4px 16px #0001}#birdListRows{max-height:48svh;min-height:160px}#birdSidebar.collapsed #birdListBody{display:none}#birdGlobe p{bottom:18px;font-size:11px}.scale{width:90px}.bird-list-row button{min-height:52px}}
+@media(prefers-reduced-motion:reduce){#mapTools *{scroll-behavior:auto!important;transition:none!important}}
+
+header{position:relative;top:auto}#mapTools,#mainPanel{scroll-margin-top:0}
+#mapStage{min-width:0;width:100%}#map{display:block!important;width:100%!important;visibility:visible!important}
+@media(max-width:760px){
+#mainPanel.bird-map-layout{display:block;position:relative;height:88svh;min-height:540px;max-height:960px;overflow:hidden;isolation:isolate}
+#mapStage{position:absolute;inset:0;height:100%;z-index:0}#map{height:100%!important;min-height:0!important;max-height:none!important}#birdGlobe{bottom:0}
+#birdSidebar{position:absolute;left:0;right:0;bottom:0;width:100%;height:42%;min-height:240px;max-height:calc(100% - 150px);margin:0;z-index:900;padding:0 14px max(10px,env(safe-area-inset-bottom));overflow:hidden;border-radius:18px 18px 0 0;box-shadow:0 -5px 24px #0002;transition:height .2s ease}
+#birdSidebar[data-sheet=expanded]{height:76%;min-height:240px}#birdSidebar[data-sheet=peek]{height:210px;min-height:210px}
+
+#birdListBody{min-height:0;overflow:hidden}#birdListBody>label{display:none}.sidebar-search{flex-shrink:0}#mapSearch{height:43px}#birdListCount{padding:9px 0;flex-shrink:0;font-size:12px}#birdListRows{min-height:0;max-height:none;flex:1;overflow:auto;-webkit-overflow-scrolling:touch}#countryMatches{flex-shrink:0;max-height:88px}#birdSidebar[data-sheet=peek] #birdListRows {display:none}
+#birdGlobe p{top:62px;bottom:auto;font-size:10px;right:65px;text-align:left}.scale{width:75px}#mapMessage{top:78px;bottom:auto;max-width:70%;font-size:11px}
+}
+#birdGlobe{z-index:1100}#globeZoom {z-index:1200}#mapMessage{z-index:1250}
+#globeZoom{box-shadow:0 2px 10px #203b4020;border-radius:6px;overflow:hidden;gap:0}
+#globeZoom button{border-radius:0;border:0;border-bottom:1px solid #e0e8e8;font-size:22px;transition:background .15s}
+#globeZoom button:hover{background:#edf4f3}#globeZoom button:disabled{color:#a4b1b1;cursor:default;background:#f4f7f7}
+#globeZoom button:focus-visible {outline:2px solid #5d8c81;outline-offset:-3px}
+
+#birdGlobe svg{cursor:grab}#birdGlobe svg:active{cursor:grabbing}
+
+/* One renderer, one set of controls, and a compact journal. */
+#mapStage{height:660px;overflow:hidden;background:#deedf2}
+#birdGlobe{display:block;inset:0;background:radial-gradient(ellipse at 50% 48%,#f3f9fa 0,#dcecf1 72%)}
+html[data-theme=dark] #mapStage,html[data-theme=dark] #birdGlobe{background-color:#08121e;background-image:radial-gradient(circle at 12% 18%,#bacbdc 0 1px,transparent 1.4px),radial-gradient(circle at 80% 26%,#8ca7bd 0 .8px,transparent 1.3px),radial-gradient(circle at 72% 78%,#9fb0c4 0 .7px,transparent 1.2px),radial-gradient(ellipse at 45% 50%,#20364d 0,#0b1928 62%,#070f19 100%)}
+#speciesLegend{position:absolute;left:16px;bottom:18px;z-index:1200;background:rgba(250,252,251,.92);color:#324342;padding:9px 12px;border:1px solid #bbc9c644;border-radius:7px;box-shadow:0 2px 10px #1232;pointer-events:none}
+.legend-title{display:block;font-size:11px;margin-bottom:5px}.legend-ramp{display:flex;align-items:center;gap:7px;font:10px var(--font-main)}#speciesLegend .scale{width:112px;height:8px;opacity:1}
+html[data-theme=dark] #speciesLegend{background:#152432e8;color:#dce8e9;border-color:#64778655}
+html[data-theme=dark] #globeZoom button{background:#172838;color:#e0eaeb;border-color:#3c4e5a}html[data-theme=dark] #globeZoom button:hover{background:#293e4e}html[data-theme=dark] #globeZoom button:disabled{background:#132230;color:#72838e}
+#globeHome{font-size:11px!important;min-height:36px!important}#retryGlobe{position:absolute;left:18px;top:72px;z-index:1300;padding:10px 16px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:5px;cursor:pointer}#retryGlobe[hidden]{display:none}
+
+#birdListCount{font-size:12px;padding:9px 0}#mapMessage{top:20px;bottom:auto;left:18px}
+footer{font-size:11px;letter-spacing:.02em;padding:14px 12px}footer a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){
+#mainPanel.bird-map-layout{height:90svh;min-height:520px;max-height:960px}#mapStage{height:100%}
+#birdSidebar{height:55%;min-height:270px;max-height:calc(100% - 130px);padding-left:13px;padding-right:13px}
+#birdSidebar[data-sheet=expanded]{height:79%;min-height:270px}#birdSidebar[data-sheet=peek]{height:164px;min-height:164px}
+
+#birdListBody>label{display:none}#mapSearch{height:40px;font-size:16px}#mapSearchClear{height:40px}#birdListCount{padding:7px 0;font-size:11px}
+.bird-list-row{padding:8px 0;gap:9px}.bird-list-row img,.bird-list-row .no-photo{width:40px;height:40px}.bird-list-row button{min-height:44px;gap:9px}.bird-list-row strong{font-size:14px}.bird-list-row small{font-size:11px}
+#speciesLegend{top:12px;left:12px;bottom:auto;padding:7px 9px;border-radius:6px;box-shadow:0 1px 6px #1232}.legend-title{font-size:9px;margin-bottom:4px}.legend-ramp{font-size:9px;gap:5px}#speciesLegend .scale{width:78px;height:7px}
+#globeZoom{top:12px;right:10px}#globeZoom button{min-height:38px;min-width:40px}#mapMessage{top:68px;left:12px;max-width:75%}#retryGlobe{top:113px;left:12px}
+}
+
+@media(max-width:760px){#globeZoom #globeHome{display:none}#globeZoom button{min-height:40px}}
+
+.map-breadcrumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;pointer-events:auto}
+.map-breadcrumb button{background:transparent;border:0;padding:5px 0;color:inherit;font:inherit;cursor:pointer;min-height:28px}.map-breadcrumb button:disabled{cursor:default;font-weight:500;color:inherit}.map-breadcrumb button:not(:disabled):hover{text-decoration:underline}.map-breadcrumb #crumbCountry:before,.map-breadcrumb #crumbRegion:before{content:'›';margin-right:6px;opacity:.6}#crumbCountry[hidden],#crumbRegion[hidden]{display:none}
+
+#speciesLegend{top:auto;left:auto;right:16px;bottom:16px}
+#mapMessage{top:84px}#retryGlobe{top:124px}
+footer p:first-child{white-space:nowrap}
+@media(max-width:760px){.map-breadcrumb{font-size:10px;gap:4px}.map-breadcrumb button{min-height:24px;padding:3px 0}#speciesLegend{top:auto;left:auto;right:11px;bottom:calc(55% + 10px);padding:5px 7px}.legend-title{font-size:8px;margin-bottom:3px}#speciesLegend .scale{width:64px;height:6px}.legend-ramp{font-size:8px;gap:4px}#mapMessage{top:70px}#retryGlobe{top:110px}}
+
+/* Keep photographs and globe in one continuous page. */
+#photoPanel,#mapTools{scroll-margin-top:12px}
+@media(max-width:760px){
+ #mainPanel.bird-map-layout{height:100svh;min-height:520px;max-height:960px}
+ #birdSidebar{height:46%;min-height:0;max-height:58%}
+ #birdSidebar[data-sheet=expanded]{height:58%;min-height:0}
+ #birdSidebar[data-sheet=peek]{height:150px;min-height:0}
+
+ #speciesLegend{bottom:calc(46% + 10px)}
+
+}
+
+/* Minimal species panel: one search, one count, one location trail. */
+
+#birdListCount{padding:9px 0;font-size:11px}
+@media(max-width:760px){#birdSidebar[data-sheet=peek]{height:132px}}
+
+/* A quiet transition from photographs to the explorer. */
+#mapTools{border-top:5px solid var(--paper-2);box-shadow:0 -1px 0 var(--line)}
+
+#birdListCount{border:0;padding:2px 0 0;margin:0;font:11px var(--font-main);color:var(--ink-soft)}
+footer{border-top:1px solid var(--line);padding:18px 16px;text-align:center;color:var(--ink-soft)}
+footer .footer-line{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:0;font-size:11px;white-space:normal}
+
+@media(max-width:760px){
+ #globeZoom{display:grid;grid-template-columns:34px 34px;gap:0;right:10px;top:10px;width:68px}
+ #globeZoom button{min-width:0;min-height:32px!important;height:32px;padding:0;font-size:19px}
+ #globeZoom #globeHome {display:block;grid-column:1 / -1;min-height:30px!important;height:30px;font-size:10px!important;padding:0;border-bottom:1px solid var(--line)}
+ #globeZoom #globeHome{border-bottom:0}
+
+ #birdListCount{font-size:10px;padding-top:0}
+ #birdSidebar[data-sheet=peek]{height:104px;min-height:104px}
+ #birdSidebar[data-sheet=peek] #birdListBody{display:none}
+
+ footer{padding:14px 12px}
+}
+
+.about-credits{border-top:1px solid var(--line);margin-top:22px;padding-top:2px}
+.about-credits p{font-size:12px;line-height:1.6;margin:5px 0;color:var(--ink-soft)}
+
+@media(max-width:760px){
+ #mainPanel.bird-map-layout{height:calc(100svh - 20px);min-height:0;max-height:none}
+ #mapTools{scroll-margin-top:8px}
+ #birdGlobe svg{touch-action:pan-y}
+
+}
+
+#pageScroll{display:none}
+@media(max-width:760px){
+ body{padding-right:20px}
+ #birdGlobe svg{touch-action:none}
+ #pageScroll{display:block;position:fixed;right:0;top:max(12px,env(safe-area-inset-top));bottom:max(12px,env(safe-area-inset-bottom));width:20px;z-index:5000;touch-action:none;user-select:none;cursor:pointer}
+ #pageScroll[hidden]{display:none}
+ #pageScroll:before{content:'';position:absolute;left:9px;top:0;bottom:0;width:2px;background:var(--line);border-radius:6px;opacity:.55}
+ #pageScrollThumb{position:absolute;top:0;left:6px;width:8px;min-height:44px;background:var(--ink-soft);opacity:.6;border-radius:8px;pointer-events:auto}
+ #pageScroll.dragging #pageScrollThumb,#pageScroll:focus-visible #pageScrollThumb{opacity:1;background:var(--forest)}
+ #pageScroll:focus-visible{outline:1px solid var(--forest);outline-offset:-2px;border-radius:8px}
+ #thumbnailPanel,#birdListRows{scrollbar-width:thin;overscroll-behavior-y:auto}
+ #thumbnailPanel::-webkit-scrollbar,#birdListRows::-webkit-scrollbar{width:3px}
+
+ 
+ 
+ #birdListCount{grid-column:1;grid-row:2}
+ #birdSidebar[data-sheet=peek]{height:66px;min-height:66px}
+}
+
+/* Quiet mobile rail, compact globe controls and a familiar drawer handle. */
+#globeZoom{top:auto;bottom:16px;right:12px}
+#speciesLegend{top:16px;right:12px;bottom:auto;left:auto}
+#globeHome svg{display:block;width:18px;height:18px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.5;pointer-events:none}
+
+@media(max-width:760px){
+ body{padding-right:24px}
+ #pageScroll{width:24px}
+ #pageScroll:before{left:11px;opacity:.3}
+ #pageScrollThumb{left:11px;width:2px;opacity:.28;transition:width .16s ease,left .16s ease,opacity .25s ease}
+ #pageScroll.active #pageScrollThumb,#pageScroll.dragging #pageScrollThumb,#pageScroll:focus-visible #pageScrollThumb{left:9px;width:6px;opacity:.85}
+ #globeZoom{grid-template-columns:34px;width:34px;top:auto;bottom:calc(46% + 10px);right:10px}
+ #globeZoom button,#globeZoom #globeHome{width:34px;min-width:34px;height:32px;min-height:32px!important;padding:0}
+ #globeZoom #globeHome{display:block;grid-column:auto}
+ #speciesLegend{top:10px;right:10px;bottom:auto;left:auto}
+
+ 
+
+ 
+ #birdSidebar[data-sheet=peek]{height:78px;min-height:78px}
+}
+@media(hover:hover) and (max-width:760px){#pageScroll:hover #pageScrollThumb{left:9px;width:6px;opacity:.85}}
+@media(prefers-reduced-motion:reduce){#pageScrollThumb{transition:none}}
+
+/* One shared explorer header; map and species list have stable containers. */
+#mapTools{border:1px solid var(--line);border-top:5px solid var(--paper-2);border-radius:8px;overflow:hidden;background:var(--paper)}
+.explorer-heading{padding:20px 22px 16px;background:var(--paper-2);border-bottom:1px solid var(--line)}
+.explorer-heading h2{margin:0 0 7px;font-size:23px;font-weight:400;letter-spacing:.02em}
+
+#mainPanel.bird-map-layout{border-top:0}
+#birdSidebar{padding-top:20px}
+#speciesLegend{top:auto;bottom:12px;left:12px;right:auto}
+#globeZoom{top:auto;bottom:12px;right:12px}
+@media(max-width:760px){
+ .explorer-heading{padding:14px 13px 11px}
+ .explorer-heading h2{font-size:20px;margin-bottom:3px}
+
+ #mainPanel.bird-map-layout{display:block;height:auto;min-height:0;max-height:none;overflow:visible;container-type:inline-size}
+ #mapStage{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1 / 1;overflow:hidden}
+ #birdSidebar{position:relative;inset:auto;width:100%;height:85vw;height:85cqw;min-height:0;max-height:none;margin:0;padding:12px 13px;border-radius:0;border-top:1px solid var(--line);box-shadow:none;transition:none}
+ #speciesLegend{top:auto;bottom:12px;left:12px;right:auto}
+ #globeZoom{top:auto;bottom:12px;right:12px}
+ #birdListBody{height:100%;min-height:0}
+ #mapMessage{top:14px}#retryGlobe{top:55px}
+}
+
+/* Use the page's established section typography and control palette. */
+.explorer-heading{padding:13px 20px 11px;background:var(--paper-2) var(--grain);color:var(--ink)}
+.explorer-heading h2{margin:0 0 5px;font-family:var(--font-main);font-size:1.1rem;font-weight:500;line-height:1.4;letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--ink)}
+
+#globeZoom{border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 8px #00000012;background:var(--paper)}
+#globeZoom button,html[data-theme=dark] #globeZoom button{background:var(--paper);color:var(--ink);border:0;border-bottom:1px solid var(--line);font-family:var(--font-main)}
+#globeZoom button:hover,html[data-theme=dark] #globeZoom button:hover{background:var(--paper-2)}
+#globeZoom button:disabled,html[data-theme=dark] #globeZoom button:disabled{background:var(--paper);color:var(--ink-soft);opacity:.45}
+#globeZoom button:focus-visible{outline:2px solid var(--active);outline-offset:-3px}
+#globeZoom #globeHome{border-bottom:0}
+#speciesLegend,html[data-theme=dark] #speciesLegend{background:var(--paper);color:var(--ink-soft);border:1px solid var(--line);box-shadow:0 1px 6px #0000000d}
+@media(max-width:760px){
+ body{padding-right:0}
+ #pageScroll{background:transparent;border:0;box-shadow:none}
+ #pageScroll:before{display:none}
+ #pageScrollThumb{left:19px;width:2px}
+ #pageScroll.active #pageScrollThumb,#pageScroll.dragging #pageScrollThumb,#pageScroll:focus-visible #pageScrollThumb{left:17px;width:6px}
+ #pageScroll:focus-visible{outline:none}#pageScroll:focus-visible #pageScrollThumb{outline:1px solid var(--active);outline-offset:1px}
+ .explorer-heading{padding:11px 14px 9px}
+ .explorer-heading h2{font-size:1.1rem;margin-bottom:3px}
+
+ 
+ #mapStage{aspect-ratio:auto;height:calc(100vw + 64px);height:calc(100cqw + 64px)}
+ #globeZoom{right:28px}
+ #speciesLegend{left:12px}
+}
+@media(hover:hover) and (max-width:760px){#pageScroll:hover #pageScrollThumb{left:17px;width:6px}}
+
+/* Search, location, count, results: one clear hierarchy. */
+.explorer-heading{padding:12px 20px}
+.explorer-heading h2{margin:0}
+.species-context{flex-shrink:0;padding:10px 0 9px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.species-context .map-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;color:var(--ink);font-family:var(--font-main);font-size:14px;font-weight:500;line-height:1.35}
+.species-context .map-breadcrumb button{font:inherit;min-height:26px;padding:2px 0;color:var(--ink-soft)}
+.species-context .map-breadcrumb button:disabled{color:var(--ink)}
+.species-context #birdListCount{margin:3px 0 0;padding:0;font-family:var(--font-main);font-size:12px;line-height:1.4;color:var(--ink-soft);border:0}
+#exploreTab{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:760px){
+ .explorer-heading{padding:11px 14px}
+ .explorer-heading h2{margin:0}
+ #birdSidebar{padding-top:11px}
+ .species-context{padding:8px 0}
+ .species-context .map-breadcrumb{font-size:14px}
+ .species-context #birdListCount{font-size:11px;margin-top:2px}
+ #exploreTab{max-width:120px}
+}
+
+/* Keep the photo-to-map transition quiet, without a second title band. */
+.thumbnail-column{padding-bottom:12px}
+.bird-caption-bar{border-bottom:1px solid var(--line)}
+#mapTools{border-top:1px solid var(--line);border-radius:0;box-shadow:none}
+.surprise-btn,.center-dot,.center-dot.playing,.nav-arrow{background:var(--paper);color:var(--ink);border:1px solid var(--line);text-shadow:none;box-shadow:0 1px 6px #0002}
+.surprise-btn:hover,.center-dot:hover,.nav-arrow:hover{background:var(--paper-2);color:var(--ink)}
+.nav-arrow{border-radius:6px;padding:5px 8px;font-size:26px}
+.surprise-btn:focus-visible,.center-dot:focus-visible,.nav-arrow:focus-visible{outline:2px solid var(--active);outline-offset:3px}
+#globeCountry svg{display:block;width:18px;height:18px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#globeCountry[hidden]{display:none!important}
+@media(min-width:761px){
+ #mapStage,#birdSidebar{height:560px}
+ #globeZoom{top:12px;bottom:auto;right:12px}
+ #speciesLegend{top:auto;bottom:12px;left:auto;right:12px}
+}
+@media(max-width:760px){
+ .thumbnail-column{padding-bottom:10px}
+ #globeCountry{width:34px;min-width:34px;height:32px;min-height:32px!important;padding:0}
+}
+
+/* Light-touch photo controls, using the filter control's subtle border. */
+.nav-arrow,.nav-arrow:hover{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none;text-shadow:none}
+.surprise-btn,.surprise-btn:hover{background:transparent;color:var(--ink);box-shadow:none;backdrop-filter:none;border-color:var(--line)}
+
+/* Photo overlays need contrast against the image, independently of page theme. */
+html:not([data-theme="dark"]) .nav-arrow,
+html:not([data-theme="dark"]) .nav-arrow:hover,
+html:not([data-theme="dark"]) .surprise-btn,
+html:not([data-theme="dark"]) .surprise-btn:hover{color:#fff;background:transparent;border-color:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.16)}
+html:not([data-theme="dark"]) .nav-arrow{ text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 1px #000 }
+html:not([data-theme="dark"]) .surprise-btn svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.85))}
+html:not([data-theme="dark"]) .surprise-label{text-shadow:0 1px 3px rgba(0,0,0,.85)}
+
+/* One tooltip for every icon button; same look as the one on the map. Mouse and keyboard only. */
+#tip{position:fixed;left:0;top:0;z-index:10020;pointer-events:none;max-width:min(260px,calc(100vw - 16px));padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);box-shadow:0 4px 18px #0002;font-family:var(--font-main);font-size:13px;line-height:1.35;opacity:0;transition:opacity .12s ease}
+#tip.on{opacity:1}#tip[hidden]{display:none}
+#regionTooltipCountry:empty{display:none}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}}
+#regionTooltip{position:absolute;z-index:1400;pointer-events:none;max-width:calc(100% - 16px);width:max-content;padding:10px 13px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);box-shadow:0 4px 18px #0002;font-family:var(--font-main);line-height:1.35}
+#regionTooltip[hidden]{display:none}
+#regionTooltipCountry{display:block;font-size:10px;letter-spacing:.05em;color:var(--ink-soft);margin-bottom:3px}
+#regionTooltipName{display:block;font-size:14px;font-weight:500;max-width:210px;white-space:normal}
+#regionTooltipCount{display:block;font-size:11px;color:var(--ink-soft);margin-top:5px}
+#birdGlobe .region:focus{outline:none !important;box-shadow:none !important}
+.bird-list-row~p,#birdListRows>p{padding:15px 0;color:var(--ink-soft);font-size:13px;line-height:1.6}
+
+/* Desktop explorer fills more of the viewport while allowing for its heading and footer. */
+@media(min-width:761px){
+ #mapStage,#birdSidebar{height:clamp(560px,calc(100svh - 104px),860px)}
+}
+
+/* Map pins: one per country where the chosen bird was seen */
+.bird-pin{cursor:pointer;outline:none}.bird-pin path{fill:#c24a20;stroke:#fff;stroke-width:2}.bird-pin circle{fill:#fff}
+.bird-pin.hot path{fill:#1b1d1a}.bird-pin:focus-visible path{stroke:#1b1d1a;stroke-width:3}
+.pin-label rect{fill:#1b1d1a}.pin-label text{fill:#fff;font-size:14px;font-family:var(--font-main)}.pin-label{pointer-events:none}
+.pin-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;padding:7px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.pin-row:hover,.pin-row.hot{background:var(--paper-2)}.pin-row span{color:var(--ink-soft);text-align:right}
+.pin-row:focus-visible{outline:2px solid var(--active);outline-offset:-2px}
+
+/* Quiet, theme-aware visit total; absent when the service is unavailable. */
+.footer-visits{font-size:11px;color:var(--ink);font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.footer-visits::before{content:"·";margin-right:10px;opacity:.6}
+.footer-visits[hidden]{display:none}
+.about-privacy p{font-size:12px;line-height:1.65;color:var(--ink-soft)}
+
+/* ================= Likes ================= */
+.like-btn { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding: 4px 8px; background: none; border: 1px solid transparent; border-radius: 999px; color: var(--ink-soft); font: inherit; font-size: 14px; font-weight: 500; letter-spacing: .02em; line-height: 1; cursor: pointer; transition: color .2s ease, border-color .2s ease; -webkit-tap-highlight-color: transparent; }
+.like-btn svg { display: block; fill: none; stroke: currentColor; transition: fill .2s ease; }
+.like-btn:hover:not(:disabled) { color: var(--accent); border-color: var(--line); }
+.like-btn[aria-pressed="true"] { color: var(--accent); }
+.like-btn[aria-pressed="true"] svg { fill: currentColor; }
+.like-btn:disabled { opacity: .45; cursor: default; }
+.like-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.like-btn.pop svg { animation: likePop .35s ease; }
+@keyframes likePop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.like-count { font-variant-numeric: tabular-nums; }
+.like-count:empty { display: none; }
+.like-btn + .bird-copyright { margin-left: 12px; }
+/* Heart on the photo, bottom right: a soft dark pill with a white outline that fills coral when liked */
+.lightbox-like { position: absolute; right: 14px; bottom: var(--fab-bottom); z-index: 6; }
+.lightbox .like-btn { margin-left: 0; height: var(--fab); min-width: var(--fab); padding: 0 12px; justify-content: center; color: #ffffff; background: rgba(0,0,0,.38); backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,.55); box-shadow: 0 1px 6px rgba(0,0,0,.35); }
+.lightbox .like-btn svg { filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
+.lightbox .like-btn:hover:not(:disabled) { color: #ffffff; background: rgba(0,0,0,.55); border-color: #ffffff; }
+.lightbox .like-btn[aria-pressed="true"] { color: #ff7a66; border-color: rgba(255,122,102,.9); }
+@media (max-width: 600px) { .lightbox-like { right: 10px; } }
+@media (prefers-reduced-motion: reduce) { .like-btn.pop svg { animation: none; } }
+
+/* ================= Feedback panel ================= */
+.fb-form { display: flex; flex-direction: column; gap: 12px; margin: 0; }
+.fb-label { display: block; margin-bottom: 4px; font-size: .8125rem; letter-spacing: .04em; color: var(--ink-soft); text-align: left; }
+.fb-input, .fb-text { width: 100%; padding: 10px 14px; background: var(--field); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; font-family: inherit; letter-spacing: .02em; }
+.fb-text { min-height: 120px; resize: vertical; line-height: 1.5; }
+.fb-input:focus, .fb-text:focus { outline: 2px solid rgba(95,143,94,.35); outline-offset: 1px; border-color: #5f8f5e; }
+.fb-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.fb-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.fb-send { padding: 9px 22px; border: 1px solid var(--accent); border-radius: 999px; background: var(--accent); color: #fff; font-family: inherit; font-size: 14px; letter-spacing: .06em; cursor: pointer; transition: opacity .2s ease; }
+.fb-send:hover:not(:disabled) { opacity: .88; }
+.fb-send:disabled { opacity: .55; cursor: default; }
+.fb-send:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+html[data-theme="dark"] .fb-send { color: #16211f; }
+.fb-status { font-size: .875rem; color: var(--ink-soft); text-align: left; }
+.fb-status a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.fb-contact { margin-top: 4px; padding-top: 14px; border-top: 1px solid var(--line); }
+.fb-contact .about-subtitle { margin-top: 0; }
+.fb-contact .about-links { margin-top: 8px; }
+.fb-note { margin: 0; font-size: 12px; line-height: 1.5; color: var(--ink-soft); text-align: left; }
+/* ===== Photo overlay icons: dice, full view and heart are bare icons of one size (no circle); the slideshow circle is smaller ===== */
+:root { --icon: 26px; }
+.surprise-btn { min-width: var(--fab); padding: 0 calc((var(--fab) - var(--icon)) / 2); }
+.surprise-btn svg, .lightbox .like-btn svg { width: var(--icon); height: var(--icon); }
+html .surprise-btn, html .surprise-btn:hover, html .lightbox .like-btn, html .lightbox .like-btn:hover:not(:disabled) {
+background: transparent !important; border-color: transparent !important; box-shadow: none !important; backdrop-filter: none !important; }
+html .surprise-btn, html .surprise-btn:hover, html .lightbox .like-btn:not([aria-pressed="true"]), html .lightbox .like-btn:not([aria-pressed="true"]):hover:not(:disabled) { color: #ffffff; }
+html .lightbox .like-btn { padding: 0 calc((var(--fab) - var(--icon)) / 2); gap: 4px; }
+.surprise-btn svg, .lightbox .like-btn svg { filter: drop-shadow(0 1px 2px rgba(0,0,0,.75)) drop-shadow(0 0 5px rgba(0,0,0,.35)); transition: transform .15s ease; }
+.surprise-btn:hover svg, .lightbox .like-btn:hover:not(:disabled) svg { transform: scale(1.12); }
+.surprise-label, .lightbox .like-count { text-shadow: 0 1px 3px rgba(0,0,0,.85); }
+.center-dot svg { width: 15px; height: 15px; }
+html .nav-arrow { font-size: 24px; padding: 5px 7px; } /* arrows scaled to sit with the smaller slideshow circle */
+
+/* ================= TYPE SCALE =================
+   One typeface (Jost) in six sizes. Everything on the page uses one of these; nothing is smaller than 12px.
+   12 captions and counts · 13 secondary text · 14 controls · 16 reading text · 18 bird name and headings · 20 name in the full view */
+:root { --t-caption: 12px; --t-small: 13px; --t-control: 14px; --t-body: 16px; --t-title: 18px; --t-display: 20px; }
+.legend-title, .legend-ramp, .photo-badge, .bird-copyright, footer .footer-line, .footer-visits, .lightbox-photo-grid button span, #regionTooltipCountry, #regionTooltipCount { font-family: var(--font-main); font-size: var(--t-caption); line-height: 1.35; }
+#thumbnailGallery div > div:not(.photo-badge), #thumbnailGallery div > .photo-badge { font-size: var(--t-caption) !important; }
+.legend-ramp, .photo-badge, .lightbox-pager, .lightbox-photo-grid button span, #birdListCount, .like-count { font-variant-numeric: tabular-nums; }
+.legend-ramp span, .legend-title { letter-spacing: .01em; }
+.bird-copyright { font-weight: 400; letter-spacing: .02em; }
+.species-context #birdListCount, .bird-list-row small, #mapMessage, .about-credits p, .about-privacy p, .fb-note, .fb-label, .bird-list-row ~ p, #birdListRows > p, #tip { font-size: var(--t-small); line-height: 1.5; }
+#tip { line-height: 1.35; }
+.menu-btn, .menu-list button, .about-link, .fb-send, .fb-status, .surprise-label, .like-btn, .map-breadcrumb, .species-context .map-breadcrumb, .pin-row span, #countryMatches button, #regionTooltipName, #retryGlobe, .bird-sub { font-size: var(--t-control); }
+.lightbox-pager { display: inline-flex; align-items: center; gap: 7px; font: 400 var(--t-small)/1.2 var(--font-main); letter-spacing: .01em; }
+.lightbox-pager[hidden] { display: none; }
+.lightbox-pager svg { display: block; width: 13px; height: 13px; fill: currentColor; }
+.lightbox-scientific { font-size: var(--t-control); }
+.nav-tab, .about-text, .bird-list-row strong, .pin-row, input, select, textarea { font-size: var(--t-body); }
+#birdSearch { font-size: var(--t-control); }
+.about-subtitle { font-size: var(--t-control); letter-spacing: .1em; }
+.about-title, .explorer-heading h2, #dailyBirdCaption { font-size: var(--t-title); }
+.lightbox-name { font-size: var(--t-display); font-weight: 400; }
+#themeToggle { font-size: 22px; }
+@media (max-width: 760px) {
+.legend-title, .legend-ramp { font-size: var(--t-caption); }
+.species-context #birdListCount, .bird-list-row small, #mapMessage { font-size: var(--t-small); }
+.bird-list-row strong { font-size: var(--t-body); }
+}
+@media (max-width: 700px) {
+.nav-tab { font-size: var(--t-control); }
+#themeToggle { font-size: 18px; }
+.bird-sub, .lightbox-scientific { font-size: var(--t-small); }
+.lightbox-name { font-size: var(--t-title); }
+#dailyBirdCaption { font-size: var(--t-body); letter-spacing: .02em; }
+#birdSearch { font-size: 16px; } /* below 16 an iPhone zooms in when you tap it */
+}
+@media (max-height: 500px) {
+.lightbox-name { font-size: var(--t-body); }
+.lightbox-scientific { font-size: var(--t-small); }
+}
+
+/* ================= Gallery filter, share button, keyboard scrolling ================= */
+#countryMenu { min-width: 0; flex: 0 1 auto; }
+#sortMenu { flex: 0 0 auto; }
+#countryMenu .menu-btn { max-width: 100%; }
+.toolbar-right { min-width: 0; }
+/* While you type there is room for one menu: the country if one is chosen, otherwise the sort order */
+@media (max-width: 600px), (min-width: 1025px) {
+.searching:not(.has-country) #countryMenu, .searching.has-country #sortMenu { display: none; }
+}
+#thumbnailPanel:focus { outline: none; }
+#thumbnailPanel:focus-visible { outline: 2px solid var(--line); outline-offset: -2px; border-radius: 6px; }
+.gallery-empty { margin: 0; padding: 18px 12px; color: var(--ink-soft); font-size: var(--t-control); line-height: 1.5; }
+.share-btn { margin-left: 0; }
+.share-btn + .bird-copyright { margin-left: 12px; }
+.lightbox-like { display: flex; align-items: center; gap: 6px; }
+@media (max-width: 700px) { .bird-caption-bar .share-btn { display: none; } } /* phones: the name needs the room; Share is in the full view */
+.menu-btn::after { flex: 0 0 auto; }
+.searching .thumbnail-search { flex: 1 1 0; min-width: 110px; }
+@media (max-width: 359px) { .has-country #sortMenu { display: none; } }
