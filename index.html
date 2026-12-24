@@ -59,6 +59,8 @@ window.birdsRequest.catch(() => {}); /* script.js shows the message */
 <button type="button" onclick="navigateBird(-1)" class="nav-arrow left-arrow" aria-label="Previous">&#10094;</button>
 <button type="button" onclick="navigateBird(1)" class="nav-arrow right-arrow" aria-label="Next">&#10095;</button>
 
+<button type="button" id="shareBtn" class="share-btn" aria-label="Share this bird" data-tip><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7.500 7.500 4.500-4.500 4.500 4.500"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
+
 <div class="swipe-indicator">
 <span class="dot left-dot"></span>
 <button id="slideshowToggle" class="center-dot" data-tip aria-label="Start slideshow"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="8.5,5 19.5,12 8.5,19"/></svg></button>
@@ -87,7 +89,6 @@ window.birdsRequest.catch(() => {}); /* script.js shows the message */
 </div>
 
 <button type="button" id="likeBtn" class="like-btn" aria-pressed="false" aria-label="Like this bird" data-tip disabled><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 2.7 5 6.1 5c2 0 3.4 1.1 4.2 2.4h3.4C14.5 6.1 15.9 5 17.9 5c3.4 0 5.1 3.4 3.7 6.7C19.5 16.4 12 21 12 21z"/></svg><span id="likeCount" class="like-count" aria-live="polite"></span></button>
-<button type="button" id="shareBtn" class="like-btn share-btn" aria-label="Share this bird" data-tip><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7.500 7.500 4.500-4.500 4.500 4.500"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
 <div class="bird-copyright">© Sujan Abu Jafar</div>
 </div>
 
@@ -156,6 +157,7 @@ window.birdsRequest.catch(() => {}); /* script.js shows the message */
 <!-- Lightbox popup -->
 <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Species photo">
 <button id="closeLightbox" class="lightbox-close" aria-label="Close" data-tip>&times;</button>
+<button type="button" id="lightboxShareBtn" class="share-btn" aria-label="Share this bird" data-tip><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7.500 7.500 4.500-4.500 4.500 4.500"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
 
 <div class="lightbox-col">
 <div class="lightbox-stage">
@@ -171,7 +173,7 @@ window.birdsRequest.catch(() => {}); /* script.js shows the message */
 <span class="dot right-dot"></span>
 </div>
 
-<div class="lightbox-like"><button type="button" id="lightboxShareBtn" class="like-btn share-btn" aria-label="Share this bird" data-tip><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7.500 7.500 4.500-4.500 4.500 4.500"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button><button type="button" id="lightboxLikeBtn" class="like-btn" aria-pressed="false" aria-label="Like this bird" data-tip disabled><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 2.7 5 6.1 5c2 0 3.4 1.1 4.2 2.4h3.4C14.5 6.1 15.9 5 17.9 5c3.4 0 5.1 3.4 3.7 6.7C19.5 16.4 12 21 12 21z"/></svg><span id="lightboxLikeCount" class="like-count"></span></button></div>
+<div class="lightbox-like"><button type="button" id="lightboxLikeBtn" class="like-btn" aria-pressed="false" aria-label="Like this bird" data-tip disabled><svg width="20" height="20" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 2.7 5 6.1 5c2 0 3.4 1.1 4.2 2.4h3.4C14.5 6.1 15.9 5 17.9 5c3.4 0 5.1 3.4 3.7 6.7C19.5 16.4 12 21 12 21z"/></svg><span id="lightboxLikeCount" class="like-count"></span></button></div>
 <div id="lightboxPhotoGrid" class="lightbox-photo-grid" hidden aria-label="Choose a photo"></div>
 </div>
 <div id="lightboxCountryOverlay" class="lightbox-country-overlay" hidden role="group" aria-label="More countries"></div>

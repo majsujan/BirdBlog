@@ -771,10 +771,12 @@ html .nav-arrow { font-size: 24px; padding: 5px 7px; } /* arrows scaled to sit w
 #thumbnailPanel:focus { outline: none; }
 #thumbnailPanel:focus-visible { outline: 2px solid var(--line); outline-offset: -2px; border-radius: 6px; }
 .gallery-empty { margin: 0; padding: 18px 12px; color: var(--ink-soft); font-size: var(--t-control); line-height: 1.5; }
-.share-btn { margin-left: 0; }
-.share-btn + .bird-copyright { margin-left: 12px; }
-.lightbox-like { display: flex; align-items: center; gap: 6px; }
-@media (max-width: 700px) { .bird-caption-bar .share-btn { display: none; } } /* phones: the name needs the room; Share is in the full view */
+/* Share: top right of the photo, or beside the cross in the full view. Quiet until used. */
+.share-btn { position: absolute; top: 6px; right: 8px; z-index: 5; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; opacity: .6; cursor: pointer; transition: opacity .2s ease; -webkit-tap-highlight-color: transparent; }
+.share-btn svg { display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); }
+.share-btn:focus-visible { opacity: 1; outline: 2px solid #fff; outline-offset: -3px; }
+@media (hover: hover) { .share-btn:hover { opacity: 1; } }
+.lightbox .share-btn { top: 6px; right: 54px; z-index: 20; }
 .menu-btn::after { flex: 0 0 auto; }
 .searching .thumbnail-search { flex: 1 1 0; min-width: 110px; }
 @media (max-width: 359px) { .has-country #sortMenu { display: none; } }
