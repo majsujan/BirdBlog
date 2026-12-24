@@ -1506,19 +1506,20 @@ document.addEventListener('click', async e => {
 });
 })();
 
-/* Public aggregate only: no API token, browser storage, or extra tracking event. */
+/* Public aggregate only: no API token, browser storage, or extra tracking event.
+   The count of the page itself ("/"): GoatCounter's TOTAL would add every click on a photo or button. */
 (async function loadFooterVisits(){
   const counter=document.getElementById('footerVisits');
   if(!counter)return;
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),8000);
   try{
-    const response=await fetch('https://birdblog-majsujan.goatcounter.com/counter/TOTAL.json',{credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
+    const response=await fetch('https://birdblog-majsujan.goatcounter.com/counter/%2F.json',{credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
     if(!response.ok)return;
     const data=await response.json();
     const count=String(data.count??'').trim();
     if(!/^\d[\d, .\u00a0\u202f]*$/.test(count))return;
-    counter.textContent='Total page visits · '+count;
+    counter.textContent='Site visits · '+count;
     counter.hidden=false;
   }catch(error){/* Keep the footer quiet when blocked, disabled, or offline. */}
   finally{clearTimeout(timeout);}
