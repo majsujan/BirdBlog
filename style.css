@@ -658,10 +658,6 @@ html:not([data-theme="dark"]) .surprise-label{text-shadow:0 1px 3px rgba(0,0,0,.
 .pin-row:hover,.pin-row.hot{background:var(--paper-2)}.pin-row span{color:var(--ink-soft);text-align:right}
 .pin-row:focus-visible{outline:2px solid var(--active);outline-offset:-2px}
 
-/* Quiet, theme-aware visit total; absent when the service is unavailable. */
-.footer-visits{font-size:11px;color:var(--ink);font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
-.footer-visits::before{content:"·";margin-right:10px;opacity:.6}
-.footer-visits[hidden]{display:none}
 .about-privacy p{font-size:12px;line-height:1.65;color:var(--ink-soft)}
 
 /* ================= Likes ================= */
@@ -723,7 +719,7 @@ html .nav-arrow { font-size: 24px; padding: 5px 7px; } /* arrows scaled to sit w
    One typeface (Jost) in six sizes. Everything on the page uses one of these; nothing is smaller than 12px.
    12 captions and counts · 13 secondary text · 14 controls · 16 reading text · 18 bird name and headings · 20 name in the full view */
 :root { --t-caption: 12px; --t-small: 13px; --t-control: 14px; --t-body: 16px; --t-title: 18px; --t-display: 20px; }
-.legend-title, .legend-ramp, .photo-badge, .bird-copyright, footer .footer-line, .footer-visits, .lightbox-photo-grid button span, #regionTooltipCountry, #regionTooltipCount { font-family: var(--font-main); font-size: var(--t-caption); line-height: 1.35; }
+.legend-title, .legend-ramp, .photo-badge, .bird-copyright, footer .footer-line, .lightbox-photo-grid button span, #regionTooltipCountry, #regionTooltipCount { font-family: var(--font-main); font-size: var(--t-caption); line-height: 1.35; }
 #thumbnailGallery div > div:not(.photo-badge), #thumbnailGallery div > .photo-badge { font-size: var(--t-caption) !important; }
 .legend-ramp, .photo-badge, .lightbox-pager, .lightbox-photo-grid button span, #birdListCount, .like-count { font-variant-numeric: tabular-nums; }
 .legend-ramp span, .legend-title { letter-spacing: .01em; }
