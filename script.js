@@ -1652,7 +1652,7 @@ btn.addEventListener('click', async () => {
 const name = bird();
 if (!name) return;
 const url = location.origin + location.pathname + '#' + slug(name);
-track('share');
+track('share: ' + name);
 if (navigator.share && window.matchMedia('(hover: none)').matches) {
 try { await navigator.share({ title: name + ' · BirdBlog', url }); return; } catch (e) { if (e.name === 'AbortError') return; }
 }
