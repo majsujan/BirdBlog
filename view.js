@@ -18,11 +18,12 @@ b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[other]}</svg>`
 b.setAttribute('aria-label', other === 'list' ? 'Show as a list' : 'Show as photos'); b.dataset.tip = '';
 };
 b.onclick = () => {
-/* the bird at the top of the list stays there, or the chosen one if it is in view */
-const p = box.getBoundingClientRect(), all = [...rows.querySelectorAll(item)], seen = all.filter(x => { const r = x.getBoundingClientRect(); return r.bottom > p.top + 4 && r.top < p.bottom; });
-const stay = seen.find(x => x.classList.contains('thumbnail-active')) || seen[0], at = stay && Math.max(0, stay.getBoundingClientRect().top - p.top);
+/* the bird at the top of the list stays there, or the chosen one if it is in view. In the app the thumbnails scroll with the page, under a photo that may stay on top. */
+const page = getComputedStyle(box).overflowY === 'visible', low = q => document.querySelector(q)?.getBoundingClientRect().bottom || 0;
+const p = page ? { top: Math.max(low('#thumbnailControls'), low('.docked')), bottom: document.getElementById('tabs')?.getBoundingClientRect().top || innerHeight } : box.getBoundingClientRect(), all = [...rows.querySelectorAll(item)], seen = all.filter(x => { const r = x.getBoundingClientRect(); return r.bottom > p.top + 4 && r.top < p.bottom; });
+const stay = (page && seen[0] === all[0] ? null : seen.find(x => x.classList.contains('thumbnail-active'))) || seen[0], at = stay && Math.max(0, stay.getBoundingClientRect().top - p.top);
 view = view === 'list' ? 'photos' : 'list'; keep(key, view); track((key === 'gallery' ? 'Thumbnails: ' : 'Explore: ') + view); /* shown like this in the app's dashboard */ draw(); sharp();
-if (stay) box.scrollTop += stay.getBoundingClientRect().top - p.top - Math.min(at, p.height - stay.offsetHeight);
+if (stay) (page ? window : box).scrollBy(0, stay.getBoundingClientRect().top - p.top - Math.min(at, p.bottom - p.top - stay.offsetHeight));
 };
 place(b); draw();
 return () => view;
