@@ -64,8 +64,24 @@ html[data-theme="dark"] { --card: rgba(255,255,255,.05); }
 /* Narrow phones: the light/dark button stays clear of the page scroller at the edge */
 @media (max-width: 380px) { .header-nav { padding-right: 22px; gap: 10px; } }
 
-/* The photo and the bird's name always fit the first view. 153px = header and name line.
+/* The photo and the bird's name always fit the first view. --head = the top bar, --name = the name line.
    On a low window the whole page gets narrower, as it does on a very wide screen, so the photo keeps its share beside the thumbnails. */
-:root { --photo-w: max(600px, calc((100vh - 153px) * 16 / 9)); --photo-w: max(600px, calc((100svh - 153px) * 16 / 9)); }
+:root { --photo-w: max(600px, calc((100vh - var(--head) - var(--name)) * 16 / 9)); --photo-w: max(600px, calc((100svh - var(--head) - var(--name)) * 16 / 9)); }
 @media (min-width: 1025px) { .site-page { max-width: min(var(--page-max-width), max(var(--photo-w) * 34 / 22, var(--photo-w) + 420px)); } }
-@media (max-width: 1024px) and (orientation: landscape) { :root { --photo-w: max(330px, calc((100vh - 153px) * 16 / 9)); --photo-w: max(330px, calc((100svh - 153px) * 16 / 9)); } .bird-day-frame { width: min(100%, var(--photo-w)); margin-inline: auto; } }
+@media (max-width: 1024px) and (orientation: landscape) { :root { --photo-w: max(330px, calc((100vh - var(--head) - var(--name)) * 16 / 9)); --photo-w: max(330px, calc((100svh - var(--head) - var(--name)) * 16 / 9)); } .bird-day-frame { width: min(100%, var(--photo-w)); margin-inline: auto; } }
+
+/* Larger screens: a slightly lower top bar, and smaller countries and local names */
+:root { --head: 108px; --name: 45px; }
+@media (min-width: 701px) {
+:root { --head: 92px; --name: 41px; }
+.bird-day-main > .bird-caption-bar { padding-block: 4px; }
+header { min-height: var(--head); }
+.bird-day-layout { scroll-margin-top: var(--head); }
+.places { min-height: 48px; padding-block: 5px; }
+.places button { min-height: 38px; min-width: 38px; padding: 2px 10px; border-radius: 10px; font-size: 14px; line-height: 1.2; }
+.places small { font-size: 12px; } .places small:only-child { font-size: 14px; }
+.places .pin { padding: 0; } .places .pin svg { width: 20px; height: 20px; }
+.places-step { width: 28px; height: 28px; margin-top: -14px; }
+.lightbox .places { padding-block: 6px 0; } .lightbox .places-step { margin-top: -11px; }
+.quiz-on:not(.quiz-named) .quiz-progress { height: 48px; padding-block: 5px; }
+}
