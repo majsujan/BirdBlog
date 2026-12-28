@@ -64,9 +64,8 @@ html[data-theme="dark"] { --card: rgba(255,255,255,.05); }
 /* Narrow phones: the light/dark button stays clear of the page scroller at the edge */
 @media (max-width: 380px) { .header-nav { padding-right: 22px; gap: 10px; } }
 
-/* The photo is never taller than the window allows, so the bird's name and countries show without scrolling.
-   214px = header, caption and countries. On a low window the photo gets narrower (never cropped) and the gallery takes the room. */
-.bird-day-layout { --photo-w: max(400px, calc((100vh - 214px) * 16 / 9)); --photo-w: max(400px, calc((100svh - 214px) * 16 / 9)); }
-@media (min-width: 1025px) { .bird-day-layout { grid-template-columns: minmax(0, min(var(--photo-w), 64.7%, 100% - 420px)) minmax(420px, 1fr); } }
-@media (max-width: 1024px) and (orientation: landscape) { .bird-day-frame { width: min(100%, var(--photo-w)); margin-inline: auto; } }
-@media (max-width: 1024px) and (max-height: 500px) { .bird-day-layout { --photo-w: max(330px, calc((100vh - 154px) * 16 / 9)); --photo-w: max(330px, calc((100svh - 154px) * 16 / 9)); } }
+/* The photo and the bird's name always fit the first view. 153px = header and name line.
+   On a low window the whole page gets narrower, as it does on a very wide screen, so the photo keeps its share beside the thumbnails. */
+:root { --photo-w: max(600px, calc((100vh - 153px) * 16 / 9)); --photo-w: max(600px, calc((100svh - 153px) * 16 / 9)); }
+@media (min-width: 1025px) { .site-page { max-width: min(var(--page-max-width), max(var(--photo-w) * 34 / 22, var(--photo-w) + 420px)); } }
+@media (max-width: 1024px) and (orientation: landscape) { :root { --photo-w: max(330px, calc((100vh - 153px) * 16 / 9)); --photo-w: max(330px, calc((100svh - 153px) * 16 / 9)); } .bird-day-frame { width: min(100%, var(--photo-w)); margin-inline: auto; } }
