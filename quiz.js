@@ -4,7 +4,7 @@
 (function () {
 const LENGTHS = [5, 10, 15], WRONG = 3; /* questions per round, wrong answers per question */
 const layout = document.getElementById('photoPanel'), tab = document.getElementById('quizTab');
-const photo = document.getElementById('quizImage'), caption = document.getElementById('quizCaption'), panel = document.getElementById('quizPanel');
+const photo = document.getElementById('quizImage'), caption = document.getElementById('quizCaption'), panel = document.getElementById('quizPanel'), bar = caption.parentElement;
 let info = null, deck = [], round = [], at = 0, results = [], length = 10;
 
 const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (tag === 'button') e.type = 'button'; if (cls) e.className = cls; e.append(...kids); return e; };
@@ -42,11 +42,12 @@ function show(url, alt, ...text) {
 photo.addEventListener('load', () => { photo.style.opacity = '1'; });
 photo.addEventListener('error', () => { if (photo.getAttribute('src')) caption.replaceChildren('This photo could not load.'); });
 
-function page(title, ...parts) {
+/* Title on top, the content in the middle (it scrolls if it must), the buttons at the bottom */
+function page(title, body, foot = []) {
   const h = el('h2', 'quiz-title', title), x = button('quiz-close', '×', close);
   h.tabIndex = -1; x.setAttribute('aria-label', 'Close the quiz');
-  panel.replaceChildren(el('div', 'quiz-top', h, x), ...parts);
-  panel.scrollTop = 0; h.focus({ preventScroll: true });
+  panel.replaceChildren(el('div', 'quiz-top', h, x), el('div', 'quiz-body', ...body), el('div', 'quiz-actions', ...foot));
+  h.focus({ preventScroll: true });
 }
 function lengthPicker() {
   const box = el('fieldset', 'quiz-lengths', el('legend', '', 'How many photos?'));
@@ -61,8 +62,10 @@ function lengthPicker() {
 function intro() {
   const [cover] = draw(1); deck.unshift(cover);
   show(cover.url, 'A bird from the gallery', 'Can you name it?');
-  const steps = el('ol', 'quiz-steps', el('li', '', 'Look at the photo in the gallery.'), el('li', '', 'Pick a name. The choices are close relatives, so check the details.'), el('li', '', 'See the answer and how to tell the bird from the others.'));
-  page('Bird ID quiz', el('p', 'quiz-text', 'The photos come from the whole gallery, so some birds are far away or half hidden.'), steps, lengthPicker(), el('div', 'quiz-actions', button('fb-send', 'Start the quiz', start)));
+  page('Bird ID quiz', [
+    el('p', 'quiz-text', 'Name the bird in each photo. The choices are close relatives, so check the details. After each answer you see how to tell them apart.'),
+    el('p', 'quiz-text quiz-soft', 'Any photo in the gallery can come up, even the distant ones.')
+  ], [lengthPicker(), button('fb-send', 'Start', start)]);
 }
 function start() { track('quiz-start-' + length); round = draw(length); at = 0; results = []; ask(); }
 
@@ -71,9 +74,9 @@ function ask() {
   show(q.url, 'Quiz photo: which bird is this?', `Photo ${at + 1} of ${round.length}`);
   choices(q.bird).forEach(name => {
     const b = button('quiz-option', '', () => answer(q, name, options));
-    b.dataset.name = name; b.append(el('span', '', name, ' ', el('i', '', sci(name)))); options.append(b);
+    b.dataset.name = name; b.append(el('span', '', name, ' ', el('i', '', sci(name)))); /* two lines on a phone */ options.append(b);
   });
-  page('Which bird is this?', options);
+  page('Which bird is this?', [options]);
   if (round[at + 1]) new Image().src = smallUrl(round[at + 1].url, photoWidth()); /* next photo ready in advance */
 }
 
@@ -86,36 +89,42 @@ function answer(q, picked, options) {
     if (mark) { b.classList.add(mark[0]); b.append(el('span', 'quiz-mark', mark[1])); }
   });
   photo.alt = q.bird; caption.replaceChildren(...named(q.bird));
-  const tip = el('p', 'quiz-tip', el('strong', '', right ? 'Correct. ' : `Not quite: ${q.bird}. `), note(q.bird));
+  options.classList.add('answered', ...(right ? ['solo'] : [])); /* on small screens only the answer and your pick stay */
+  panel.querySelector('.quiz-title').textContent = right ? 'Correct' : 'Not quite';
+  const tip = el('p', 'quiz-tip', el('strong', '', q.bird + '. '), note(q.bird)), shown = Date.now();
   tip.setAttribute('role', 'status');
-  const next = button('fb-send', last ? 'See your score' : 'Next photo', () => { if (last) finish(); else { at++; ask(); } });
-  const actions = el('div', 'quiz-actions', next, el('span', 'quiz-count', `${results.filter(r => r.right).length} correct so far`));
-  panel.append(tip, actions);
+  const next = button('fb-send', last ? 'See your score' : 'Next photo', () => {
+    if (Date.now() - shown < 400) return; /* a double tap on an answer must not skip the note */
+    if (last) finish(); else { at++; ask(); }
+  });
+  panel.querySelector('.quiz-body').append(tip);
+  panel.querySelector('.quiz-actions').replaceChildren(el('span', 'quiz-count', `${results.filter(r => r.right).length} of ${results.length} correct`), next);
   next.focus({ preventScroll: true });
-  actions.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 
 function finish() {
-  const n = results.filter(r => r.right).length, list = el('div', 'quiz-options');
+  const n = results.filter(r => r.right).length, list = el('div', 'quiz-options quiz-results');
   const look = r => show(r.url, r.bird, ...named(r.bird));
   results.forEach(r => {
     const b = button('quiz-option', '', () => look(r));
     b.append(el('span', '', r.bird), el('span', 'quiz-mark', r.right ? '✓' : `✗ ${r.picked}`)); list.append(b);
   });
   look(results[results.length - 1]);
-  page(`You got ${n} of ${round.length}`, lengthPicker(), el('div', 'quiz-actions', button('fb-send', 'Play again', start), button('quiz-link', 'Back to the gallery', close)), el('p', 'quiz-text', 'Choose a bird to see its photo again.'), list);
+  page(`You got ${n} of ${round.length}`, [el('p', 'quiz-text quiz-soft', 'Choose a bird to see its photo again.'), list], [lengthPicker(), button('fb-send', 'Play again', start)]);
 }
 
 async function open() {
   if (slideshowRunning) stopSlideshow();
+  bar.style.minHeight = bar.offsetHeight + 'px'; /* a long bird name can make this taller: keep it, so the page doesn't move */
   layout.classList.add('quiz-on'); tab.classList.add('open'); tab.setAttribute('aria-expanded', 'true');
   window.scrollTo({ top: 0 });
   try {
-    if (!info) { page('Bird ID quiz', el('p', 'quiz-text', 'Loading…')); await galleryReady; info = await getJson('quiz.json', { cache: 'no-cache' }); }
+    if (!info) { page('Bird ID quiz', [el('p', 'quiz-text', 'Loading…')]); await galleryReady; info = await getJson('quiz.json', { cache: 'no-cache' }); }
     if (layout.classList.contains('quiz-on')) intro();
-  } catch (e) { console.error(e); page('Bird ID quiz', el('p', 'quiz-text', 'The quiz could not load. Close it and try again.')); }
+  } catch (e) { console.error(e); page('Bird ID quiz', [el('p', 'quiz-text', 'The quiz could not load. Close it and try again.')]); }
 }
 function close() {
+  bar.style.minHeight = '';
   layout.classList.remove('quiz-on'); tab.classList.remove('open'); tab.setAttribute('aria-expanded', 'false');
   photo.removeAttribute('src'); photo.style.opacity = '0'; tab.focus({ preventScroll: true });
 }
