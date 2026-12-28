@@ -67,15 +67,17 @@ html[data-theme="dark"] { --card: rgba(255,255,255,.05); }
 /* The photo and the bird's name always fit the first view. --head = the top bar, --name = the name line.
    On a low window the whole page gets narrower, as it does on a very wide screen, so the photo keeps its share beside the thumbnails. */
 :root { --photo-w: max(600px, calc((100vh - var(--head) - var(--name)) * 16 / 9)); --photo-w: max(600px, calc((100svh - var(--head) - var(--name)) * 16 / 9)); }
-@media (min-width: 1025px) { .site-page { max-width: min(var(--page-max-width), max(var(--photo-w) * 34 / 22, var(--photo-w) + 420px)); } }
+@media (min-width: 1025px) { .bird-day-layout { grid-template-columns: minmax(0, 2fr) minmax(420px, 1fr); }
+.site-page { max-width: min(var(--page-max-width), max(var(--photo-w) * 3 / 2, var(--photo-w) + 420px)); } }
 @media (max-width: 1024px) and (orientation: landscape) { :root { --photo-w: max(330px, calc((100vh - var(--head) - var(--name)) * 16 / 9)); --photo-w: max(330px, calc((100svh - var(--head) - var(--name)) * 16 / 9)); } .bird-day-frame { width: min(100%, var(--photo-w)); margin-inline: auto; } }
 
 /* Larger screens: a slightly lower top bar, and smaller countries and local names */
 :root { --head: 108px; --name: 45px; }
 @media (min-width: 701px) {
-:root { --head: 92px; --name: 41px; }
+:root { --head: 72px; --name: 41px; }
 .bird-day-main > .bird-caption-bar { padding-block: 4px; }
 header { min-height: var(--head); }
+header .site-title img { height: clamp(32px, 3vw, 42px); }
 .bird-day-layout { scroll-margin-top: var(--head); }
 .places { min-height: 48px; padding-block: 5px; }
 .places button { min-height: 38px; min-width: 38px; padding: 2px 10px; border-radius: 10px; font-size: 14px; line-height: 1.2; }
@@ -83,5 +85,15 @@ header { min-height: var(--head); }
 .places .pin { padding: 0; } .places .pin svg { width: 20px; height: 20px; }
 .places-step { width: 28px; height: 28px; margin-top: -14px; }
 .lightbox .places { padding-block: 6px 0; } .lightbox .places-step { margin-top: -11px; }
-.quiz-on:not(.quiz-named) .quiz-progress { height: 48px; padding-block: 5px; }
+.quiz-on:not(.quiz-named) .quiz-progress { height: 40px; padding-block: 4px; }
+/* under the photo, the row is exactly as high as the name bar above it */
+.bird-day-main .places { height: 40px; min-height: 0; padding-block: 3px; }
+.bird-day-main .places button { min-height: 0; height: 34px; min-width: 34px; padding-block: 0; border-radius: 9px; font-size: 13px; line-height: 1.2; }
+.bird-day-main .places small { font-size: 11px; line-height: 1.1; } .bird-day-main .places small:only-child { font-size: 13px; }
 }
+
+/* The top bar and the Explore bar are one material, a soft sheen with a fine shadow, so they stand apart from the photo and the map */
+:root { --bar: linear-gradient(#ffffff 0%, #fdfcf9 48%, #f3efe4 100%); --bar-edge: inset 0 1px 0 #ffffff, 0 1px 0 rgba(27,29,26,.16), 0 3px 10px rgba(27,29,26,.10); }
+html[data-theme="dark"] { --bar: linear-gradient(#315c4e 0%, #274b3f 48%, #1f3f35 100%); --bar-edge: inset 0 1px 0 rgba(255,255,255,.12), 0 1px 0 rgba(0,0,0,.45), 0 3px 10px rgba(0,0,0,.35); }
+header, html[data-theme="dark"] header { background: var(--bar); box-shadow: var(--bar-edge); }
+.explorer-heading { position: relative; z-index: 1450; background: var(--bar); border-bottom: 0; box-shadow: var(--bar-edge); }
