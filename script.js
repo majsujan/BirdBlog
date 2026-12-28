@@ -57,9 +57,12 @@ b.countries = Array.isArray(b.countries) ? b.countries
 return data;
 }
 /* Smaller ImageKit rendition (width in px) for thumbnails and the big photo; other hosts are returned unchanged */
+/* A photo replaced under the same name: browsers keep the old one for months, unless its number here goes up */
+const REPLACED = { 'rough-legged-hawk.jpg': 2 };
 function smallUrl(url, w = 120) {
+const v = REPLACED[url.split('/').pop()];
 return url.includes('ik.imagekit.io') && !/[?&]tr=/.test(url)
-? url + (url.includes('?') ? '&' : '?') + 'tr=w-' + w : url;
+? url + (url.includes('?') ? '&' : '?') + 'tr=w-' + w + (v ? '&v=' + v : '') : url;
 }
 /* ================= LOCAL NAMES =================
    local-names.json: {"tags": {country: language tag}, "names": {bird: {country: [name, pronunciation]}}} */

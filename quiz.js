@@ -84,6 +84,7 @@ function ask() {
 function answer(q, picked, options) {
   const right = picked === q.bird, last = at === round.length - 1;
   results.push({ ...q, picked, right });
+  if (!right) track('quiz-miss: ' + q.bird);
   options.querySelectorAll('button').forEach(b => {
     b.disabled = true;
     const mark = b.dataset.name === q.bird ? ['right', right ? '✓ Correct' : '✓ Answer'] : b.dataset.name === picked ? ['wrong', '✗ Your pick'] : null;
@@ -111,6 +112,7 @@ function finish() {
     const b = button('quiz-option', '', () => look(r));
     b.append(el('span', '', r.bird), el('span', 'quiz-mark', r.right ? '✓' : `✗ ${r.picked}`)); list.append(b);
   });
+  track(`quiz-done-${round.length}: ${n}`); /* the app's dashboard reads these */
   look(results[results.length - 1]);
   page(`You got ${n} of ${round.length}`, [el('p', 'quiz-text quiz-soft', 'Choose a bird to see its photo again.'), list], [lengthPicker(), button('fb-send', 'Play again', start)]);
   expand.hidden = false;
