@@ -4,15 +4,16 @@
 (function () {
 const LENGTHS = [5, 10, 15], WRONG = 3; /* questions per round, wrong answers per question */
 const layout = document.getElementById('photoPanel'), tab = document.getElementById('quizTab');
-const photo = document.getElementById('quizImage'), caption = document.getElementById('quizCaption'), panel = document.getElementById('quizPanel'), bar = caption.parentElement;
-let info = null, deck = [], round = [], at = 0, results = [], length = 10;
+const photo = document.getElementById('quizImage'), caption = document.getElementById('quizCaption'), panel = document.getElementById('quizPanel'), bar = caption.parentElement, expand = document.getElementById('quizExpand');
+let cover = '', info = null, deck = [], round = [], at = 0, results = [], length = 10;
 
 const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (tag === 'button') e.type = 'button'; if (cls) e.className = cls; e.append(...kids); return e; };
 const button = (cls, text, run) => { const b = el('button', cls, text); b.addEventListener('click', run); return b; };
 const sci = name => info[name]?.[0] || '', group = name => info[name]?.[1] || '', note = name => info[name]?.[2] || '';
 const named = name => [el('span', '', name), el('span', 'bird-sub is-sci', sci(name))];
 
-/* Every photo comes up once before any comes back; a bird is asked only once in a round */
+/* Every photo comes up once before any comes back; a bird is asked only once in a round,
+   and never the one whose name was just on the first page */
 function draw(n) {
   const picked = [], later = [];
   for (let refills = 0; picked.length < n;) {
@@ -21,7 +22,7 @@ function draw(n) {
       deck = shuffleArray(birdKeys.filter(b => !isPlaceholder(b)).flatMap(b => birds[b].photos.map(p => ({ bird: b, url: p.url }))));
     }
     const card = deck.pop();
-    (picked.some(p => p.bird === card.bird) ? later : picked).push(card);
+    (card.bird === cover || picked.some(p => p.bird === card.bird) ? later : picked).push(card);
   }
   deck.unshift(...later);
   return picked;
@@ -43,14 +44,16 @@ photo.addEventListener('load', () => { photo.style.opacity = '1'; });
 photo.addEventListener('error', () => { if (photo.getAttribute('src')) caption.replaceChildren('This photo could not load.'); });
 
 /* Title on top, the content in the middle (it scrolls if it must), the buttons at the bottom */
-function page(title, body, foot = []) {
+function page(title, body, foot = [], look = '') {
+  panel.className = 'quiz-panel ' + look;
+  expand.hidden = true;
   const h = el('h2', 'quiz-title', title), x = button('quiz-close', '×', close);
   h.tabIndex = -1; x.setAttribute('aria-label', 'Close the quiz');
   panel.replaceChildren(el('div', 'quiz-top', h, x), el('div', 'quiz-body', ...body), el('div', 'quiz-actions', ...foot));
   h.focus({ preventScroll: true });
 }
 function lengthPicker() {
-  const box = el('fieldset', 'quiz-lengths', el('legend', '', 'How many photos?'));
+  const box = el('fieldset', 'quiz-lengths', el('legend', '', 'Number of questions'));
   LENGTHS.forEach(n => {
     const input = el('input'); input.type = 'radio'; input.name = 'quizLength'; input.id = 'quizLength' + n; input.checked = n === length;
     input.addEventListener('change', () => { length = n; });
@@ -59,13 +62,11 @@ function lengthPicker() {
   return box;
 }
 
+/* The gallery's own photo and names stay in place until the first question */
 function intro() {
-  const [cover] = draw(1); deck.unshift(cover);
-  show(cover.url, 'A bird from the gallery', 'Can you name it?');
-  page('Bird ID quiz', [
-    el('p', 'quiz-text', 'Name the bird in each photo. The choices are close relatives, so check the details. After each answer you see how to tell them apart.'),
-    el('p', 'quiz-text quiz-soft', 'Any photo in the gallery can come up, even the distant ones.')
-  ], [lengthPicker(), button('fb-send', 'Start', start)]);
+  cover = birdKeys[currentBirdIndex];
+  show(birds[cover].photo, cover, ...named(cover));
+  page('Test your bird knowledge', [button('fb-send', 'Take the quiz', start), lengthPicker()], [], 'quiz-intro');
 }
 function start() { track('quiz-start-' + length); round = draw(length); at = 0; results = []; ask(); }
 
@@ -104,14 +105,24 @@ function answer(q, picked, options) {
 
 function finish() {
   const n = results.filter(r => r.right).length, list = el('div', 'quiz-options quiz-results');
-  const look = r => show(r.url, r.bird, ...named(r.bird));
+  const look = r => { shown = r; show(r.url, r.bird, ...named(r.bird)); };
+  let shown;
   results.forEach(r => {
     const b = button('quiz-option', '', () => look(r));
     b.append(el('span', '', r.bird), el('span', 'quiz-mark', r.right ? '✓' : `✗ ${r.picked}`)); list.append(b);
   });
   look(results[results.length - 1]);
   page(`You got ${n} of ${round.length}`, [el('p', 'quiz-text quiz-soft', 'Choose a bird to see its photo again.'), list], [lengthPicker(), button('fb-send', 'Play again', start)]);
+  expand.hidden = false;
+  expand.onclick = () => fullView(shown);
 }
+/* The site's usual full view, with this round's birds in it */
+function fullView(r) {
+  showSpecies(r.bird, results.map(x => x.bird));
+  const n = birds[r.bird].photos.findIndex(p => p.url === r.url);
+  if (n > 0) { lightboxPhoto = n; renderLightbox(); layoutLbCountries(); }
+}
+photo.addEventListener('click', () => { if (!expand.hidden) expand.click(); });
 
 async function open() {
   if (slideshowRunning) stopSlideshow();
@@ -124,10 +135,11 @@ async function open() {
   } catch (e) { console.error(e); page('Bird ID quiz', [el('p', 'quiz-text', 'The quiz could not load. Close it and try again.')]); }
 }
 function close() {
+  expand.hidden = true;
   bar.style.minHeight = '';
   layout.classList.remove('quiz-on'); tab.classList.remove('open'); tab.setAttribute('aria-expanded', 'false');
   photo.removeAttribute('src'); photo.style.opacity = '0'; tab.focus({ preventScroll: true });
 }
 tab.addEventListener('click', () => layout.classList.contains('quiz-on') ? close() : open());
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && layout.classList.contains('quiz-on') && lightbox.style.display !== 'flex') close(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && layout.classList.contains('quiz-on') && lightbox.style.display !== 'flex') close(); }, true); /* first in line: Escape in the full view closes only that */
 })();

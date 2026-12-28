@@ -779,7 +779,7 @@ html .nav-arrow { font-size: 24px; padding: 5px 7px; } /* arrows scaled to sit w
 
 /* ================= Quiz ================= */
 .quiz-image, .quiz-caption, .quiz-panel { display: none; }
-.quiz-on .bird-day-frame > :not(.quiz-image) { visibility: hidden; }
+.quiz-on .bird-day-frame > :not(.quiz-image):not(.quiz-expand) { visibility: hidden; }
 .quiz-on .quiz-image { display: block; position: absolute; inset: 0; z-index: 7; width: 100%; height: 100%; object-fit: cover; background: #444; transition: opacity .2s ease; }
 .quiz-on .quiz-caption { display: flex; align-items: baseline; gap: 8px; min-width: 0; min-height: 26px; font-size: var(--t-title); line-height: 1.2; }
 .quiz-on .bird-title-group, .quiz-on .bird-info-drawer, .quiz-on .like-btn, .quiz-on .thumbnail-controls, .quiz-on #thumbnailPanel { display: none; }
@@ -859,3 +859,14 @@ html .nav-arrow { font-size: 24px; padding: 5px 7px; } /* arrows scaled to sit w
 .quiz-lengths legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* read aloud, not shown */
 .quiz-lengths span { min-width: 44px; height: 40px; }
 }
+/* First page: a title, one button and a quiet choice of length, in the middle of the area */
+.quiz-expand { z-index: 8; }
+.quiz-on .quiz-panel.quiz-intro { position: relative; align-items: center; justify-content: center; gap: 18px; text-align: center; }
+.quiz-intro .quiz-title { font-size: 22px; }
+.quiz-intro .quiz-close { position: absolute; top: 4px; right: 4px; margin: 0; }
+.quiz-intro .quiz-body { flex: none; align-items: center; gap: 18px; overflow: visible; }
+.quiz-intro .fb-send { min-height: 46px; padding-inline: 28px; font-size: var(--t-body); }
+.quiz-intro .quiz-lengths { gap: 4px; color: var(--ink-soft); }
+.quiz-intro .quiz-lengths legend { position: static; width: auto; height: auto; overflow: visible; clip-path: none; margin-right: 6px; font-size: var(--t-small); line-height: 40px; }
+.quiz-intro .quiz-lengths span { min-width: 40px; height: 40px; border-color: transparent; background: none; font-size: var(--t-small); }
+.quiz-intro .quiz-lengths input:checked + span { border-color: var(--accent); color: var(--ink); }

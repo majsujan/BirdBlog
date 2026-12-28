@@ -57,6 +57,9 @@ window.birdsRequest.catch(() => {}); /* script.js shows the message */
 <div class="bird-day-frame">
 <img id="dailyBirdImage" class="bird-day-image" fetchpriority="high" alt="">
 <img id="quizImage" class="quiz-image" alt="">
+<button type="button" id="quizExpand" class="surprise-btn expand-btn quiz-expand" aria-label="Full view" data-tip hidden>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+</button>
 
 <button type="button" onclick="navigateBird(-1)" class="nav-arrow left-arrow" aria-label="Previous">&#10094;</button>
 <button type="button" onclick="navigateBird(1)" class="nav-arrow right-arrow" aria-label="Next">&#10095;</button>
