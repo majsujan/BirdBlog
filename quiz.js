@@ -40,6 +40,8 @@ function show(url, alt, ...text) {
   photo.alt = alt;
   caption.replaceChildren(...text);
 }
+/* Tells the page which bird may be named now ('' while a question is open) and how the round goes: panel.js shows it */
+const tell = bird => document.dispatchEvent(new CustomEvent('quizcaption', { detail: { bird, at, total: round.length, right: results.map(r => r.right) } }));
 photo.addEventListener('load', () => { photo.style.opacity = '1'; });
 photo.addEventListener('error', () => { if (photo.getAttribute('src')) caption.replaceChildren('This photo could not load.'); });
 
@@ -65,14 +67,14 @@ function lengthPicker() {
 /* The gallery's own photo and names stay in place until the first question */
 function intro() {
   cover = birdKeys[currentBirdIndex];
-  show(birds[cover].photo, cover, ...named(cover));
+  show(birds[cover].photo, cover, ...named(cover)); tell(cover);
   page('Test your bird knowledge', [button('fb-send', 'Take the quiz', start), lengthPicker()], [], 'quiz-intro');
 }
 function start() { track('quiz-start-' + length); round = draw(length); at = 0; results = []; ask(); }
 
 function ask() {
   const q = round[at], options = el('div', 'quiz-options');
-  show(q.url, 'Quiz photo: which bird is this?', `Photo ${at + 1} of ${round.length}`);
+  show(q.url, 'Quiz photo: which bird is this?', `Photo ${at + 1} of ${round.length}`); tell('');
   choices(q.bird).forEach(name => {
     const b = button('quiz-option', '', () => answer(q, name, options));
     b.dataset.name = name; b.append(el('span', '', name, ' ', el('i', '', sci(name)))); /* two lines on a phone */ options.append(b);
@@ -90,7 +92,7 @@ function answer(q, picked, options) {
     const mark = b.dataset.name === q.bird ? ['right', right ? '✓ Correct' : '✓ Answer'] : b.dataset.name === picked ? ['wrong', '✗ Your pick'] : null;
     if (mark) { b.classList.add(mark[0]); b.append(el('span', 'quiz-mark', mark[1])); }
   });
-  photo.alt = q.bird; caption.replaceChildren(...named(q.bird));
+  photo.alt = q.bird; caption.replaceChildren(...named(q.bird)); tell(q.bird);
   options.classList.add('answered', ...(right ? ['solo'] : [])); /* on small screens only the answer and your pick stay */
   panel.querySelector('.quiz-title').textContent = right ? 'Correct' : 'Not quite';
   const tip = el('p', 'quiz-tip', el('strong', '', q.bird + '. '), note(q.bird)), shown = Date.now();
@@ -106,7 +108,7 @@ function answer(q, picked, options) {
 
 function finish() {
   const n = results.filter(r => r.right).length, list = el('div', 'quiz-options quiz-results');
-  const look = r => { shown = r; show(r.url, r.bird, ...named(r.bird)); };
+  const look = r => { shown = r; show(r.url, r.bird, ...named(r.bird)); tell(r.bird); };
   let shown;
   results.forEach(r => {
     const b = button('quiz-option', '', () => look(r));
