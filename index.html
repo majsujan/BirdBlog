@@ -43,6 +43,7 @@ window.birdsRequest.catch(() => {}); /* script.js shows the message */
 <nav class="header-nav">
 <button id="exploreTab" class="nav-tab" aria-label="Explore the map">Explore</button>
 <button id="feedbackTab" class="nav-tab" aria-controls="feedbackPanel" aria-expanded="false">Feedback</button>
+<button id="quizTab" class="nav-tab" aria-controls="quizPanel" aria-expanded="false">Quiz</button>
 <button id="aboutTab" class="nav-tab" aria-controls="hamburgerPanel" aria-expanded="false">About</button>
 <button id="themeToggle" class="nav-tab" aria-label="Light or dark" data-tip>☾</button>
 </nav>
@@ -55,6 +56,7 @@ window.birdsRequest.catch(() => {}); /* script.js shows the message */
 
 <div class="bird-day-frame">
 <img id="dailyBirdImage" class="bird-day-image" fetchpriority="high" alt="">
+<img id="quizImage" class="quiz-image" alt="">
 
 <button type="button" onclick="navigateBird(-1)" class="nav-arrow left-arrow" aria-label="Previous">&#10094;</button>
 <button type="button" onclick="navigateBird(1)" class="nav-arrow right-arrow" aria-label="Next">&#10095;</button>
@@ -78,6 +80,7 @@ window.birdsRequest.catch(() => {}); /* script.js shows the message */
 </div>
 
 <div class="bird-caption-bar">
+<div id="quizCaption" class="quiz-caption"></div>
 <div id="birdInfoDrawer" class="bird-info-drawer">
 <div id="drawerNames"></div>
 </div>
@@ -95,6 +98,7 @@ window.birdsRequest.catch(() => {}); /* script.js shows the message */
 </div>
 
 <div class="thumbnail-column">
+<section id="quizPanel" class="quiz-panel" aria-label="Bird ID quiz"></section>
 <div id="thumbnailControls" class="thumbnail-controls">
 <button id="searchToggle" class="thumbnail-search-button" aria-label="Search birds, countries or local names" data-tip>
 <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
@@ -234,5 +238,6 @@ Bird enthusiast and photographer, medical doctor, and life science researcher fr
 
 
 <script src="script.js"></script>
+<script src="quiz.js"></script>
 </body>
 </html>

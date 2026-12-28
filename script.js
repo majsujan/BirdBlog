@@ -374,6 +374,7 @@ goToName(birdKeys[(index + birdKeys.length) % birdKeys.length], direction);
 }
 
 function navigateBird(direction) {
+if (document.getElementById("photoPanel").classList.contains("quiz-on")) return; /* swipes and arrow keys wait until the quiz is closed */
 if (slideshowRunning) stopSlideshow();
 goToName(stepTarget(direction), direction);
 }
