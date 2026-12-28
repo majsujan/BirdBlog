@@ -1,0 +1,38 @@
+/* The switch between photos and a list, over the thumbnails and in Explore (view.js) */
+.view-switch { display: grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--field); color: var(--ink); cursor: pointer; }
+.view-switch svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .view-switch:hover { border-color: var(--accent); color: var(--accent); } }
+.view-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.search-line { display: flex; align-items: center; gap: 8px; } .search-line .sidebar-search { flex: 1; min-width: 0; } .search-line .view-switch { flex-basis: 43px; width: 43px; height: 43px; border-radius: 7px; background: var(--paper-2); }
+
+/* Thumbnails as a list */
+#thumbnailGallery .names { display: none; }
+#thumbnailGallery.as-list { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 10px 6px; }
+#thumbnailGallery.as-list > div { display: flex !important; align-items: center; gap: 12px; aspect-ratio: auto !important; padding: 5px 6px; border-radius: 0 !important; border-bottom: 1px solid var(--line); background: none !important; }
+#thumbnailGallery.as-list > div > img { flex: 0 0 85px; width: 85px !important; height: 48px !important; transform: none !important; box-shadow: none !important; }
+#thumbnailGallery.as-list > div > div:not(.photo-badge) { display: none; }
+#thumbnailGallery.as-list .names { display: block; flex: 1; min-width: 0; line-height: 1.3; color: var(--ink); }
+.as-list .names strong, .as-list .names small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.as-list .names strong { font-size: var(--t-body); font-weight: 500; } .as-list .names small { font-size: var(--t-small); font-style: italic; color: var(--ink-soft); }
+#thumbnailGallery.as-list .photo-badge { position: static; order: 3; flex: none; }
+#thumbnailGallery.as-list .thumbnail-active { outline: 0; box-shadow: inset 3px 0 0 var(--active); background: var(--card) !important; }
+@media (hover: hover) { #thumbnailGallery.as-list > div:hover { background: var(--card) !important; } }
+
+/* Explore as photos, always with the name */
+#birdListRows.as-photos:has(> .bird-list-row) { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; align-content: start; padding-top: 8px; }
+.as-photos .bird-list-row { display: block; padding: 0; border: 0; min-width: 0; }
+.as-photos .bird-list-row > * { position: relative; display: block !important; width: 100%; min-height: 0; aspect-ratio: 4 / 3; padding: 0; border-radius: 5px; overflow: hidden; background: var(--paper-2) !important; }
+.as-photos .bird-list-row img { width: 100%; height: 100%; border-radius: 0; }
+.as-photos .bird-list-row .no-photo { display: grid; place-items: center; width: 100%; height: 75%; }
+.as-photos .bird-list-row span:not(.no-photo) { position: absolute; inset: auto 0 0; min-width: 0; padding: 14px 6px 4px; background: linear-gradient(transparent, rgba(0,0,0,.72)); color: #fff; }
+.as-photos .bird-list-row strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 500; line-height: 1.3; color: #fff; }
+.as-photos .bird-list-row small { display: none; }
+.as-photos .bird-list-row button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* A tablet, or a phone held sideways, has room for two columns */
+@media (min-width: 701px) and (max-width: 1024px) { #thumbnailGallery.as-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; } }
+/* Narrow phones: room for the switch beside the filters */
+@media (max-width: 700px) { #birdSearch.collapsed-search { flex: 0 0 0; width: 0; min-width: 0; padding: 0; border: 0; margin: 0; } }
+@media (max-width: 380px) { .toolbar-right { gap: 5px; } .thumbnail-controls { gap: 2px; } .thumbnail-controls .view-switch, .thumbnail-controls .gallery-toggle { flex-basis: 32px; width: 32px; height: 32px; } }
+/* One bird on the map lists countries: nothing to switch */
+#birdListBody:has(.pin-row) .view-switch { display: none; }
